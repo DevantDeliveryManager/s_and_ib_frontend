@@ -1,0 +1,49 @@
+
+
+export const saveEmployeeApi = async (formData: object) => {
+    const options: object = {
+        method: 'POST',
+        credentials: 'include',
+        body: formData,
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/saveEmployee`, options);
+    return request;
+}
+
+export const getEmployeeApi = async () => {
+    const options: object = {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getEmployee`, options);
+    return request;
+}
+
+export const statusUpdateEmployeeApi = async (id: any, status: String) => {
+    const options: object = {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/statusUpdateEmployee/${id}/${status}`, options);
+    return request;
+}
+
+export const updateEmployeeApi = async (id: string | null, formData: object) => {
+    const options: object = {
+        method: 'POST',
+        credentials: 'include',
+        body: formData,
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateEmployee/${id}`, options);
+    return request;
+}

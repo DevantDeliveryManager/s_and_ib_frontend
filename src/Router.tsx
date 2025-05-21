@@ -1,0 +1,52 @@
+import { HashRouter, Route, Routes } from 'react-router'
+import Layout from './components/Layout'
+import React from 'react'
+import Login from './pages/user/Login'
+import Settings from './pages/main/Settings'
+import Designation from './pages/hr/Designation'
+import Employee from './pages/hr/Employee'
+import Role from './pages/access/Role'
+import Permission from './pages/access/Permission'
+import AssignRoleAndPermission from './pages/access/AssignRoleAndPermission'
+import ForgetPassword from './pages/user/ForgetPassword'
+import ResetPassword from './pages/user/Resetpassword'
+
+const Router = () => {
+
+    const AppLazy = React.lazy(() => import('./App'));
+
+    return (
+        <HashRouter>
+            <Routes>
+                <Route path="login" element={<Login />} />
+
+                <Route element={<Layout />}>
+                    <Route
+                        path="/"
+                        element={
+                            <React.Suspense fallback={<div style={{ margin: "100px" }}>Loading...</div>}>
+                                <AppLazy />
+                            </React.Suspense>
+                        }
+                    />
+
+                    <Route path='settings' element={<Settings />} />
+
+                    {/* HR */}
+                    <Route path='designation' element={<Designation />} />
+                    <Route path='employee' element={<Employee />} />
+
+                    {/* ACCESS */}
+                    <Route path='role' element={<Role />} />
+                    <Route path='permission' element={<Permission />} />
+                    <Route path='assignRoleAndPermission' element={<AssignRoleAndPermission />} />
+                    <Route path="restpassword" element={<ResetPassword />} />
+                </Route>
+                <Route path="forgetpassword" element={<ForgetPassword />} />
+
+            </Routes>
+        </HashRouter>
+    )
+}
+
+export default Router

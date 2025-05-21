@@ -1,0 +1,166 @@
+.print-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.barcode-tag {
+  /* border: 1px solid black; */
+  border-radius: 8px;
+  padding: 3px;
+  text-align: center;
+  background: white;
+  width: 100%;
+  page-break-inside: avoid;
+  margin-right: 7px;
+}
+
+.printheadernew {
+  font-size: 13px;
+
+}
+
+.paddingsecond {
+  margin-left: 30px;
+}
+
+.productspan {
+  font-size: 10px;
+  font-weight: bold;
+  margin-top: -6px;
+}
+
+.probarcode {
+  margin-top: -15px;
+}
+
+/* Define A4 Page Layout */
+@media print {
+  @page {
+    /* size: A4; */
+    /* Set paper size */
+    size: 8.5cm 16cm;
+    margin: 0;
+    /* Adjust margins */
+  }
+
+  body {
+    width: 5.8 cm !important;
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+
+
+  /* Grid layout to fit multiple barcode tags */
+  .print-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 barcodes per row */
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .barcode-tag {
+    /* border: 1px solid black; */
+    border-radius: 10px;
+    padding: 3px;
+    text-align: center;
+    background: white;
+    width: 5.7cm;
+    height: 3cm;
+    page-break-inside: avoid;
+
+    margin-bottom: -10px;
+  }
+
+  button {
+    display: none;
+  }
+
+  .print-wrapper {
+
+    position: relative;
+  }
+
+  .newtableadd {
+    position: absolute;
+
+
+    width: 100%;
+  }
+
+}
+
+/* For WebKit browsers (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  /* Track background */
+  border-radius: 1px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  /* Scrollbar handle */
+  border-radius: 1px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+  /* Handle color on hover */
+}
+
+.padingtable {
+  width: 100%;
+}
+
+.select-customer-btn {
+  position: absolute;
+  right: 10px;
+  height: 38px;
+  width: auto;
+  font-size: 16px;
+  border: none;
+  outline: none;
+  border-radius: 5px 5px 5px 5px;
+  background: #ae1010;
+  color: #fff;
+  margin: 0px 5px 0px 0px;
+  padding: 0 10px;
+  top: 3.5px;
+  cursor: pointer;
+}
+
+.out-of-stock {
+  margin-top: -200;
+}
+
+.select-customer-btn-1 {
+  position: absolute;
+  right: 10px;
+  height: 38px;
+  width: auto;
+  font-size: 16px;
+  border: none;
+  outline: none;
+  border-radius: 5px 5px 5px 5px;
+  background: #F5A623;
+  color: #000;
+  margin: 0px 145px 0px 0px;
+  padding: 0 10px;
+  top: 3.5px;
+  cursor: pointer;
+}
+
+.productspanone {
+  margin-top: -14px;
+  font-size: 12px;
+  font-weight: bold;
+}
