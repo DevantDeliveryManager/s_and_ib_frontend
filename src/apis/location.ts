@@ -8,7 +8,7 @@ export const saveLocationApi = async (formData: object) => {
         body: JSON.stringify(formData),
     };
 
-    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/saveDesignation`, options);
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/savelocation`, options);
     return request;
 }
 export const getLocationionApi = async () => {
@@ -20,7 +20,7 @@ export const getLocationionApi = async () => {
         credentials: 'include',
     };
 
-    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getDesignation`, options);
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getlocation`, options);
     return request;
 }
 export const deleteLocationApi = async (id: any) => {
@@ -45,6 +45,6 @@ export const updateLocationApi = async (id: string | null, formData: object) => 
         body: JSON.stringify(formData),
     };
 
-    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateDesignation/${id}`, options);
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateLocation/${id}`, options);
     return request;
 }

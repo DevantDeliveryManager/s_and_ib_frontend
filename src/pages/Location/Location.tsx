@@ -134,7 +134,7 @@ const Location = () => {
                 loading ? <Loading /> : <>
                     <div className="page-header">
                         <h3 className="page-title">
-                            Designation
+                            Location
                         </h3>
                         <nav aria-label="breadcrumb">
                             <ol className="breadcrumb">
@@ -156,18 +156,40 @@ const Location = () => {
                                                 className="form-control"
                                                 placeholder="Eg. HR"
                                                 name='name'
-                                                value={formData.name}
+                                                value={formData?.name}
                                                 onChange={handleChange}
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Designation description</label>
+                                            <label htmlFor="exampleInputUsername1">Address</label>
                                             <input
                                                 type="address"
                                                 className="form-control"
                                                 placeholder="Eg. About this Address"
                                                 name='address'
-                                                value={formData.address}
+                                                value={formData?.address}
+                                                onChange={handleChange}
+                                            />
+                                        </div>
+                                         <div className="form-group">
+                                            <label htmlFor="exampleInputUsername1">Lat</label>
+                                            <input
+                                                type="number"
+                                                className="form-control"
+                                                placeholder="Eg. About this Address"
+                                                name='lat'
+                                                value={formData?.lat}
+                                                onChange={handleChange}
+                                            />
+                                        </div>
+                                         <div className="form-group">
+                                            <label htmlFor="exampleInputUsername1">Long</label>
+                                            <input
+                                                type="number"
+                                                className="form-control"
+                                                placeholder="Eg. About this Address"
+                                                name='long'
+                                                value={formData?.long}
                                                 onChange={handleChange}
                                             />
                                         </div>
@@ -186,7 +208,9 @@ const Location = () => {
                                     <DataTable value={location} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]} tableStyle={{ minWidth: '20rem' }}>
 
                                         <Column field="name" header="Name" style={{ width: '20%' }}></Column>
-                                        <Column field="description" header="description" style={{ width: '20%' }}></Column>
+                                        <Column field="address" header="Address" style={{ width: '20%' }}></Column>
+                                         <Column field="lat" header="Lat" style={{ width: '20%' }}></Column>
+                                         <Column field="long" header="Long" style={{ width: '20%' }}></Column>
                                         <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
                                             <>
                                                 <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleEdit(rowData)} />
