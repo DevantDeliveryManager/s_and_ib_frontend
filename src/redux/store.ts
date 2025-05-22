@@ -7,6 +7,7 @@ import PermissionSlice from "./slices/PermissionSlice.ts";
 import RoleSlice from "./slices/RoleSlice.ts";
 import PayrollHeadSlice from "./slices/HR/PayrollHeadSlice.ts";
 
+
 const store = configureStore({
     reducer: {
         LoadingSlice,

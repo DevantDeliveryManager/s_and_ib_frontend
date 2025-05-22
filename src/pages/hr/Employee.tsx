@@ -21,13 +21,12 @@ const Employee = () => {
     const [formData, setFormData] = useState({
         name: "",
         email: "",
-        joiningDate: "",
+        location: "",
         mobile: "",
-        gender: "",
-        dob: "",
-        // store: "",
+        userType: "basicuser",
         designation: "",
-        photo: ""
+        photo: "",
+        password: ""
     });
 
     const [updateImage, setUpdateImage] = useState("");
@@ -37,7 +36,7 @@ const Employee = () => {
     const { designations, isFetchDesignation } = useSelector((state: any) => state.DesignationSlice);
 
 
-    const { query, setQuery, filteredData } = useSearch(employees, ["name", "userId", "store.name", "mobile", "email"]);
+    const { query, setQuery, filteredData } = useSearch(employees, ["name", "userId", "mobile", "email", "userType"]);
     const { formatDateForDateField } = useDateFormat();
     const { toast, show } = useToast();
     const dispatch = useDispatch();
@@ -64,11 +63,9 @@ const Employee = () => {
                 employeeForm.append('name', formData.name);
                 employeeForm.append('email', formData.email);
                 employeeForm.append('mobile', formData.mobile);
-                employeeForm.append('designation', formData.designation);
-                employeeForm.append('dob', formData.dob);
-                // employeeForm.append('store', formData.store);
-                employeeForm.append('gender', formData.gender);
-                employeeForm.append('joiningDate', formData.joiningDate);
+                // employeeForm.append('designation', formData.designation);
+                employeeForm.append('location', formData.location);
+                employeeForm.append('userType', 'basicuser');
                 employeeForm.append('photo', formData.photo);
 
                 try {
@@ -82,13 +79,12 @@ const Employee = () => {
                         setFormData({
                             name: "",
                             email: "",
-                            joiningDate: "",
                             mobile: "",
-                            gender: "",
-                            dob: "",
-                            // store: "",
+                            userType: "basicuser",
+                            location: "",
                             designation: "",
-                            photo: ""
+                            photo: "",
+                            password: ""
                         });
                     } else {
                         setFormData(pre => ({
@@ -120,11 +116,10 @@ const Employee = () => {
                 employeeForm.append('name', formData.name);
                 employeeForm.append('email', formData.email);
                 employeeForm.append('mobile', formData.mobile);
+                employeeForm.append('password', formData.password);
                 employeeForm.append('designation', formData.designation);
-                employeeForm.append('dob', formData.dob);
-                // employeeForm.append('store', formData.store);
-                employeeForm.append('gender', formData.gender);
-                employeeForm.append('joiningDate', formData.joiningDate);
+                employeeForm.append('location', formData.location);
+                employeeForm.append('userType', 'basicuser');
                 employeeForm.append('photo', formData.photo);
 
                 try {
@@ -138,13 +133,12 @@ const Employee = () => {
                         setFormData({
                             name: "",
                             email: "",
-                            joiningDate: "",
                             mobile: "",
-                            gender: "",
-                            dob: "",
-                            // store: "",
+                            userType: "",
+                            location: "",
                             designation: "",
-                            photo: ""
+                            photo: "",
+                            password: ""
                         });
                     } else {
                         setFormData(pre => ({
@@ -219,42 +213,15 @@ const Employee = () => {
                 setFormData({
                     name: data.name,
                     email: data.email,
-                    joiningDate: formatDateForDateField(data.joiningDate),
+                    location: data.location,
+                    userType: data.userType,
                     mobile: data.mobile,
-                    gender: data.gender,
-                    dob: formatDateForDateField(data.dob),
-                    // store: data.store._id,
+                    password: data.password,
                     designation: data.designation,
                     photo: ""
                 });
                 setUpdateImage(data.photo);
                 setUpdateId(data._id);
-            }
-        })
-    }
-
-    const handleCancle = () => {
-        confirmDialog({
-            message: 'Are you sure? Any unsaved changes will be lost.',
-            header: 'Cancel Confirmation',
-            icon: 'pi pi-info-circle',
-            defaultFocus: 'reject',
-            acceptClassName: 'p-button-info',
-            draggable: false,
-            accept: async () => {
-                setIsFormOpen(false);
-                setUpdateImage("");
-                setFormData({
-                    name: "",
-                    email: "",
-                    joiningDate: "",
-                    mobile: "",
-                    gender: "",
-                    dob: "",
-                    // store: "",
-                    designation: "",
-                    photo: ""
-                });
             }
         })
     }
@@ -275,6 +242,33 @@ const Employee = () => {
             setLoading(false);
         }
     }
+    const handleCancle = () => {
+        confirmDialog({
+            message: 'Are you sure? Any unsaved changes will be lost.',
+            header: 'Cancel Confirmation',
+            icon: 'pi pi-info-circle',
+            defaultFocus: 'reject',
+            acceptClassName: 'p-button-info',
+            draggable: false,
+            accept: async () => {
+                setIsFormOpen(false);
+                setUpdateImage("");
+                setFormData({
+                    name: "",
+                    email: "",
+                    mobile: "",
+                    userType: "basicuser",
+                    location: "",
+                    designation: "",
+                    photo: "",
+                    password: ""
+                });
+            }
+        });
+    };
+
+
+
 
     useEffect(() => {
         if (isFetchDesignation === false) {
@@ -326,12 +320,35 @@ const Employee = () => {
                                                                 id="exampleInputName1"
                                                                 placeholder="Eg, Jhon Dou"
                                                                 name="name"
-                                                                value={formData.name}
+                                                                value={formData?.name}
                                                                 onChange={handleChange}
                                                             />
+                                                            {!formData?.name?.trim() && (
+                                                                <small className="text-danger"><strong>Name is required.</strong></small>
+                                                            )}
                                                         </div>
                                                     </div>
                                                     <div className="col-md-6">
+                                                        <div className="form-group">
+                                                            <label htmlFor="exampleInputName1">Password</label>
+                                                            <input
+                                                                type="text"
+                                                                className="form-control"
+                                                                id="exampleInputName1"
+                                                                placeholder="Eg, ABC!@#"
+                                                                name="password"
+                                                                value={formData?.password}
+                                                                onChange={handleChange}
+                                                            />
+                                                            {!formData?.password?.trim() ? (
+                                                                <small className="text-danger"><strong>Password is required.</strong></small>
+                                                            ) : formData.password.length < 6 ? (
+                                                                <small className="text-danger"><strong>Password must be at least 6 characters.</strong></small>
+                                                            ) : null}
+
+                                                        </div>
+                                                    </div>
+                                                    {/* <div className="col-md-6">
                                                         <div className="form-group">
                                                             <label htmlFor="exampleFormControlSelect1">Designation</label>
                                                             <select className="form-control form-control-lg" id="exampleFormControlSelect1"
@@ -347,39 +364,26 @@ const Employee = () => {
                                                                 }
                                                             </select>
                                                         </div>
-                                                    </div>
+                                                    </div> */}
                                                     <div className="col-md-6">
                                                         <div className="form-group">
-                                                            <label htmlFor="exampleFormControlSelect1">Gender</label>
-                                                            <select className="form-control form-control-lg" id="exampleFormControlSelect1"
-                                                                name="gender"
-                                                                value={formData.gender}
+                                                            <label htmlFor="exampleFormControlSelect1">Location</label>
+                                                            <input
+                                                                type="text"
+                                                                className="form-control"
+                                                                id="exampleInputEmail3"
+                                                                placeholder="Eg, Kolkata"
+                                                                name="location"
+                                                                value={formData?.location}
                                                                 onChange={handleChange}
-                                                            >
-                                                                <option value="">Select gender</option>
-                                                                <option value="male">Male</option>
-                                                                <option value="female">Female</option>
-                                                                <option value="others">Others</option>
-                                                            </select>
+                                                            />
+                                                            {!formData?.location?.trim() && (
+                                                                <small className="text-danger"><strong>Location is required.</strong></small>
+                                                            )}
+
                                                         </div>
                                                     </div>
-                                                    {/* <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleFormControlSelect1">Store</label>
-                                                            <select className="form-control form-control-lg" id="exampleFormControlSelect1"
-                                                                name="store"
-                                                                value={formData.store}
-                                                                onChange={handleChange}
-                                                            >
-                                                                <option value="">Select store</option>
-                                                                {
-                                                                    storeWarehouses.map((x: any) => (
-                                                                        <option value={x._id} key={x._id}>{x.name}</option>
-                                                                    ))
-                                                                }
-                                                            </select>
-                                                        </div>
-                                                    </div> */}
+
                                                     <div className="col-md-6">
                                                         <div className="form-group">
                                                             <label htmlFor="exampleInputEmail3">Email</label>
@@ -389,9 +393,14 @@ const Employee = () => {
                                                                 id="exampleInputEmail3"
                                                                 placeholder="Eg, jhondou@email.com"
                                                                 name="email"
-                                                                value={formData.email}
+                                                                value={formData?.email}
                                                                 onChange={handleChange}
                                                             />
+                                                            {!formData?.email?.trim() ? (
+                                                                <small className="text-danger"><strong>Email is required.</strong></small>
+                                                            ) : !/\S+@\S+\.\S+/.test(formData.email) && (
+                                                                <small className="text-danger"><strong>Email format is invalid.</strong></small>
+                                                            )}
                                                         </div>
                                                     </div>
                                                     <div className="col-md-6">
@@ -403,12 +412,18 @@ const Employee = () => {
                                                                 id="exampleInputEmail3"
                                                                 placeholder="Eg, 9898989898"
                                                                 name="mobile"
-                                                                value={formData.mobile}
+                                                                value={formData?.mobile}
                                                                 onChange={handleChange}
                                                             />
+                                                            {!formData?.mobile?.trim() ? (
+                                                                <small className="text-danger"><strong>Mobile is required.</strong></small>
+                                                            ) : !/^\d{10}$/.test(formData.mobile) ? (
+                                                                <small className="text-danger"><strong>Mobile must be a 10-digit number.</strong></small>
+                                                            ) : null}
+
                                                         </div>
                                                     </div>
-                                                    <div className="col-md-6">
+                                                    {/* <div className="col-md-6">
                                                         <div className="form-group">
                                                             <label htmlFor="exampleInputName1">Joining Date</label>
                                                             <input
@@ -433,7 +448,7 @@ const Employee = () => {
                                                                 onChange={handleChange}
                                                             />
                                                         </div>
-                                                    </div>
+                                                    </div> */}
                                                 </div>
 
                                                 <div className="form-group">

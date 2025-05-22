@@ -12,6 +12,12 @@ import ForgetPassword from './pages/user/ForgetPassword'
 import ResetPassword from './pages/user/Resetpassword'
 import usePermissionCheck from './hooks/usePermissionCheck'
 import AccessDenied from './pages/AccessDenied'
+import BasicUser from './pages/Employee/BasicUser'
+import Admin from './pages/Employee/Admin'
+import Location from './pages/Location/Location'
+import RequisitionForm from './RequisitionForm/RequisitionForm'
+import Form from './RequisitionForm/Form'
+
 
 const Router = () => {
     const checkPermission = usePermissionCheck();
@@ -38,12 +44,16 @@ const Router = () => {
                     {/* HR */}
                     <Route path='designation' element={<Designation />} />
                     <Route path='employee' element={<Employee />} />
-
+                    <Route path='basicuser' element={<BasicUser />} />
+                    <Route path='location' element={<Location />} />
+                     <Route path='admin' element={<Admin />} />
                     {/* ACCESS */}
                     <Route path='role' element={<Role />} />
                     <Route path='permission' element={<Permission />} />
                     <Route path='assignRoleAndPermission' element={<AssignRoleAndPermission />} />
                     <Route path="restpassword" element={<ResetPassword />} />
+                    <Route path="requisitionForm" element={<RequisitionForm />} />
+                    <Route path="form" element={<Form />} />
                 </Route>
                 <Route path="forgetpassword" element={<ForgetPassword />} />
 
