@@ -10,8 +10,11 @@ import Permission from './pages/access/Permission'
 import AssignRoleAndPermission from './pages/access/AssignRoleAndPermission'
 import ForgetPassword from './pages/user/ForgetPassword'
 import ResetPassword from './pages/user/Resetpassword'
+import usePermissionCheck from './hooks/usePermissionCheck'
+import AccessDenied from './pages/AccessDenied'
 
 const Router = () => {
+    const checkPermission = usePermissionCheck();
 
     const AppLazy = React.lazy(() => import('./App'));
 
@@ -30,7 +33,7 @@ const Router = () => {
                         }
                     />
 
-                    <Route path='settings' element={<Settings />} />
+                    <Route path='settings' element={checkPermission('settings') ? <Settings /> : <AccessDenied />} />
 
                     {/* HR */}
                     <Route path='designation' element={<Designation />} />
