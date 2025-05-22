@@ -139,7 +139,7 @@ const Location = () => {
                         <nav aria-label="breadcrumb">
                             <ol className="breadcrumb">
                                 <li className="breadcrumb-item"><a href="#">Dashboard</a></li>
-                                <li className="breadcrumb-item active" aria-current="page">Designation</li>
+                                <li className="breadcrumb-item active" aria-current="page">Location</li>
                             </ol>
                         </nav>
                     </div>
@@ -147,10 +147,10 @@ const Location = () => {
                         <div className="col-md-4 grid-margin stretch-card">
                             <div className="card">
                                 <div className="card-body">
-                                    <h4 className="card-title">Save or Update Designation</h4>
+                                    <h4 className="card-title">Save or Update Location</h4>
                                     <div className="forms-sample">
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Designation Name</label>
+                                            <label htmlFor="exampleInputUsername1">Location Name</label>
                                             <input
                                                 type="text"
                                                 className="form-control"
