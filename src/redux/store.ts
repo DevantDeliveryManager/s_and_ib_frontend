@@ -23,7 +23,7 @@ import SendForRepolishingSlice from "./slices/SendForRepolishingSlice.ts";
 import ProductSubCategorySlice from './slices/ProductSubCategorySlice.ts';
 import CuttingAndEdgingVendorSlice from './slices/CuttingAndEdgingVendorSlice.ts'
 import SendCuttingAndEdgingSlice from './slices/SendCuttingAndEdgingSlice.ts'
-
+import LocationSlice from './slices/Location.ts'
 const store = configureStore({
     reducer: {
         LoadingSlice,
@@ -49,7 +49,8 @@ const store = configureStore({
         SendForRepolishingSlice,
         ProductSubCategorySlice,
         CuttingAndEdgingVendorSlice,
-        SendCuttingAndEdgingSlice
+        SendCuttingAndEdgingSlice,
+        LocationSlice
     }
 })
 
