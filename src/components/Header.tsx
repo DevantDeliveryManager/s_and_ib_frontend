@@ -1,13 +1,13 @@
-import { NavLink, useNavigate } from "react-router"
-import { getNotificationByUserApi, logoutUserApi, updateNotificationSeenApi } from "../apis/auth";
+import { NavLink, useNavigate } from "react-router";
+import { logoutUserApi } from "../apis/auth";
 import { useDispatch } from "react-redux";
 import { logOutUser } from "../redux/slices/AuthSlice";
 import { useToast } from "../hooks/useToast";
 import { Toast } from "primereact/toast";
 import { useEffect, useState } from "react";
 
-import { io } from "socket.io-client";
-const socket = io(`${import.meta.env.VITE_SOCKET_URL}`);
+// import { io } from "socket.io-client";
+// const socket = io(`${import.meta.env.VITE_SOCKET_URL}`);
 
 
 
@@ -17,7 +17,6 @@ const Header = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [notifications, setNotifications] = useState<any>([]);
-    const [unseenNotification, setUnseenNotification] = useState<any>(0);
 
     const handleLogout = async () => {
         try {
@@ -34,52 +33,15 @@ const Header = () => {
         }
     }
 
-    const getNotificationByUser = async () => {
-        try {
-            const request: any = await getNotificationByUserApi();
-            const response = await request.json();
-
-            if (request.status === 200) {
-                setNotifications(response.getData);
-
-                const unseenNotification = response.getData?.reduce((acc: string[], x: any) => {
-                    if (x.status === 'unseen') acc.push(x._id);
-                    return acc;
-                }, []);
-                setUnseenNotification(unseenNotification);
-            }
-        } catch (error: any) {
-            show("error", "Sorry!", error.message);
-        }
-    };
-
-    const updateNotificationSeen = async () => {
-        try {
-            if (unseenNotification.length > 0) {
-                const request: any = await updateNotificationSeenApi(unseenNotification);
-                if (request.status === 200) {
-                    getNotificationByUser();
-                }
-            } else {
-                getNotificationByUser();
-            }
-        } catch (error: any) {
-            show("error", "Sorry!", error.message);
-        }
-    }
-
-
-
     useEffect(() => {
-        getNotificationByUser();
+        setNotifications([]);
+        // socket.on("notifications", (data) => {
+        //     setNotifications((pre: any) => ([...data.notifications, ...pre]));
+        // });
 
-        socket.on("notifications", (data) => {
-            setNotifications((pre: any) => ([...data.notifications, ...pre]));
-        });
-
-        return () => {
-            socket.off("notifications");
-        };
+        // return () => {
+        //     socket.off("notifications");
+        // };
     }, []);
 
 
@@ -180,12 +142,12 @@ const Header = () => {
                                     <p className="mb-0 font-weight-normal float-left">
                                         You have {notifications.filter((x: any) => x.status == 'unseen').length} Unread notifications
                                     </p>
-                                    <button className="badge badge-pill badge-warning float-right" onClick={updateNotificationSeen}>
+                                    <button className="badge badge-pill badge-warning float-right">
                                         View all
                                     </button>
                                 </a>
 
-                                <div style={{height: '525px', overflowY: 'auto'}}>
+                                <div style={{ height: '525px', overflowY: 'auto' }}>
                                     {
                                         notifications.map((x: any) => (
                                             <div key={x._id}>
