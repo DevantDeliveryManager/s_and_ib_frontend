@@ -13,6 +13,10 @@ import ResetPassword from './pages/user/Resetpassword'
 import BasicUser from './pages/Employee/BasicUser'
 import Admin from './pages/Employee/Admin'
 import Location from './pages/Location/Location'
+import RequisitionForm from './RequisitionForm/RequisitionForm'
+import Form from './RequisitionForm/Form'
+
+
 const Router = () => {
 
     const AppLazy = React.lazy(() => import('./App'));
@@ -45,6 +49,8 @@ const Router = () => {
                     <Route path='permission' element={<Permission />} />
                     <Route path='assignRoleAndPermission' element={<AssignRoleAndPermission />} />
                     <Route path="restpassword" element={<ResetPassword />} />
+                    <Route path="requisitionForm" element={<RequisitionForm />} />
+                    <Route path="form" element={<Form />} />
                 </Route>
                 <Route path="forgetpassword" element={<ForgetPassword />} />
 

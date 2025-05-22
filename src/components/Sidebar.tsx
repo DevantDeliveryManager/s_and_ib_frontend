@@ -105,6 +105,26 @@ const Sidebar = () => {
                     }
 
                     {
+                                            checkPermission('role') ? (
+                                                <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={"/requisitionForm"} target="_blank">
+                                                <span className="nav-link">
+                                                    <i className="fa fa-home menu-icon" />
+                                                    <span className="menu-title">Requisition Form</span>
+                                                </span>
+                                            </NavLink>
+                                            ) : null
+                                        }
+                                        {
+                                            checkPermission('role') ? (
+                                                <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={"/form"} target="_blank">
+                                                <span className="nav-link">
+                                                    <i className="fa fa-home menu-icon" />
+                                                    <span className="menu-title">Form</span>
+                                                </span>
+                                            </NavLink>
+                                            ) : null
+                                        }
+                    {
                         checkPermission('system_settings_menu') ? (
                             <li className="nav-item">
                                 <a
@@ -150,6 +170,7 @@ const Sidebar = () => {
                                                 </li>
                                             ) : null
                                         }
+
                                         {
                                             checkPermission('permission') ? (
                                                 <li className="nav-item">
