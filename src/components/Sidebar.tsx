@@ -28,7 +28,7 @@ const Sidebar = () => {
                         </span>
                     </NavLink>
 
-                     <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={"/location"}>
+                    <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={"/location"}>
                         <span className="nav-link">
                             <i className="fa fa-home menu-icon" />
                             <span className="menu-title">Location</span>
@@ -58,9 +58,52 @@ const Sidebar = () => {
                             </ul>
                         </div>
                     </li>
-                     
 
- {
+                    {
+                        checkPermission('system_settings_menu') ? (
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link"
+                                    data-toggle="collapse"
+                                    href="#access"
+                                    aria-expanded="false"
+                                    aria-controls="access"
+                                >
+                                    <i className="fa-solid fa-gears menu-icon" />
+                                    <span className="menu-title">Requisition</span>
+                                    <i className="menu-arrow" />
+                                </a>
+                                <div className="collapse" id="access">
+                                    <ul className="nav flex-column sub-menu">
+                                        {
+                                            checkPermission('settings') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/createRequisition'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-sliders sub-menu-icon" />
+                                                        Create Requisition
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+                                        {
+                                            checkPermission('assign_role_and_permission') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/admin'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
+                                                        Admin
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+
+
+                                    </ul>
+                                </div>
+                            </li>
+                        ) : null
+                    }
+
+                    {
                         checkPermission('system_settings_menu') ? (
                             <li className="nav-item">
                                 <a
@@ -81,7 +124,7 @@ const Sidebar = () => {
                                                 <li className="nav-item d-none d-lg-block">
                                                     <NavLink to={'/basicuser'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
                                                         <i className="fa-solid fa-sliders sub-menu-icon" />
-                                                        Basic User 
+                                                        Basic User
                                                     </NavLink>
                                                 </li>
                                             ) : null
@@ -91,13 +134,13 @@ const Sidebar = () => {
                                                 <li className="nav-item d-none d-lg-block">
                                                     <NavLink to={'/admin'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
                                                         <i className="fa-solid fa-user-shield sub-menu-icon" />
-                                                     Admin
+                                                        Admin
                                                     </NavLink>
                                                 </li>
                                             ) : null
                                         }
-                                         
-                                         
+
+
                                     </ul>
                                 </div>
                             </li>
@@ -105,25 +148,25 @@ const Sidebar = () => {
                     }
 
                     {
-                                            checkPermission('role') ? (
-                                                <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={"/requisitionForm"} target="_blank">
-                                                <span className="nav-link">
-                                                    <i className="fa fa-home menu-icon" />
-                                                    <span className="menu-title">Requisition Form</span>
-                                                </span>
-                                            </NavLink>
-                                            ) : null
-                                        }
-                                        {
-                                            checkPermission('role') ? (
-                                                <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={"/form"} target="_blank">
-                                                <span className="nav-link">
-                                                    <i className="fa fa-home menu-icon" />
-                                                    <span className="menu-title">Form</span>
-                                                </span>
-                                            </NavLink>
-                                            ) : null
-                                        }
+                        checkPermission('role') ? (
+                            <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={"/requisitionForm"} target="_blank">
+                                <span className="nav-link">
+                                    <i className="fa fa-home menu-icon" />
+                                    <span className="menu-title">Requisition Form</span>
+                                </span>
+                            </NavLink>
+                        ) : null
+                    }
+                    {
+                        checkPermission('role') ? (
+                            <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={"/form"} target="_blank">
+                                <span className="nav-link">
+                                    <i className="fa fa-home menu-icon" />
+                                    <span className="menu-title">Form</span>
+                                </span>
+                            </NavLink>
+                        ) : null
+                    }
                     {
                         checkPermission('system_settings_menu') ? (
                             <li className="nav-item">
