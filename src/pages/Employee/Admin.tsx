@@ -13,8 +13,8 @@ import { getDesignation } from "../../redux/slices/DesignationSlice"
 import { getEmployeeApi, saveEmployeeApi, statusUpdateEmployeeApi, updateEmployeeApi } from "../../apis/employee"
 import { getEmployee, saveEmployee, updateEmployee } from "../../redux/slices/EmployeeSlice"
 import useDateFormat from "../../hooks/useDateFormat"
-
-
+import { getLocationionApi } from '../../apis/location';
+import { getLocation } from '../../redux/slices/Location';
 const Admin = () => {
     const [loading, setLoading] = useState(false);
     const [isFormOpen, setIsFormOpen] = useState(false);
@@ -33,8 +33,8 @@ const Admin = () => {
     const [updateId, setUpdateId] = useState("");
 
     const { employees, isFetchEmployee } = useSelector((state: any) => state.EmployeeSlice);
-    const { designations, isFetchDesignation } = useSelector((state: any) => state.DesignationSlice);
 
+    const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
 
     const { query, setQuery, filteredData } = useSearch(employees, ["name", "userId", "mobile", "email", "userType"]);
     const { formatDateForDateField } = useDateFormat();
@@ -200,6 +200,24 @@ const Admin = () => {
         }
     }
 
+    const getLocationHandle = async () => {
+        try {
+            setLoading(true);
+            const request: any = await getLocationionApi();
+            const response = await request.json();
+            console.log('api response is ', response)
+            if (request.status === 200) {
+                dispatch(getLocation(response.getData));
+            } else {
+                show("info", "Sorry!", response.message);
+            }
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        } finally {
+            setLoading(false);
+        }
+    }
+
     const handleUpdateClick = (data: any) => {
         confirmDialog({
             message: 'Are you sure you want to edit?',
@@ -226,22 +244,22 @@ const Admin = () => {
         })
     }
 
-    const getDesignationHandle = async () => {
-        try {
-            setLoading(true);
-            const request: any = await getDesignationApi();
-            const response = await request.json();
-            if (request.status === 200) {
-                dispatch(getDesignation(response.getData));
-            } else {
-                show("info", "Sorry!", response.message);
-            }
-        } catch (error: any) {
-            show("error", "Sorry!", error.message);
-        } finally {
-            setLoading(false);
-        }
-    }
+    // const getDesignationHandle = async () => {
+    //     try {
+    //         setLoading(true);
+    //         const request: any = await getDesignationApi();
+    //         const response = await request.json();
+    //         if (request.status === 200) {
+    //             dispatch(getDesignation(response.getData));
+    //         } else {
+    //             show("info", "Sorry!", response.message);
+    //         }
+    //     } catch (error: any) {
+    //         show("error", "Sorry!", error.message);
+    //     } finally {
+    //         setLoading(false);
+    //     }
+    // }
     const handleCancle = () => {
         confirmDialog({
             message: 'Are you sure? Any unsaved changes will be lost.',
@@ -271,8 +289,8 @@ const Admin = () => {
 
 
     useEffect(() => {
-        if (isFetchDesignation === false) {
-            getDesignationHandle();
+        if (isFetchLocation === false) {
+            getLocationHandle();
         }
         if (isFetchEmployee === false) {
             getEmployeeHandle();
@@ -367,20 +385,26 @@ const Admin = () => {
                                                     </div> */}
                                                     <div className="col-md-6">
                                                         <div className="form-group">
-                                                            <label htmlFor="exampleFormControlSelect1">Location</label>
-                                                            <input
-                                                                type="text"
+                                                            <label htmlFor="locationSelect">Location</label>
+                                                            <select
                                                                 className="form-control"
-                                                                id="exampleInputEmail3"
-                                                                placeholder="Eg, Kolkata"
+                                                                id="locationSelect"
                                                                 name="location"
-                                                                value={formData?.location}
+                                                                value={formData?.location || ""}
                                                                 onChange={handleChange}
-                                                            />
+                                                            >
+                                                                <option value="">-- Select Location --</option>
+                                                                {location.map((loc: { name: any }, index: any) => (
+                                                                    <option key={index} value={loc.name}>
+                                                                        {loc.name}
+                                                                    </option>
+                                                                ))}
+                                                            </select>
                                                             {!formData?.location?.trim() && (
-                                                                <small className="text-danger"><strong>Location is required.</strong></small>
+                                                                <small className="text-danger">
+                                                                    <strong>Location is required.</strong>
+                                                                </small>
                                                             )}
-
                                                         </div>
                                                     </div>
 
