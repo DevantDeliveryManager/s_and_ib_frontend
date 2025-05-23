@@ -20,6 +20,7 @@ import Form from './RequisitionForm/Form'
 import CreateRequisition from './pages/requisition/CreateRequisition'
 import RouteEntry from './pages/main/Route'
 import DeliveryPartner from './pages/Employee/DeliveryPartner'
+import RequisitionList from './pages/requisition/RequisitionList'
 const Router = () => {
     const checkPermission = usePermissionCheck();
 
@@ -53,6 +54,7 @@ const Router = () => {
                     <Route path='admin' element={<Admin />} />
                     <Route path='routeEntry' element={<RouteEntry />} />
                     <Route path='deliverypatner' element={<DeliveryPartner />} />
+                    <Route path='requisitionlist' element={<RequisitionList />} />
                     {/* ACCESS */}
                     <Route path='role' element={<Role />} />
                     <Route path='permission' element={<Permission />} />

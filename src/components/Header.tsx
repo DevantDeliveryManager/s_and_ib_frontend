@@ -52,10 +52,10 @@ const Header = () => {
                 <div className="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
                     <NavLink className="navbar-brand brand-logo" to={"/"}>
                         {/* <img src="/assets/images/logo.png" alt="logo" /> */}
-                        <h5 style={{ color: "#002c72" }}> S & IB</h5>
+                        <img src="./assets/images/sib-logo-2023-min.webp" alt="image" />
                     </NavLink>
                     <a className="navbar-brand brand-logo-mini" href=" ">
-                        <img src="./assets/images/logo.png" alt="logo" />
+                        <img src="./assets/images/sib-logo-2023-min.webp" alt="logo" />
                     </a>
                 </div>
                 <div className="navbar-menu-wrapper d-flex align-items-stretch">
