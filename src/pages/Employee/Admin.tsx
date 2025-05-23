@@ -8,11 +8,8 @@ import { Column } from "primereact/column"
 import { FaPenToSquare } from "react-icons/fa6"
 import Loading from "../../components/Loading"
 import useSearch from "../../hooks/useSearch"
-import { getDesignationApi } from "../../apis/designation"
-import { getDesignation } from "../../redux/slices/DesignationSlice"
 import { getEmployeeApi, saveEmployeeApi, statusUpdateEmployeeApi, updateEmployeeApi } from "../../apis/employee"
 import { getEmployee, saveEmployee, updateEmployee } from "../../redux/slices/EmployeeSlice"
-import useDateFormat from "../../hooks/useDateFormat"
 import { getLocationionApi } from '../../apis/location';
 import { getLocation } from '../../redux/slices/Location';
 const Admin = () => {
@@ -37,8 +34,7 @@ const Admin = () => {
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
 
     const { query, setQuery, filteredData } = useSearch(employees, ["name", "userId", "mobile", "email", "userType"]);
-    const { formatDateForDateField } = useDateFormat();
-    const { toast, show } = useToast();
+       const { toast, show } = useToast();
     const dispatch = useDispatch();
 
     const handleChange = (e: any) => {
@@ -366,23 +362,6 @@ const Admin = () => {
 
                                                         </div>
                                                     </div>
-                                                    {/* <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleFormControlSelect1">Designation</label>
-                                                            <select className="form-control form-control-lg" id="exampleFormControlSelect1"
-                                                                name="designation"
-                                                                value={formData.designation}
-                                                                onChange={handleChange}
-                                                            >
-                                                                <option value="">Select designation</option>
-                                                                {
-                                                                    designations.map((x: any) => (
-                                                                        <option value={x._id} key={x._id}>{x.name}</option>
-                                                                    ))
-                                                                }
-                                                            </select>
-                                                        </div>
-                                                    </div> */}
                                                     <div className="col-md-6">
                                                         <div className="form-group">
                                                             <label htmlFor="locationSelect">Location</label>
@@ -394,11 +373,12 @@ const Admin = () => {
                                                                 onChange={handleChange}
                                                             >
                                                                 <option value="">-- Select Location --</option>
-                                                                {location.map((loc: { name: any }, index: any) => (
-                                                                    <option key={index} value={loc.name}>
+                                                                {location.map((loc: { _id: string; name: string }, index: number) => (
+                                                                    <option key={index} value={loc._id}>
                                                                         {loc.name}
                                                                     </option>
                                                                 ))}
+
                                                             </select>
                                                             {!formData?.location?.trim() && (
                                                                 <small className="text-danger">
