@@ -8,6 +8,8 @@ import { Dialog } from "primereact/dialog";
 import { useDispatch, useSelector } from "react-redux";
 import { getLocationionApi } from "../../apis/location";
 import { getLocation } from "../../redux/slices/Location";
+import { getEmployeeApi } from "../../apis/employee";
+import { getEmployee } from "../../redux/slices/EmployeeSlice";
 
 
 const CreateRequisition = () => {
@@ -24,7 +26,7 @@ const CreateRequisition = () => {
 
     // =========== GLOBAL STATES (REDUX) ============
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
-
+    const { employees, isFetchEmployee } = useSelector((state: any) => state.EmployeeSlice);
 
 
     // =========== HOOKS ===========
@@ -86,15 +88,11 @@ const CreateRequisition = () => {
             if (!fieldIsValid) isValid = false;
         }
         setFormError(errors);
-        console.log(isValid, errors);
-
         if (!isValid) return;
-        console.log(formData);
         setVisible(true);
     }
 
-    const saveRequisition = (e: React.FormEvent) => {
-        e.preventDefault();
+    const saveRequisition = () => {
         // form validation
         const errors: any = {};
         let isValid = true;
@@ -104,10 +102,7 @@ const CreateRequisition = () => {
             if (!fieldIsValid) isValid = false;
         }
         setFormError(errors);
-        console.log(isValid, errors);
-
-        if (!isValid) return;
-        console.log(formData);
+        if (!isValid) { setVisible(false); return };
 
         // if form is valid, show confirmation dialog to save
         confirmDialog({
@@ -132,6 +127,7 @@ const CreateRequisition = () => {
                                 billNo: '', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
                             }
                         );
+                        setVisible(false);
                     } else {
                         show("info", "Sorry!", response.message);
                     }
@@ -162,14 +158,24 @@ const CreateRequisition = () => {
         }
     }
 
+    const getEmployeeHandle = async () => {
+        try {
+            setLoading(true);
+            const request: any = await getEmployeeApi();
+            const response = await request.json();
+            if (request.status === 200) {
+                dispatch(getEmployee(response.getData));
+            } else {
+                show("info", "Sorry!", response.message);
+            }
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        } finally {
+            setLoading(false);
+        }
+    }
 
     // ============ USE EFFECTS ============
-    useEffect(() => {
-        if (isFetchLocation === false) {
-            getLocationionHandle();
-        }
-    }, []);
-
     useEffect(() => {
         setFormData((prevData) => ({
             ...prevData,
@@ -181,7 +187,14 @@ const CreateRequisition = () => {
         console.log(formData);
     }, [formData])
 
-
+    useEffect(() => {
+        if (isFetchLocation === false) {
+            getLocationionHandle();
+        }
+        if (isFetchEmployee === false) {
+            getEmployeeHandle();
+        }
+    }, []);
 
     return (
         <>
@@ -679,8 +692,10 @@ const CreateRequisition = () => {
                                                 value={item.delhiveryPerson}
                                                 onChange={(e: any) => handleChangeRoute(e, index)}
                                             >
-                                                <option value="shippedTo Form">shippedTo to</option>
-                                                <option value="shippedTo">shippedTo</option>
+                                                <option value="">Select delhivery parson</option>
+                                                {
+                                                    employees.filter((item: any) => item.userType === "deliverypartner").map((item: any) => (<option value={item._id}>{item.name}</option>))
+                                                }
                                             </select>
                                             {/* {
                                             formError.delhiveryRouteNo && <p className="text-danger float-right mr-1">Delhivery route no. is required</p>
@@ -753,7 +768,7 @@ const CreateRequisition = () => {
 
                         <div className="float-right py-4">
                             <button className="btn btn-info mx-2" onClick={addRoute}>Add</button>
-                            <button className="btn btn-success mx-2">Confirm & Save</button>
+                            <button className="btn btn-success mx-2" onClick={saveRequisition}>Confirm & Save</button>
                         </div>
                     </div>
                 </div>

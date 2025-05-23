@@ -1,7 +1,9 @@
 import { NavLink } from "react-router";
 import usePermissionCheck from "../hooks/usePermissionCheck";
 
-const Sidebar = () => {
+const Sidebar = (props: any) => {
+
+    const { user } = props;
 
     const checkPermission = usePermissionCheck();
 
@@ -15,8 +17,8 @@ const Sidebar = () => {
                                
                             </div> */}
                             <div className="profile-name">
-                                <p className="name">Welcome Admin</p>
-                                <p className="designation">Super Admin</p>
+                                <p className="name">Welcome Back!</p>
+                                <p className="designation">{user?.name}</p>
                             </div>
                         </div>
                     </li>
@@ -29,71 +31,80 @@ const Sidebar = () => {
                     </NavLink>
 
 
+                    {
+                        checkPermission('master_entry') ? (
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link"
+                                    data-toggle="collapse"
+                                    href="#page-layouts-master"
+                                    aria-expanded="false"
+                                    aria-controls="page-layouts-master"
+                                >
+                                    <i className="fa-solid fa-layer-group menu-icon" />
+                                    <span className="menu-title">Master</span>
+                                    <i className="menu-arrow" />
+                                </a>
+                                <div className="collapse" id="page-layouts-master">
+                                    <ul className="nav flex-column sub-menu">
+                                        {
+                                            checkPermission('location') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink className={({ isActive }) => isActive ? "nav-link active" : "nav-link"} to={"/location"}>
+                                                        <i className="fa fa-home sub-menu-icon" /> Location
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+                                        {
+                                            checkPermission('admin') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/admin'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-user-shield sub-menu-icon" /> Admin
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+                                        {
+                                            checkPermission('besic_user') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/basicuser'}
 
-                    <li className="nav-item">
-                        <a
-                            className="nav-link"
-                            data-toggle="collapse"
-                            href="#page-layouts-master"
-                            aria-expanded="false"
-                            aria-controls="page-layouts-master"
-                        >
-                            <i className="fa-solid fa-layer-group menu-icon" />
-                            <span className="menu-title">Master</span>
-                            <i className="menu-arrow" />
-                        </a>
-                        <div className="collapse" id="page-layouts-master">
-                            <ul className="nav flex-column sub-menu">
-                                <li className="nav-item d-none d-lg-block">
-                                    <NavLink to={'/'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
-                                        <i className="fa-solid fa-truck-field sub-menu-icon" />
-                                        Vendor
-                                    </NavLink>
-                                </li>
-                                <li className="nav-item d-none d-lg-block">
-                                    <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={"/location"}>
-                                        <span className="nav-link">
-                                            <i className="fa fa-home menu-icon" />
-                                            <span className="menu-title">Location</span>
-                                        </span>
-                                    </NavLink>
-                                </li>
-                                <li className="nav-item d-none d-lg-block">
-                                    <NavLink to={'/admin'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
-                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
-                                        Admin
-                                    </NavLink>
-                                </li>
-                                  <li className="nav-item d-none d-lg-block">
-                                    <NavLink to={'/basicuser'}
-                                    
-                                    className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
-                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
-                                        Basic User
-                                    </NavLink>
-                                </li>
-                                 <li className="nav-item d-none d-lg-block">
-                                    <NavLink to={'/deliverypatner'}
-                                    
-                                    className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
-                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
-                                        Delivery Partner
-                                    </NavLink>
-                                </li>
-                                <li className="nav-item d-none d-lg-block">
-                                    <NavLink to={'/routeEntry'}
-                                    
-                                    className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
-                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
-                                        Route
-                                    </NavLink>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
+                                                        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-user-shield sub-menu-icon" /> Basic User
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+                                        {
+                                            checkPermission('delivery_partner') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/deliverypatner'}
+
+                                                        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-user-shield sub-menu-icon" /> Delivery Partner
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+                                        {
+                                            checkPermission('delivery_route') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/routeEntry'}
+                                                        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-user-shield sub-menu-icon" /> Delivery Route
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+                                    </ul>
+                                </div>
+                            </li>
+                        ) : null
+                    }
 
                     {
-                        checkPermission('system_settings_menu') ? (
+                        checkPermission('requisition') ? (
                             <li className="nav-item">
                                 <a
                                     className="nav-link"
@@ -109,60 +120,25 @@ const Sidebar = () => {
                                 <div className="collapse" id="requisition">
                                     <ul className="nav flex-column sub-menu">
                                         {
-                                            checkPermission('settings') ? (
+                                            checkPermission('create_requisition') ? (
                                                 <li className="nav-item d-none d-lg-block">
                                                     <NavLink to={'/createRequisition'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
                                                         <i className="fa-solid fa-sliders sub-menu-icon" />
                                                         Create Requisition
                                                     </NavLink>
                                                 </li>
-                                                
+
                                             ) : null
                                         }
-                                          {
-                                            checkPermission('settings') ? (
+                                        {
+                                            checkPermission('requisition_list') ? (
                                                 <li className="nav-item d-none d-lg-block">
                                                     <NavLink to={'/requisitionlist'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
                                                         <i className="fa-solid fa-sliders sub-menu-icon" />
-                                                         Requisition List
+                                                        Requisition List
                                                     </NavLink>
                                                 </li>
-                                                
-                                            ) : null
-                                        }
-                                        
 
-
-                                    </ul>
-                                </div>
-                            </li>
-                        ) : null
-                    }
-
-                    {
-                        checkPermission('system_settings_menu') ? (
-                            <li className="nav-item">
-                                <a
-                                    className="nav-link"
-                                    data-toggle="collapse"
-                                    href="#access"
-                                    aria-expanded="false"
-                                    aria-controls="access"
-                                >
-                                    <i className="fa-solid fa-gears menu-icon" />
-                                    <span className="menu-title">Employee</span>
-                                    <i className="menu-arrow" />
-                                </a>
-                                <div className="collapse" id="access">
-                                    <ul className="nav flex-column sub-menu">
-                                        {
-                                            checkPermission('settings') ? (
-                                                <li className="nav-item d-none d-lg-block">
-                                                    <NavLink to={'/basicuser'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
-                                                        <i className="fa-solid fa-sliders sub-menu-icon" />
-                                                        Basic User
-                                                    </NavLink>
-                                                </li>
                                             ) : null
                                         }
 

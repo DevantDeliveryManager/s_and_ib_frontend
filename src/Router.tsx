@@ -3,8 +3,6 @@ import Layout from './components/Layout'
 import React from 'react'
 import Login from './pages/user/Login'
 import Settings from './pages/main/Settings'
-import Designation from './pages/hr/Designation'
-import Employee from './pages/hr/Employee'
 import Role from './pages/access/Role'
 import Permission from './pages/access/Permission'
 import AssignRoleAndPermission from './pages/access/AssignRoleAndPermission'
@@ -21,6 +19,8 @@ import CreateRequisition from './pages/requisition/CreateRequisition'
 import RouteEntry from './pages/main/Route'
 import DeliveryPartner from './pages/Employee/DeliveryPartner'
 import RequisitionList from './pages/requisition/RequisitionList'
+
+
 const Router = () => {
     const checkPermission = usePermissionCheck();
 
@@ -45,25 +45,26 @@ const Router = () => {
                     />
                     <Route path='settings' element={checkPermission('settings') ? <Settings /> : <AccessDenied />} />
 
-
-                    {/* HR */}
-                    <Route path='designation' element={<Designation />} />
-                    <Route path='employee' element={<Employee />} />
-                    <Route path='basicuser' element={<BasicUser />} />
-                    <Route path='location' element={<Location />} />
-                    <Route path='admin' element={<Admin />} />
-                    <Route path='routeEntry' element={<RouteEntry />} />
-                    <Route path='deliverypatner' element={<DeliveryPartner />} />
-                    <Route path='requisitionlist' element={<RequisitionList />} />
                     {/* ACCESS */}
-                    <Route path='role' element={<Role />} />
-                    <Route path='permission' element={<Permission />} />
-                    <Route path='assignRoleAndPermission' element={<AssignRoleAndPermission />} />
+                    <Route path='role' element={checkPermission('role') ? <Role /> : <AccessDenied />} />
+                    <Route path='permission' element={checkPermission('permission') ? <Permission /> : <AccessDenied />} />
+                    <Route path='assignRoleAndPermission' element={checkPermission('assign_role_and_permission') ? <AssignRoleAndPermission /> : <AccessDenied />} />
+
+                    {/* MASTER ENTRY */}
+                    <Route path='location' element={checkPermission('location') ? <Location /> : <AccessDenied />} />
+                    <Route path='routeEntry' element={checkPermission('delivery_route') ? <RouteEntry /> : <AccessDenied />} />
+
+                    {/* EMPLOYEE OR USER */}
+                    <Route path='basicuser' element={checkPermission('besic_user') ? <BasicUser /> : <AccessDenied />} />
+                    <Route path='admin' element={checkPermission('admin') ? <Admin /> : <AccessDenied />} />
+                    <Route path='deliverypatner' element={checkPermission('delivery_partner') ? <DeliveryPartner /> : <AccessDenied />} />
 
                     {/* REQUISITION */}
-                    <Route path="createRequisition" element={<CreateRequisition />} />
-                    <Route path="requisitionForm" element={<RequisitionForm />} />
-                    <Route path="form" element={<Form />} />
+                    <Route path="createRequisition" element={checkPermission('create_requisition') ? <CreateRequisition /> : <AccessDenied />} />
+                    <Route path='requisitionlist' element={checkPermission('requisition_list') ? <RequisitionList /> : <AccessDenied />} />
+
+                    <Route path="requisitionForm" element={checkPermission('settings') ? <RequisitionForm /> : <AccessDenied />} />
+                    <Route path="form" element={checkPermission('settings') ? <Form /> : <AccessDenied />} />
                 </Route>
 
 
