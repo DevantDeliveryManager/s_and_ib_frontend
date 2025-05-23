@@ -127,6 +127,7 @@ const CreateRequisition = () => {
                                 billNo: '', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
                             }
                         );
+                        setVisible(false);
                     } else {
                         show("info", "Sorry!", response.message);
                     }

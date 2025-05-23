@@ -1,10 +1,15 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { getRequisitionApi } from "../../apis/requisition";
-import { FaCheck, FaCodePullRequest, FaEye, FaGear, FaList, FaMoneyBillTransfer, FaPenToSquare, FaPersonBiking, FaPersonShelter, FaPlus, FaRegTrashCan, FaXmark } from "react-icons/fa6"
+import { FaCheck, FaGear, FaPersonBiking, FaPersonShelter } from "react-icons/fa6";
+import useDateFormat from "../../hooks/useDateFormat";
+
+
 const RequisitionList = () => {
     const [requisitions, setRequisitions] = useState([]);
+
+    const { formatDate } = useDateFormat();
 
     const getRequisitionHandle = async () => {
         try {
@@ -22,15 +27,7 @@ const RequisitionList = () => {
             console.error("Error fetching requisitions:", error.message);
         }
     };
-    // Date formatter (e.g., "May 23, 2025")
-    const formatDate = (dateString: string) => {
-        const date = new Date(dateString);
-        return new Intl.DateTimeFormat("en-US", {
-            year: "numeric",
-            month: "short",
-            day: "2-digit"
-        }).format(date);
-    };
+
 
     useEffect(() => {
         getRequisitionHandle();
@@ -59,85 +56,84 @@ const RequisitionList = () => {
                             rowsPerPageOptions={[5, 10, 25, 50]}
                             tableStyle={{ minWidth: '50rem' }}
                         >
-                            <Column field="billNo" header="Bill No" style={{ width: '30%' }} />
-                            <Column field="uniqueNo" header="Unique No" style={{ width: '30%' }} />
+                            <Column field="billNo" header="Bill No" style={{ width: '15%' }} />
+                            <Column field="uniqueNo" header="Unique No" style={{ width: '15%' }} />
                             <Column
                                 header="Requisition Date"
                                 style={{ width: '20%' }}
                                 body={(rowData: any) => formatDate(rowData.requisitionDate)}
                             />
-
                             <Column field="shippedTo.name" header="Shipped To " style={{ width: '20%' }} />
-                            <Column field="originFrom.address" header="Origin From  " style={{ width: '30%' }} />
-                              <Column header="Status" style={{ width: '10%' }} body={(row) => (<>
-                                                                    {
-                                                                        <div className="btn-group">
-                                                                            {
-                                                                                row.status == 'delivered' ? (<button type="button" className="btn btn-success">
-                                                                                    Delivered
-                                                                                </button>) : row.status == 'received' ? (<button type="button" className="btn btn-success">
-                                                                                    Received
-                                                                                </button>) : row.status == 'selected' ? (<button type="button" className="btn btn-info">
-                                                                                    Selected
-                                                                                </button>) : row.status == 'processing' ? (<button type="button" className="btn btn-primary">
-                                                                                    Processed
-                                                                                </button>) : row.status == 'dispatch' ? (<button type="button" className="btn btn-primary">
-                                                                                    Dispatched
-                                                                                </button>) : row.status == 'rejected' ? (<button type="button" className="btn btn-danger">
-                                                                                    Rejected
-                                                                                </button>) : (<button type="button" className="btn btn-warning">
-                                                                                    Pending
-                                                                                </button>)
-                                                                            }
-                                                                            {
-                                                                                row.status != 'delivered' && row.status != 'rejected' && row.status != 'received' ? (
-                                                                                    <button
-                                                                                        type="button"
-                                                                                        className="btn btn-outline dropdown-toggle dropdown-toggle-split"
-                                                                                        id="dropdownMenuSplitButton3"
-                                                                                        data-toggle="dropdown"
-                                                                                        aria-haspopup="true"
-                                                                                        aria-expanded="false"
-                                                                                    >
-                                                                                        <span className="sr-only">Toggle Dropdown</span>
-                                                                                    </button>
-                                                                                ) : null
-                                                                            }
-                                                                            <div
-                                                                                className="dropdown-menu"
-                                                                                aria-labelledby="dropdownMenuSplitButton3"
-                                                                                x-placement="bottom-start"
-                                                                                style={{
-                                                                                    position: "absolute",
-                                                                                    transform: "translate3d(103px, 37px, 0px)",
-                                                                                    top: 0,
-                                                                                    left: 0,
-                                                                                    willChange: "transform"
-                                                                                }}
-                                                                            >
-                                                                                <a className={row.status == 'delivered' || row.status == 'received' || row.status == 'dispatch' || row.status == 'processing' || row.status == 'selected' ? 'dropdown-item btn disabled' : 'dropdown-item btn'}  >
-                                                                                    <FaCheck /> Selected
-                                                                                </a>
+                            <Column field="originFrom.address" header="Origin From  " style={{ width: '20%' }} />
+                            <Column header="Status" style={{ width: '10%' }} body={(row) => (<>
+                                {
+                                    <div className="btn-group">
+                                        {
+                                            row.status == 'delivered' ? (<button type="button" className="btn btn-success">
+                                                Delivered
+                                            </button>) : row.status == 'received' ? (<button type="button" className="btn btn-success">
+                                                Received
+                                            </button>) : row.status == 'selected' ? (<button type="button" className="btn btn-info">
+                                                Selected
+                                            </button>) : row.status == 'processing' ? (<button type="button" className="btn btn-primary">
+                                                Processed
+                                            </button>) : row.status == 'dispatch' ? (<button type="button" className="btn btn-primary">
+                                                Dispatched
+                                            </button>) : row.status == 'rejected' ? (<button type="button" className="btn btn-danger">
+                                                Rejected
+                                            </button>) : (<button type="button" className="btn btn-warning">
+                                                Pending
+                                            </button>)
+                                        }
+                                        {
+                                            row.status != 'delivered' && row.status != 'rejected' && row.status != 'received' ? (
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-outline dropdown-toggle dropdown-toggle-split"
+                                                    id="dropdownMenuSplitButton3"
+                                                    data-toggle="dropdown"
+                                                    aria-haspopup="true"
+                                                    aria-expanded="false"
+                                                >
+                                                    <span className="sr-only">Toggle Dropdown</span>
+                                                </button>
+                                            ) : null
+                                        }
+                                        <div
+                                            className="dropdown-menu"
+                                            aria-labelledby="dropdownMenuSplitButton3"
+                                            x-placement="bottom-start"
+                                            style={{
+                                                position: "absolute",
+                                                transform: "translate3d(103px, 37px, 0px)",
+                                                top: 0,
+                                                left: 0,
+                                                willChange: "transform"
+                                            }}
+                                        >
+                                            <a className={row.status == 'delivered' || row.status == 'received' || row.status == 'dispatch' || row.status == 'processing' || row.status == 'selected' ? 'dropdown-item btn disabled' : 'dropdown-item btn'}  >
+                                                <FaCheck /> Selected
+                                            </a>
 
-                                                                                {/* <a className={row.status == 'delivered' || row.status == 'received' || row.status == 'dispatch' || row.status == 'processing' || row.status == 'rejected' || row.status == 'selected' ? 'dropdown-item btn disabled' : 'dropdown-item btn'} onClick={() => statusVendorProposalHandle(row._id, 'rejected')}>
+                                            {/* <a className={row.status == 'delivered' || row.status == 'received' || row.status == 'dispatch' || row.status == 'processing' || row.status == 'rejected' || row.status == 'selected' ? 'dropdown-item btn disabled' : 'dropdown-item btn'} onClick={() => statusVendorProposalHandle(row._id, 'rejected')}>
                                                                                     <FaXmark /> Rejected
                                                                                 </a> */}
 
-                                                                                <a className={row.status == 'delivered' || row.status == 'dispatch' || row.status == 'received' || row.status == 'processing' ? 'dropdown-item btn disabled' : 'dropdown-item btn'}  >
-                                                                                    <FaGear /> Processed
-                                                                                </a>
+                                            <a className={row.status == 'delivered' || row.status == 'dispatch' || row.status == 'received' || row.status == 'processing' ? 'dropdown-item btn disabled' : 'dropdown-item btn'}  >
+                                                <FaGear /> Processed
+                                            </a>
 
-                                                                                <a className={row.status == 'delivered' || row.status == 'received' || row.status == 'dispatch' ? 'dropdown-item btn disabled' : 'dropdown-item btn'}  >
-                                                                                    <FaPersonBiking /> Dispatched
-                                                                                </a>
+                                            <a className={row.status == 'delivered' || row.status == 'received' || row.status == 'dispatch' ? 'dropdown-item btn disabled' : 'dropdown-item btn'}  >
+                                                <FaPersonBiking /> Dispatched
+                                            </a>
 
-                                                                                <a className={row.status == 'delivered' || row.status == 'received' ? 'dropdown-item btn disabled' : 'dropdown-item btn'}  >
-                                                                                    <FaPersonShelter /> Delivered
-                                                                                </a>
-                                                                            </div>
-                                                                        </div>
-                                                                    }
-                                                                </>)} />
+                                            <a className={row.status == 'delivered' || row.status == 'received' ? 'dropdown-item btn disabled' : 'dropdown-item btn'}  >
+                                                <FaPersonShelter /> Delivered
+                                            </a>
+                                        </div>
+                                    </div>
+                                }
+                            </>)} />
                         </DataTable>
                     </div>
                 </div>
