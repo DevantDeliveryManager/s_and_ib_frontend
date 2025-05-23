@@ -414,33 +414,7 @@ const filteredData = searchedData.filter((item: any) => item.userType === "deliv
 
                                                         </div>
                                                     </div>
-                                                    {/* <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleInputName1">Joining Date</label>
-                                                            <input
-                                                                type="date"
-                                                                className="form-control"
-                                                                id="exampleInputName1"
-                                                                name="joiningDate"
-                                                                value={formData.joiningDate}
-                                                                onChange={handleChange}
-                                                            />
-                                                        </div>
                                                     </div>
-                                                    <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleInputName1">Date of Birth</label>
-                                                            <input
-                                                                type="date"
-                                                                className="form-control"
-                                                                id="exampleInputName1"
-                                                                name="dob"
-                                                                value={formData.dob}
-                                                                onChange={handleChange}
-                                                            />
-                                                        </div>
-                                                    </div> */}
-                                                </div>
 
                                                 <div className="form-group">
                                                     <label>Upload Photo</label>
