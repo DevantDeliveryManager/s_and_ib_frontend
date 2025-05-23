@@ -17,6 +17,7 @@ import Admin from './pages/Employee/Admin'
 import Location from './pages/Location/Location'
 import RequisitionForm from './RequisitionForm/RequisitionForm'
 import Form from './RequisitionForm/Form'
+import CreateRequisition from './pages/requisition/CreateRequisition'
 
 
 const Router = () => {
@@ -28,8 +29,11 @@ const Router = () => {
         <HashRouter>
             <Routes>
                 <Route path="login" element={<Login />} />
+                <Route path="forgetpassword" element={<ForgetPassword />} />
 
+                {/* MAIN */}
                 <Route element={<Layout />}>
+                    <Route path="restpassword" element={<ResetPassword />} />
                     <Route
                         path="/"
                         element={
@@ -38,24 +42,27 @@ const Router = () => {
                             </React.Suspense>
                         }
                     />
-
                     <Route path='settings' element={checkPermission('settings') ? <Settings /> : <AccessDenied />} />
+
 
                     {/* HR */}
                     <Route path='designation' element={<Designation />} />
                     <Route path='employee' element={<Employee />} />
                     <Route path='basicuser' element={<BasicUser />} />
                     <Route path='location' element={<Location />} />
-                     <Route path='admin' element={<Admin />} />
+                    <Route path='admin' element={<Admin />} />
+
                     {/* ACCESS */}
                     <Route path='role' element={<Role />} />
                     <Route path='permission' element={<Permission />} />
                     <Route path='assignRoleAndPermission' element={<AssignRoleAndPermission />} />
-                    <Route path="restpassword" element={<ResetPassword />} />
+
+                    {/* REQUISITION */}
+                    <Route path="createRequisition" element={<CreateRequisition />} />
                     <Route path="requisitionForm" element={<RequisitionForm />} />
                     <Route path="form" element={<Form />} />
                 </Route>
-                <Route path="forgetpassword" element={<ForgetPassword />} />
+
 
             </Routes>
         </HashRouter>
