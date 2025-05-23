@@ -1,4 +1,4 @@
- import { DataTable } from 'primereact/datatable';
+import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 import { useToast } from '../../hooks/useToast';
 import { useEffect, useState } from 'react';
@@ -7,16 +7,16 @@ import { FaPenToSquare } from "react-icons/fa6";
 import { useDispatch, useSelector } from 'react-redux';
 import { ConfirmDialog } from 'primereact/confirmdialog';
 import Loading from '../../components/Loading';
-import { saveLocationApi, getLocationionApi, updateLocationApi } from '../../apis/location';
-import {saveLocation, getLocation, updateLocation } from '../../redux/slices/Location';
+import { saveRouteApi, getRouteApi, updateRouteApi } from '../../apis/route';
+import { saveRoute, getRoute, updateRoute } from '../../redux/slices/RouteSlice';
 
 
-const Location = () => {
+const Route = () => {
     const [loading, setLoading] = useState(false);
     const [id, setId] = useState(null);
-    const [formData, setFormdata] = useState({ name: "", address: "" ,lat:"",long:""});
+    const [formData, setFormdata] = useState({ name: "", routeNo: "", address: "", });
 
-    const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
+    const { route, isFetchRoute } = useSelector((state: any) => state.RouteSlice);
 
     const { toast, show } = useToast();
     const dispatch = useDispatch();
@@ -29,13 +29,13 @@ const Location = () => {
         }))
     }
 
-    const saveLocationHandle = async () => {
-        const emptyFields:any= [];
+    const saveRouteHandle = async () => {
+        const emptyFields: any = [];
         if (!formData.name) emptyFields.push("Name");
         if (!formData.address) {
             emptyFields.push("Address");
         }
-      if (emptyFields.length > 0) {
+        if (emptyFields.length > 0) {
             show("error", "Validation Failed", `Please fill in the required fields: ${emptyFields.join(", ")}`);
             return;
         }
@@ -43,10 +43,10 @@ const Location = () => {
 
         try {
             setLoading(true);
-            const request: any = await saveLocationApi(formData);
+            const request: any = await saveRouteApi(formData);
             const response = await request.json();
             if (request.status === 200) {
-                dispatch(saveLocation(response.saveData));
+                dispatch(saveRoute(response.saveData));
                 show("success", "Done", response.message);
                 handleCancle();
             } else {
@@ -58,22 +58,22 @@ const Location = () => {
             setLoading(false);
         }
     }
-    const updateLocationHandle = async () => {
-        const emptyFields:any= [];
+    const updateRouteHandle = async () => {
+        const emptyFields: any = [];
         if (!formData.name) emptyFields.push("Name");
         if (!formData.address) {
             emptyFields.push("Address");
         }
-      if (emptyFields.length > 0) {
+        if (emptyFields.length > 0) {
             show("error", "Validation Failed", `Please fill in the required fields: ${emptyFields.join(", ")}`);
             return;
         }
         try {
             setLoading(true);
-            const request: any = await updateLocationApi(id, formData);
+            const request: any = await updateRouteApi(id, formData);
             const response = await request.json();
             if (request.status === 200) {
-                dispatch(updateLocation(response.updateData));
+                dispatch(updateRoute(response.updateData));
                 show("success", "Done", response.message);
                 handleCancle();
             } else {
@@ -85,14 +85,14 @@ const Location = () => {
             setLoading(false);
         }
     }
-    const getLocationionHandle = async () => {
+    const getRouteionHandle = async () => {
         try {
             setLoading(true);
-            const request: any = await getLocationionApi();
+            const request: any = await getRouteApi();
             const response = await request.json();
- 
+
             if (request.status === 200) {
-                dispatch(getLocation(response.getData));
+                dispatch(getRoute(response.getData));
             } else {
                 show("info", "Sorry!", response.message);
             }
@@ -107,21 +107,20 @@ const Location = () => {
         setId(data._id);
         setFormdata({
             name: data.name,
-            address:data.address,
-            lat:data.lat,
-            long:data.long
+            routeNo: data.routeNo,
+            address: data.address,
         });
     }
     const handleCancle = () => {
         setId(null);
         setFormdata({
-            name: "", address: "",lat:"",long:""
+            name: "", routeNo: "", address: ""
         });
     }
 
     useEffect(() => {
-        if (isFetchLocation === false) {
-            getLocationionHandle();
+        if (isFetchRoute === false) {
+            getRouteionHandle();
         }
     }, []);
 
@@ -134,12 +133,12 @@ const Location = () => {
                 loading ? <Loading /> : <>
                     <div className="page-header">
                         <h3 className="page-title">
-                            Location
+                            Route
                         </h3>
                         <nav aria-label="breadcrumb">
                             <ol className="breadcrumb">
                                 <li className="breadcrumb-item"><a href="#">Dashboard</a></li>
-                                <li className="breadcrumb-item active" aria-current="page">Location</li>
+                                <li className="breadcrumb-item active" aria-current="page">Route</li>
                             </ol>
                         </nav>
                     </div>
@@ -161,6 +160,17 @@ const Location = () => {
                                             />
                                         </div>
                                         <div className="form-group">
+                                            <label htmlFor="exampleInputUsername1">Route No.</label>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Eg. About this routeNo"
+                                                name='routeNo'
+                                                value={formData?.routeNo}
+                                                onChange={handleChange}
+                                            />
+                                        </div>
+                                        <div className="form-group">
                                             <label htmlFor="exampleInputUsername1">Address</label>
                                             <input
                                                 type="address"
@@ -171,30 +181,8 @@ const Location = () => {
                                                 onChange={handleChange}
                                             />
                                         </div>
-                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Lat</label>
-                                            <input
-                                                type="number"
-                                                className="form-control"
-                                                placeholder="Eg. About this Address"
-                                                name='lat'
-                                                value={formData?.lat}
-                                                onChange={handleChange}
-                                            />
-                                        </div>
-                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Long</label>
-                                            <input
-                                                type="number"
-                                                className="form-control"
-                                                placeholder="Eg. About this Address"
-                                                name='long'
-                                                value={formData?.long}
-                                                onChange={handleChange}
-                                            />
-                                        </div>
                                         {
-                                            id ? <button type="submit" className="btn btn-primary mr-2" onClick={updateLocationHandle}>Update</button> : <button type="submit" className="btn btn-primary mr-2" onClick={saveLocationHandle}>Save</button>
+                                            id ? <button type="submit" className="btn btn-primary mr-2" onClick={updateRouteHandle}>Update</button> : <button type="submit" className="btn btn-primary mr-2" onClick={saveRouteHandle}>Save</button>
                                         }
                                         <button className="btn btn-light" onClick={handleCancle}>Cancel</button>
                                     </div>
@@ -204,13 +192,12 @@ const Location = () => {
                         <div className="col-md-8 grid-margin stretch-card">
                             <div className="card">
                                 <div className="card-body">
-                                    <h4 className="card-title">All Designations</h4>
-                                    <DataTable value={location} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]} tableStyle={{ minWidth: '20rem' }}>
+                                    <h4 className="card-title">All Route</h4>
+                                    <DataTable value={route} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]} tableStyle={{ minWidth: '20rem' }}>
 
                                         <Column field="name" header="Name" style={{ width: '20%' }}></Column>
+                                        <Column field="routeNo" header="Route No." style={{ width: '20%' }}></Column>
                                         <Column field="address" header="Address" style={{ width: '20%' }}></Column>
-                                         <Column field="lat" header="Lat" style={{ width: '20%' }}></Column>
-                                         <Column field="long" header="Long" style={{ width: '20%' }}></Column>
                                         <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
                                             <>
                                                 <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleEdit(rowData)} />
@@ -227,4 +214,4 @@ const Location = () => {
     )
 }
 
-export default Location      
+export default Route      

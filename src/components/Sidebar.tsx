@@ -72,6 +72,22 @@ const Sidebar = () => {
                                         Basic User
                                     </NavLink>
                                 </li>
+                                 <li className="nav-item d-none d-lg-block">
+                                    <NavLink to={'/deliverypatner'}
+                                    
+                                    className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
+                                        Delivery Partner
+                                    </NavLink>
+                                </li>
+                                <li className="nav-item d-none d-lg-block">
+                                    <NavLink to={'/routeEntry'}
+                                    
+                                    className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
+                                        Route
+                                    </NavLink>
+                                </li>
                             </ul>
                         </div>
                     </li>
