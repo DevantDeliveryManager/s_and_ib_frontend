@@ -2,6 +2,7 @@ import React from 'react'
 const Form = () => {
 return (
 <div>
+   
    <div className="row">
       <div className="col-lg-12">
          <div className="card">
@@ -336,6 +337,7 @@ return (
          </div>
       </div>
    </div>
+   
 </div>
 )
 }

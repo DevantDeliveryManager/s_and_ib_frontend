@@ -11,9 +11,9 @@ const Sidebar = () => {
                 <ul className="nav">
                     <li className="nav-item nav-profile">
                         <div className="nav-link">
-                            <div className="profile-image">
-                                <img src="./assets/images/logo.png" alt="image" />
-                            </div>
+                            {/* <div className="profile-image">
+                               
+                            </div> */}
                             <div className="profile-name">
                                 <p className="name">Welcome Admin</p>
                                 <p className="designation">Super Admin</p>
@@ -116,6 +116,18 @@ const Sidebar = () => {
                                                         Create Requisition
                                                     </NavLink>
                                                 </li>
+                                                
+                                            ) : null
+                                        }
+                                          {
+                                            checkPermission('settings') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/requisitionlist'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-sliders sub-menu-icon" />
+                                                         Requisition List
+                                                    </NavLink>
+                                                </li>
+                                                
                                             ) : null
                                         }
                                         

@@ -25,13 +25,13 @@ body{
     flex: 1; /* Takes up 1 part */
   }
 
-  table {
+  .tablerexquisitform table {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
   }
 
-  td {
+  .tablerexquisitform td {
     border: 1px solid #000;
     padding: 10px;
     font-size: 14px;
