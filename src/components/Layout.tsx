@@ -27,7 +27,7 @@ const Layout = () => {
     useEffect(() => {
         if (!user && !loggedIn) {
             getCurrentUser();
-            
+
         }
     }, [user, loggedIn])
 
@@ -37,7 +37,7 @@ const Layout = () => {
             <div className="container-scroller">
                 <Header />
                 <div className="container-fluid page-body-wrapper">
-                    <Sidebar />
+                    <Sidebar user={user} />
                     <div className="main-panel">
                         <div className="content-wrapper">
 

@@ -14,6 +14,19 @@ export const saveRequisitionApi = async (formData: object) => {
     return request;
 }
 
+export const updateRequisitionApproveStatusApi = async (id: String, status: String) => {
+    const options: object = {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateRequisitionApproveStatus/${id}/${status}`, options);
+    return request;
+}
+
 export const getRequisitionApi = async () => {
     const options: object = {
         method: 'GET',
