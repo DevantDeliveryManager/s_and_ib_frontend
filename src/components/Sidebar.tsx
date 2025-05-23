@@ -65,15 +65,15 @@ const Sidebar = () => {
                                 <a
                                     className="nav-link"
                                     data-toggle="collapse"
-                                    href="#access"
+                                    href="#requisition"
                                     aria-expanded="false"
-                                    aria-controls="access"
+                                    aria-controls="requisition"
                                 >
                                     <i className="fa-solid fa-gears menu-icon" />
                                     <span className="menu-title">Requisition</span>
                                     <i className="menu-arrow" />
                                 </a>
-                                <div className="collapse" id="access">
+                                <div className="collapse" id="requisition">
                                     <ul className="nav flex-column sub-menu">
                                         {
                                             checkPermission('settings') ? (
