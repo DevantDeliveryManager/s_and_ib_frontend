@@ -7,7 +7,7 @@ import PermissionSlice from "./slices/PermissionSlice.ts";
 import RoleSlice from "./slices/RoleSlice.ts";
 import PayrollHeadSlice from "./slices/HR/PayrollHeadSlice.ts";
 import LocationSlice from './slices/Location.ts'
-
+import RouteSlice from './slices/RouteSlice.ts'
 const store = configureStore({
     reducer: {
         LoadingSlice,
@@ -17,7 +17,8 @@ const store = configureStore({
         PermissionSlice,
         RoleSlice,
         PayrollHeadSlice,
-        LocationSlice
+        LocationSlice,
+        RouteSlice
     }
 })
 

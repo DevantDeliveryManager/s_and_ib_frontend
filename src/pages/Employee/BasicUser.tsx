@@ -8,14 +8,11 @@ import { Column } from "primereact/column"
 import { FaPenToSquare } from "react-icons/fa6"
 import Loading from "../../components/Loading"
 import useSearch from "../../hooks/useSearch"
-import { getDesignationApi } from "../../apis/designation"
-import { getDesignation } from "../../redux/slices/DesignationSlice"
 import { getEmployeeApi, saveEmployeeApi, statusUpdateEmployeeApi, updateEmployeeApi } from "../../apis/employee"
 import { getEmployee, saveEmployee, updateEmployee } from "../../redux/slices/EmployeeSlice"
-import useDateFormat from "../../hooks/useDateFormat"
-
-
-const BasicUser = () => {
+import { getLocationionApi } from '../../apis/location';
+import { getLocation } from '../../redux/slices/Location';
+const BasicUser=()=>{ 
     const [loading, setLoading] = useState(false);
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [formData, setFormData] = useState({
@@ -33,12 +30,14 @@ const BasicUser = () => {
     const [updateId, setUpdateId] = useState("");
 
     const { employees, isFetchEmployee } = useSelector((state: any) => state.EmployeeSlice);
-    const { designations, isFetchDesignation } = useSelector((state: any) => state.DesignationSlice);
 
+    const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
 
-    const { query, setQuery, filteredData } = useSearch(employees, ["name", "userId", "mobile", "email", "userType"]);
-    const { formatDateForDateField } = useDateFormat();
-    const { toast, show } = useToast();
+const { query, setQuery, filteredData: searchedData } = useSearch(employees, ["name", "userId", "mobile", "email", "userType"]);
+
+const filteredData = searchedData.filter((item: any) => item.userType === "basicuser");
+
+       const { toast, show } = useToast();
     const dispatch = useDispatch();
 
     const handleChange = (e: any) => {
@@ -200,6 +199,24 @@ const BasicUser = () => {
         }
     }
 
+    const getLocationHandle = async () => {
+        try {
+            setLoading(true);
+            const request: any = await getLocationionApi();
+            const response = await request.json();
+            console.log('api response is ', response)
+            if (request.status === 200) {
+                dispatch(getLocation(response.getData));
+            } else {
+                show("info", "Sorry!", response.message);
+            }
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        } finally {
+            setLoading(false);
+        }
+    }
+
     const handleUpdateClick = (data: any) => {
         confirmDialog({
             message: 'Are you sure you want to edit?',
@@ -224,23 +241,6 @@ const BasicUser = () => {
                 setUpdateId(data._id);
             }
         })
-    }
-
-    const getDesignationHandle = async () => {
-        try {
-            setLoading(true);
-            const request: any = await getDesignationApi();
-            const response = await request.json();
-            if (request.status === 200) {
-                dispatch(getDesignation(response.getData));
-            } else {
-                show("info", "Sorry!", response.message);
-            }
-        } catch (error: any) {
-            show("error", "Sorry!", error.message);
-        } finally {
-            setLoading(false);
-        }
     }
     const handleCancle = () => {
         confirmDialog({
@@ -271,8 +271,8 @@ const BasicUser = () => {
 
 
     useEffect(() => {
-        if (isFetchDesignation === false) {
-            getDesignationHandle();
+        if (isFetchLocation === false) {
+            getLocationHandle();
         }
         if (isFetchEmployee === false) {
             getEmployeeHandle();
@@ -289,12 +289,14 @@ const BasicUser = () => {
                 loading ? <Loading /> : <>
                     <div className="page-header">
                         <h3 className="page-title">
-                           Basic User
+                          Basic User
                         </h3>
                         <nav aria-label="breadcrumb">
                             <ol className="breadcrumb">
                                 <li className="breadcrumb-item"><a href="#">Dashboard</a></li>
-                                <li className="breadcrumb-item active" aria-current="page">Basic User</li>
+                                <li className="breadcrumb-item active" aria-current="page">Basic user
+
+                                </li>
                             </ol>
                         </nav>
                     </div>
@@ -305,11 +307,10 @@ const BasicUser = () => {
                                     isFormOpen ? (
                                         <div className="card-body">
                                             <div className="float-right">
-                                                <button className="btn btn-primary" onClick={() => setIsFormOpen(false)}>Show   Basic User</button>
+                                                <button className="btn btn-primary" onClick={() => setIsFormOpen(false)}>Show Employees</button>
                                             </div>
                                             <h4 className="card-title">Save or Update Employee</h4>
-                                            {/* <p className="card-description">Basic form elements</p> */}
-                                            <div className="forms-sample">
+                                                <div className="forms-sample">
                                                 <div className="row">
                                                     <div className="col-md-6">
                                                         <div className="form-group">
@@ -348,39 +349,29 @@ const BasicUser = () => {
 
                                                         </div>
                                                     </div>
-                                                    {/* <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleFormControlSelect1">Designation</label>
-                                                            <select className="form-control form-control-lg" id="exampleFormControlSelect1"
-                                                                name="designation"
-                                                                value={formData.designation}
-                                                                onChange={handleChange}
-                                                            >
-                                                                <option value="">Select designation</option>
-                                                                {
-                                                                    designations.map((x: any) => (
-                                                                        <option value={x._id} key={x._id}>{x.name}</option>
-                                                                    ))
-                                                                }
-                                                            </select>
-                                                        </div>
-                                                    </div> */}
                                                     <div className="col-md-6">
                                                         <div className="form-group">
-                                                            <label htmlFor="exampleFormControlSelect1">Location</label>
-                                                            <input
-                                                                type="text"
+                                                            <label htmlFor="locationSelect">Location</label>
+                                                            <select
                                                                 className="form-control"
-                                                                id="exampleInputEmail3"
-                                                                placeholder="Eg, Kolkata"
+                                                                id="locationSelect"
                                                                 name="location"
-                                                                value={formData?.location}
+                                                                value={formData?.location || ""}
                                                                 onChange={handleChange}
-                                                            />
-                                                            {!formData?.location?.trim() && (
-                                                                <small className="text-danger"><strong>Location is required.</strong></small>
-                                                            )}
+                                                            >
+                                                                <option value="">-- Select Location --</option>
+                                                                {location.map((loc: { _id: string; name: string }, index: number) => (
+                                                                    <option key={index} value={loc._id}>
+                                                                        {loc.name}
+                                                                    </option>
+                                                                ))}
 
+                                                            </select>
+                                                            {!formData?.location?.trim() && (
+                                                                <small className="text-danger">
+                                                                    <strong>Location is required.</strong>
+                                                                </small>
+                                                            )}
                                                         </div>
                                                     </div>
 
@@ -484,7 +475,7 @@ const BasicUser = () => {
                                                 <div className="float-right">
                                                     <button className="btn btn-success mb-3" onClick={() => setIsFormOpen(true)}>Add Employee</button>
                                                 </div>
-                                                <h4 className="card-title">Basic User List</h4>
+                                                <h4 className="card-title">Employees List</h4>
 
                                                 <div className="col-md-4 mb-3" style={{ justifySelf: "center" }}>
                                                     <input
@@ -507,9 +498,7 @@ const BasicUser = () => {
 
                                                                 <Column field="userId" header="Employee Id" style={{ width: '20%' }}></Column>
 
-                                                                <Column field="role.name" header="Role" style={{ width: '20%' }}></Column>
-
-                                                                <Column field="name" header="Name" style={{ width: '20%' }}></Column>
+                                                               <Column field="name" header="Name" style={{ width: '20%' }}></Column>
 
                                                                 <Column field="mobile" header="Phone" style={{ width: '20%' }}></Column>
 

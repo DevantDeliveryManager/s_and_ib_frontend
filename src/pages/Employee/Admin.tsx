@@ -20,7 +20,7 @@ const Admin = () => {
         email: "",
         location: "",
         mobile: "",
-        userType: "basicuser",
+        userType: "admin",
         designation: "",
         photo: "",
         password: ""
@@ -33,8 +33,10 @@ const Admin = () => {
 
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
 
-    const { query, setQuery, filteredData } = useSearch(employees, ["name", "userId", "mobile", "email", "userType"]);
-       const { toast, show } = useToast();
+    const { query, setQuery, filteredData: searchedData } = useSearch(employees, ["name", "userId", "mobile", "email", "userType"]);
+const filteredData = searchedData.filter((item: any) => item.userType === "admin");
+
+    const { toast, show } = useToast();
     const dispatch = useDispatch();
 
     const handleChange = (e: any) => {
@@ -59,9 +61,8 @@ const Admin = () => {
                 employeeForm.append('name', formData.name);
                 employeeForm.append('email', formData.email);
                 employeeForm.append('mobile', formData.mobile);
-                // employeeForm.append('designation', formData.designation);
                 employeeForm.append('location', formData.location);
-                employeeForm.append('userType', 'basicuser');
+                employeeForm.append('userType', 'admin');
                 employeeForm.append('photo', formData.photo);
 
                 try {
@@ -76,7 +77,7 @@ const Admin = () => {
                             name: "",
                             email: "",
                             mobile: "",
-                            userType: "basicuser",
+                            userType: "admin",
                             location: "",
                             designation: "",
                             photo: "",
@@ -115,7 +116,7 @@ const Admin = () => {
                 employeeForm.append('password', formData.password);
                 employeeForm.append('designation', formData.designation);
                 employeeForm.append('location', formData.location);
-                employeeForm.append('userType', 'basicuser');
+                employeeForm.append('userType', 'admin');
                 employeeForm.append('photo', formData.photo);
 
                 try {
@@ -180,7 +181,7 @@ const Admin = () => {
     }
 
     const getEmployeeHandle = async () => {
-        try {
+            try {
             setLoading(true);
             const request: any = await getEmployeeApi();
             const response = await request.json();
@@ -240,23 +241,7 @@ const Admin = () => {
         })
     }
 
-    // const getDesignationHandle = async () => {
-    //     try {
-    //         setLoading(true);
-    //         const request: any = await getDesignationApi();
-    //         const response = await request.json();
-    //         if (request.status === 200) {
-    //             dispatch(getDesignation(response.getData));
-    //         } else {
-    //             show("info", "Sorry!", response.message);
-    //         }
-    //     } catch (error: any) {
-    //         show("error", "Sorry!", error.message);
-    //     } finally {
-    //         setLoading(false);
-    //     }
-    // }
-    const handleCancle = () => {
+        const handleCancle = () => {
         confirmDialog({
             message: 'Are you sure? Any unsaved changes will be lost.',
             header: 'Cancel Confirmation',
@@ -322,8 +307,7 @@ const Admin = () => {
                                                 <button className="btn btn-primary" onClick={() => setIsFormOpen(false)}>Show Employees</button>
                                             </div>
                                             <h4 className="card-title">Save or Update Employee</h4>
-                                            {/* <p className="card-description">Basic form elements</p> */}
-                                            <div className="forms-sample">
+                                               <div className="forms-sample">
                                                 <div className="row">
                                                     <div className="col-md-6">
                                                         <div className="form-group">
@@ -427,32 +411,6 @@ const Admin = () => {
 
                                                         </div>
                                                     </div>
-                                                    {/* <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleInputName1">Joining Date</label>
-                                                            <input
-                                                                type="date"
-                                                                className="form-control"
-                                                                id="exampleInputName1"
-                                                                name="joiningDate"
-                                                                value={formData.joiningDate}
-                                                                onChange={handleChange}
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                    <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleInputName1">Date of Birth</label>
-                                                            <input
-                                                                type="date"
-                                                                className="form-control"
-                                                                id="exampleInputName1"
-                                                                name="dob"
-                                                                value={formData.dob}
-                                                                onChange={handleChange}
-                                                            />
-                                                        </div>
-                                                    </div> */}
                                                 </div>
 
                                                 <div className="form-group">
@@ -503,15 +461,12 @@ const Admin = () => {
                                                 <div className="col-md-12 grid-margin stretch-card">
                                                     <div className="card">
                                                         <div className="card-body">
-                                                            {/* <h4 className="card-title">Products</h4> */}
-                                                            <DataTable value={filteredData} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]} tableStyle={{ minWidth: '20rem' }}>
+                                                          <DataTable value={filteredData} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]} tableStyle={{ minWidth: '20rem' }}>
                                                                 <Column header="Photo" style={{ width: '20%' }}
                                                                     body={(rowData) => <><img src={rowData?.photo} style={{ width: 80, height: 80 }} /></>}
                                                                 ></Column>
 
                                                                 <Column field="userId" header="Employee Id" style={{ width: '20%' }}></Column>
-
-                                                                <Column field="role.name" header="Role" style={{ width: '20%' }}></Column>
 
                                                                 <Column field="name" header="Name" style={{ width: '20%' }}></Column>
 
