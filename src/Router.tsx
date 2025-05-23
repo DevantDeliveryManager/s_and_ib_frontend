@@ -18,7 +18,7 @@ import Location from './pages/Location/Location'
 import RequisitionForm from './RequisitionForm/RequisitionForm'
 import Form from './RequisitionForm/Form'
 import CreateRequisition from './pages/requisition/CreateRequisition'
-
+import RouteEntry from './pages/main/Route'
 
 const Router = () => {
     const checkPermission = usePermissionCheck();
@@ -51,7 +51,7 @@ const Router = () => {
                     <Route path='basicuser' element={<BasicUser />} />
                     <Route path='location' element={<Location />} />
                     <Route path='admin' element={<Admin />} />
-
+                    <Route path='routeEntry' element={<RouteEntry />} />
                     {/* ACCESS */}
                     <Route path='role' element={<Role />} />
                     <Route path='permission' element={<Permission />} />
