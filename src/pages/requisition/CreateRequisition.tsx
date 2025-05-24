@@ -29,7 +29,6 @@ const CreateRequisition = () => {
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
     const { employees, isFetchEmployee } = useSelector((state: any) => state.EmployeeSlice);
 
-
     // =========== HOOKS ===========
     const { toast, show } = useToast();
     const dispatch = useDispatch();
@@ -115,8 +114,6 @@ const CreateRequisition = () => {
             draggable: false,
             accept: async () => {
                 setLoading(true);
-                // const consignmentForm = new FormData();
-
                 try {
                     const request: any = await saveRequisitionApi(formData);
                     const response = await request.json();
