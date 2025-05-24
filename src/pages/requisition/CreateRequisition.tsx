@@ -19,11 +19,11 @@ const CreateRequisition = () => {
     const [visible, setVisible] = useState(false);
 
     const [formData, setFormData] = useState({
-        billNo: 'f', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
+        billNo: 'f', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', value: '', weight: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
     });
     const [routeList, setRouteList] = useState<any>([{ delhiveryPerson: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
 
-    const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, productRefNo: false, productDescription: false, originFrom: false, originCity: false, originHub: false, shippedTo: false, destinationCity: false, delhiveryRouteNo: false, delhiveryDate: false, delhiveryBy: false, receiverName: false, receivedDate: false, insuranceDetail: false, snibService: false, eWayBill: false, totalValue: false, insuredBy: false, liabilityType: false, netWeight: false, custGrossWeight: false, noOfPackages: false, othersInfo: false, additionalInfo: false });
+    const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, productRefNo: false, productDescription: false, originFrom: false, originCity: false, originHub: false, shippedTo: false, destinationCity: false, value: false, weight: false, delhiveryRouteNo: false, delhiveryDate: false, delhiveryBy: false, receiverName: false, receivedDate: false, insuranceDetail: false, snibService: false, eWayBill: false, totalValue: false, insuredBy: false, liabilityType: false, netWeight: false, custGrossWeight: false, noOfPackages: false, othersInfo: false, additionalInfo: false });
 
     // =========== GLOBAL STATES (REDUX) ============
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
@@ -123,7 +123,7 @@ const CreateRequisition = () => {
                         setRouteList([{ delhiveryPerson: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
                         setFormData(
                             {
-                                billNo: '', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
+                                billNo: '', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', value: '', weight: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
                             }
                         );
                         setVisible(false);
@@ -303,36 +303,36 @@ const CreateRequisition = () => {
                                                             <label htmlFor="Value">Value<span className="text-danger">*</span></label>
                                                             <input
                                                                 id="Value"
-                                                                className={`form-control ${formError.totalValue ? 'is-invalid' : ''}`}
+                                                                className={`form-control ${formError.value ? 'is-invalid' : ''}`}
                                                                 type="text"
-                                                                name="totalValue"
-                                                                value={formData.totalValue}
+                                                                name="value"
+                                                                value={formData.value}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
                                                             {
-                                                                formError.totalValue && <p className="text-danger float-right mr-1">Total value is required</p>
+                                                                formError.value && <p className="text-danger float-right mr-1">Value is required</p>
                                                             }
                                                         </div>
                                                     </div>
 
                                                     <div className='col-lg-4'>
                                                         <div className="form-group">
-                                                            <label htmlFor="Weight">New Weight<span className="text-danger">*</span></label>
+                                                            <label htmlFor="Weight">Weight<span className="text-danger">*</span></label>
                                                             <input
                                                                 id="Weight"
-                                                                className={`form-control ${formError.netWeight ? 'is-invalid' : ''}`}
+                                                                className={`form-control ${formError.weight ? 'is-invalid' : ''}`}
                                                                 type="text"
-                                                                name="netWeight"
-                                                                value={formData.netWeight}
+                                                                name="weight"
+                                                                value={formData.weight}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
                                                             {
-                                                                formError.netWeight && <p className="text-danger float-right mr-1">Net weigth is required</p>
+                                                                formError.weight && <p className="text-danger float-right mr-1">Weigth is required</p>
                                                             }
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-12'>
+                                                    <div className='col-lg-6'>
                                                         <div className="form-group">
                                                             <label htmlFor="Insurance Details">Insurance Details<span className="text-danger">*</span></label>
                                                             <input
@@ -349,18 +349,18 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-12">
+                                                    <div className="col-lg-6">
                                                         <div className="form-group">
                                                             <label htmlFor="productDescription">
                                                                 Product Description <span className="text-danger">*</span>
                                                             </label>
-                                                            <textarea
+                                                            <input
+                                                                id="Insurance Details"
                                                                 className={`form-control ${formError.productDescription ? 'is-invalid' : ''}`}
-                                                                id="productDescription"
+                                                                type="text"
                                                                 name="productDescription"
-                                                                rows={4}
                                                                 value={formData.productDescription}
-                                                                onChange={(e: any) => handleChange(e)}
+                                                                onChange={(e) => handleChange(e)}
                                                             />
                                                             {
                                                                 formError.productDescription && <p className="text-danger float-right mr-1">Product description is required</p>
@@ -391,7 +391,7 @@ const CreateRequisition = () => {
 
                                                     <div className='col-lg-6'>
                                                         <div className="form-group">
-                                                            <label htmlFor="Date">Delivery Date<span className="text-danger">*</span></label>
+                                                            <label htmlFor="Date">Date<span className="text-danger">*</span></label>
                                                             <input
                                                                 id="Date"
                                                                 className={`form-control ${formError.delhiveryDate ? 'is-invalid' : ''}`}
@@ -448,7 +448,7 @@ const CreateRequisition = () => {
                                                         <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Additional Details</h3>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="originCity">Origin City<span className="text-danger">*</span></label>
                                                             <input id="originCity" className={`form-control ${formError.originCity ? 'is-invalid' : ''}`}
@@ -462,7 +462,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="originHub">Origin Hub<span className="text-danger">*</span></label>
                                                             <input id="originHub" className={`form-control ${formError.originHub ? 'is-invalid' : ''}`}
@@ -476,7 +476,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="destinationCity">Destination City<span className="text-danger">*</span></label>
                                                             <input id="destinationCity" type="text"
@@ -491,7 +491,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="routeNo">Delivery Route No<span className="text-danger">*</span></label>
                                                             <select id="routeNo" className={`form-control form-control-lg ${formError.delhiveryRouteNo ? 'is-invalid' : ''}`}
@@ -508,7 +508,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="snibService">SNIB Service<span className="text-danger">*</span></label>
                                                             <input id="snibService" type="text"
@@ -523,7 +523,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="ewayBill">E-way Bill<span className="text-danger">*</span></label>
                                                             <input id="ewayBill" type="text"
@@ -538,7 +538,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="totalValue">Total Value<span className="text-danger">*</span></label>
                                                             <input id="totalValue" type="text"
@@ -553,7 +553,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="insuredBy">Insured by<span className="text-danger">*</span></label>
                                                             <input id="insuredBy" type="text"
@@ -568,7 +568,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="liabilityType">Liability Type<span className="text-danger">*</span></label>
                                                             <input id="liabilityType" type="text"
@@ -583,7 +583,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="netWeight">Net Weight (gm)<span className="text-danger">*</span></label>
                                                             <input id="netWeight" type="text"
@@ -598,7 +598,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="grossWeight">Cust Gross Weight (gm)<span className="text-danger">*</span></label>
                                                             <input id="grossWeight" type="text"
@@ -613,7 +613,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="packages">No. of Packages<span className="text-danger">*</span></label>
                                                             <input id="packages" type="text"
@@ -628,7 +628,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-12">
+                                                    <div className="col-lg-6">
                                                         <div className="form-group">
                                                             <label htmlFor="othersType">Others Info<span className="text-danger">*</span></label>
                                                             <input id="othersType" type="text"
@@ -643,7 +643,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-12">
+                                                    <div className="col-lg-6">
                                                         <div className="form-group">
                                                             <label htmlFor="additionalInfo">Additional Information<span className="text-danger">*</span></label>
                                                             <input id="additionalInfo" type="text"
