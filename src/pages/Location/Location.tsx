@@ -3,13 +3,12 @@ import { Column } from 'primereact/column';
 import { useToast } from '../../hooks/useToast';
 import { useEffect, useState } from 'react';
 import { Toast } from 'primereact/toast';
-import { FaPenToSquare } from "react-icons/fa6";
 import { useDispatch, useSelector } from 'react-redux';
-import { ConfirmDialog } from 'primereact/confirmdialog';
+import { ConfirmDialog, confirmDialog } from 'primereact/confirmdialog';
 import Loading from '../../components/Loading';
-import { saveLocationApi, getLocationionApi, updateLocationApi } from '../../apis/location';
-import {saveLocation, getLocation, updateLocation } from '../../redux/slices/Location';
-
+import { saveLocationApi, getLocationionApi, updateLocationApi,deleteLocationApi } from '../../apis/location';
+import {saveLocation, getLocation, updateLocation,deleteLocation } from '../../redux/slices/Location';
+import { FaPenToSquare, FaRegTrashCan } from "react-icons/fa6";
 
 const Location = () => {
     const [loading, setLoading] = useState(false);
@@ -103,6 +102,36 @@ const Location = () => {
         }
     }
 
+
+
+const deleteLocationHandle = async (id: any) => {
+        confirmDialog({
+            message: 'Do you want to delete this record?',
+            header: 'Delete Confirmation',
+            icon: 'pi pi-info-circle',
+            defaultFocus: 'reject',
+            acceptClassName: 'p-button-danger',
+            accept: async () => {
+                setLoading(true);
+                try {
+                    const request: any = await deleteLocationApi(id);
+                    const response = await request.json();
+                    if (request.status === 200) {
+                        dispatch(deleteLocation({ _id: id }));
+                        show("success", "Done", response.message);
+                    } else {
+                        show("info", "Sorry!", response.message);
+                    }
+                } catch (error: any) {
+                    show("error", "Sorry!", error.message);
+                } finally {
+                    setLoading(false);
+                }
+            },
+        });
+    }
+
+    
     const handleEdit = (data: any) => {
         setId(data._id);
         setFormdata({
@@ -122,7 +151,9 @@ const Location = () => {
     useEffect(() => {
         if (isFetchLocation === false) {
             getLocationionHandle();
+            ;
         }
+       
     }, []);
 
 
@@ -214,6 +245,7 @@ const Location = () => {
                                         <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
                                             <>
                                                 <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleEdit(rowData)} />
+                                                <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red"}}   onClick={() => deleteLocationHandle(rowData._id)}/>
                                             </>
                                         }></Column>
                                     </DataTable>

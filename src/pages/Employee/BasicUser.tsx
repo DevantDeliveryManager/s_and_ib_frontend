@@ -5,11 +5,11 @@ import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { DataTable } from "primereact/datatable"
 import { Column } from "primereact/column"
-import { FaPenToSquare } from "react-icons/fa6"
+import { FaPenToSquare, FaRegTrashCan } from "react-icons/fa6";
 import Loading from "../../components/Loading"
 import useSearch from "../../hooks/useSearch"
-import { getEmployeeApi, saveEmployeeApi, statusUpdateEmployeeApi, updateEmployeeApi } from "../../apis/employee"
-import { getEmployee, saveEmployee, updateEmployee } from "../../redux/slices/EmployeeSlice"
+import { getEmployeeApi, saveEmployeeApi, statusUpdateEmployeeApi, updateEmployeeApi,deleteUserApi } from "../../apis/employee"
+import { getEmployee, saveEmployee, updateEmployee ,deleteEmployee} from "../../redux/slices/EmployeeSlice"
 import { getLocationionApi } from '../../apis/location';
 import { getLocation } from '../../redux/slices/Location';
 const BasicUser=()=>{ 
@@ -62,10 +62,10 @@ const filteredData = searchedData.filter((item: any) => item.userType === "basic
                 employeeForm.append('name', formData.name);
                 employeeForm.append('email', formData.email);
                 employeeForm.append('mobile', formData.mobile);
-                // employeeForm.append('designation', formData.designation);
                 employeeForm.append('location', formData.location);
                 employeeForm.append('userType', 'basicuser');
                 employeeForm.append('photo', formData.photo);
+                 employeeForm.append('password', formData.password);
 
                 try {
                     const request: any = await saveEmployeeApi(employeeForm);
@@ -216,7 +216,32 @@ const filteredData = searchedData.filter((item: any) => item.userType === "basic
             setLoading(false);
         }
     }
-
+const deleteUserHandle = async (id: any) => {
+        confirmDialog({
+            message: 'Do you want to delete this record?',
+            header: 'Delete Confirmation',
+            icon: 'pi pi-info-circle',
+            defaultFocus: 'reject',
+            acceptClassName: 'p-button-danger',
+            accept: async () => {
+                setLoading(true);
+                try {
+                    const request: any = await deleteUserApi(id);
+                    const response = await request.json();
+                    if (request.status === 200) {
+                        dispatch(deleteEmployee({ _id: id }));
+                        show("success", "Done", response.message);
+                    } else {
+                        show("info", "Sorry!", response.message);
+                    }
+                } catch (error: any) {
+                    show("error", "Sorry!", error.message);
+                } finally {
+                    setLoading(false);
+                }
+            },
+        });
+    }
     const handleUpdateClick = (data: any) => {
         confirmDialog({
             message: 'Are you sure you want to edit?',
@@ -521,6 +546,7 @@ const filteredData = searchedData.filter((item: any) => item.userType === "basic
                                                                 <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
                                                                     <>
                                                                         <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleUpdateClick(rowData)} />
+                                                                             <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red" }} onClick={() => deleteUserHandle(rowData._id)} />
                                                                     </>
                                                                 }></Column>
                                                             </DataTable>

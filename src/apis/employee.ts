@@ -47,3 +47,17 @@ export const updateEmployeeApi = async (id: string | null, formData: object) => 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateEmployee/${id}`, options);
     return request;
 }
+
+
+export const deleteUserApi = async (id: any) => {
+    const options: object = {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/deleteUser/${id}`, options);
+    return request;
+}
