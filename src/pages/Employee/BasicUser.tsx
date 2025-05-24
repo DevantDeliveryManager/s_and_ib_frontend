@@ -30,7 +30,7 @@ const BasicUser=()=>{
     const [updateId, setUpdateId] = useState("");
 
     const { employees, isFetchEmployee } = useSelector((state: any) => state.EmployeeSlice);
-
+     const [formError, setFormError] = useState({ name: false, email: false, location: false, userType: false, password: false,mobile:false});
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
 
 const { query, setQuery, filteredData: searchedData } = useSearch(employees, ["name", "userId", "mobile", "email", "userType"]);
@@ -40,15 +40,37 @@ const filteredData = searchedData.filter((item: any) => item.userType === "basic
        const { toast, show } = useToast();
     const dispatch = useDispatch();
 
-    const handleChange = (e: any) => {
+  const handleChange = (e: any) => {
         const { name, value, files } = e.target;
         setFormData(pre => ({
             ...pre,
             [name]: files ? files[0] : value
         }))
+          setFormError((prevError) => ({
+            ...prevError,
+            [name]: !validateField(name, value)
+        }));
     }
+ const validateField = (name: string, value: string): boolean => {
+        switch (name) {
+            default:
+                return value.trim().length > 0;
+        }
+    };
+    const handleSave = async (e: React.FormEvent) => {
+         e.preventDefault();
+          const errors: any = {};
+        let isValid = true;
+        for (const [key, value] of Object.entries(formData)) {
+            const fieldIsValid = validateField(key, value);
+            errors[key] = !fieldIsValid;
+            if (!fieldIsValid) isValid = false;
+        }
+        setFormError(errors);
+        console.log(isValid, errors);
 
-    const handleSave = async () => {
+        if (!isValid) return;
+        console.log(formData);
         confirmDialog({
             message: 'Are you sure you want to save?',
             header: 'Save Confirmation',
@@ -308,261 +330,228 @@ const deleteUserHandle = async (id: any) => {
 
     return (
         <>
-            <ConfirmDialog />
-            <Toast ref={toast} />
-            {
-                loading ? <Loading /> : <>
-                    <div className="page-header">
-                        <h3 className="page-title">
-                          Basic User
-                        </h3>
-                        <nav aria-label="breadcrumb">
-                            <ol className="breadcrumb">
-                                <li className="breadcrumb-item"><a href="#">Dashboard</a></li>
-                                <li className="breadcrumb-item active" aria-current="page">Basic user
-
-                                </li>
-                            </ol>
-                        </nav>
-                    </div>
-                    <div className="row">
-                        <div className="col-12 grid-margin stretch-card">
-                            <div className="card">
-                                {
-                                    isFormOpen ? (
-                                        <div className="card-body">
-                                            <div className="float-right">
-                                                <button className="btn btn-primary" onClick={() => setIsFormOpen(false)}>Show Employees</button>
-                                            </div>
-                                            <h4 className="card-title">Save or Update Employee</h4>
-                                                <div className="forms-sample">
-                                                <div className="row">
-                                                    <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleInputName1">Full Name</label>
-                                                            <input
-                                                                type="text"
-                                                                className="form-control"
-                                                                id="exampleInputName1"
-                                                                placeholder="Eg, Jhon Dou"
-                                                                name="name"
-                                                                value={formData?.name}
-                                                                onChange={handleChange}
-                                                            />
-                                                            {!formData?.name?.trim() && (
-                                                                <small className="text-danger"><strong>Name is required.</strong></small>
-                                                            )}
-                                                        </div>
-                                                    </div>
-                                                    <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleInputName1">Password</label>
-                                                            <input
-                                                                type="text"
-                                                                className="form-control"
-                                                                id="exampleInputName1"
-                                                                placeholder="Eg, ABC!@#"
-                                                                name="password"
-                                                                value={formData?.password}
-                                                                onChange={handleChange}
-                                                            />
-                                                            {!formData?.password?.trim() ? (
-                                                                <small className="text-danger"><strong>Password is required.</strong></small>
-                                                            ) : formData.password.length < 6 ? (
-                                                                <small className="text-danger"><strong>Password must be at least 6 characters.</strong></small>
-                                                            ) : null}
-
-                                                        </div>
-                                                    </div>
-                                                    <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="locationSelect">Location</label>
-                                                            <select
-                                                                className="form-control"
-                                                                id="locationSelect"
-                                                                name="location"
-                                                                value={formData?.location || ""}
-                                                                onChange={handleChange}
-                                                            >
-                                                                <option value="">-- Select Location --</option>
-                                                                {location.map((loc: { _id: string; name: string }, index: number) => (
-                                                                    <option key={index} value={loc._id}>
-                                                                        {loc.name}
-                                                                    </option>
-                                                                ))}
-
-                                                            </select>
-                                                            {!formData?.location?.trim() && (
-                                                                <small className="text-danger">
-                                                                    <strong>Location is required.</strong>
-                                                                </small>
-                                                            )}
-                                                        </div>
-                                                    </div>
-
-                                                    <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleInputEmail3">Email</label>
-                                                            <input
-                                                                type="email"
-                                                                className="form-control"
-                                                                id="exampleInputEmail3"
-                                                                placeholder="Eg, jhondou@email.com"
-                                                                name="email"
-                                                                value={formData?.email}
-                                                                onChange={handleChange}
-                                                            />
-                                                            {!formData?.email?.trim() ? (
-                                                                <small className="text-danger"><strong>Email is required.</strong></small>
-                                                            ) : !/\S+@\S+\.\S+/.test(formData.email) && (
-                                                                <small className="text-danger"><strong>Email format is invalid.</strong></small>
-                                                            )}
-                                                        </div>
-                                                    </div>
-                                                    <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleInputEmail3">Mobile</label>
-                                                            <input
-                                                                type="number"
-                                                                className="form-control"
-                                                                id="exampleInputEmail3"
-                                                                placeholder="Eg, 9898989898"
-                                                                name="mobile"
-                                                                value={formData?.mobile}
-                                                                onChange={handleChange}
-                                                            />
-                                                            {!formData?.mobile?.trim() ? (
-                                                                <small className="text-danger"><strong>Mobile is required.</strong></small>
-                                                            ) : !/^\d{10}$/.test(formData.mobile) ? (
-                                                                <small className="text-danger"><strong>Mobile must be a 10-digit number.</strong></small>
-                                                            ) : null}
-
-                                                        </div>
-                                                    </div>
-                                                    {/* <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleInputName1">Joining Date</label>
-                                                            <input
-                                                                type="date"
-                                                                className="form-control"
-                                                                id="exampleInputName1"
-                                                                name="joiningDate"
-                                                                value={formData.joiningDate}
-                                                                onChange={handleChange}
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                    <div className="col-md-6">
-                                                        <div className="form-group">
-                                                            <label htmlFor="exampleInputName1">Date of Birth</label>
-                                                            <input
-                                                                type="date"
-                                                                className="form-control"
-                                                                id="exampleInputName1"
-                                                                name="dob"
-                                                                value={formData.dob}
-                                                                onChange={handleChange}
-                                                            />
-                                                        </div>
-                                                    </div> */}
-                                                </div>
-
-                                                <div className="form-group">
-                                                    <label>Upload Photo</label>
-                                                    <input type="file" name="img[]" className="file-upload-default" />
-                                                    <div className="input-group col-xs-12">
-                                                        <input
-                                                            type="file"
-                                                            className="form-control file-upload-info"
-                                                            placeholder="Upload Photo"
-                                                            defaultValue={formData.photo}
-                                                            name="photo"
-                                                            onChange={handleChange}
-                                                        />
-                                                        {
-                                                            updateImage ? (<img src={updateImage} alt="" width={100} height={100} />) : ''
-                                                        }
-                                                    </div>
-                                                </div>
-
-                                                {
-                                                    updateId ? (<button type="submit" className="btn btn-info mr-2" onClick={handleUpdate}>
-                                                        Update
-                                                    </button>) : (<button type="submit" className="btn btn-primary mr-2" onClick={handleSave}>
-                                                        Save
-                                                    </button>)
-                                                }
-
-                                                <button className="btn btn-light" onClick={handleCancle}>Cancel</button>
-                                            </div>
-                                        </div>) : (<>
-                                            <div className="card-body">
-                                                <div className="float-right">
-                                                    <button className="btn btn-success mb-3" onClick={() => setIsFormOpen(true)}>Add Employee</button>
-                                                </div>
-                                                <h4 className="card-title">Employees List</h4>
-
-                                                <div className="col-md-4 mb-3" style={{ justifySelf: "center" }}>
-                                                    <input
-                                                        type="text"
-                                                        className="form-control form-control-sm"
-                                                        placeholder="Search by Product Name or Category"
-                                                        value={query}
-                                                        onChange={(e) => setQuery(e.target.value)}
-                                                    />
-                                                </div>
-
-                                                <div className="col-md-12 grid-margin stretch-card">
-                                                    <div className="card">
-                                                        <div className="card-body">
-                                                            {/* <h4 className="card-title">Products</h4> */}
-                                                            <DataTable value={filteredData} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]} tableStyle={{ minWidth: '20rem' }}>
-                                                                <Column header="Photo" style={{ width: '20%' }}
-                                                                    body={(rowData) => <><img src={rowData?.photo} style={{ width: 80, height: 80 }} /></>}
-                                                                ></Column>
-
-                                                                <Column field="userId" header="Employee Id" style={{ width: '20%' }}></Column>
-
-                                                               <Column field="name" header="Name" style={{ width: '20%' }}></Column>
-
-                                                                <Column field="mobile" header="Phone" style={{ width: '20%' }}></Column>
-
-                                                                <Column field="email" header="Email" style={{ width: '20%' }}></Column>
-
-                                                                <Column header="Status" style={{ width: '20%' }} body={(row) => (<>
-                                                                    {
-                                                                        <div className="btn-group">
-                                                                            {
-                                                                                row.status == 'active' ? (<button type="button" className="btn btn-success" onClick={() => statusUpdateEmployeeHandle(row._id, 'inactive')}>
-                                                                                    Active
-                                                                                </button>) : row.status == 'inactive' ? (<button type="button" className="btn btn-danger" onClick={() => statusUpdateEmployeeHandle(row._id, 'active')}>
-                                                                                    Inactive
-                                                                                </button>) : 'N/A'
-                                                                            }
-                                                                        </div>
-                                                                    }
-                                                                </>)}></Column>
-
-                                                                <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
-                                                                    <>
-                                                                        <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleUpdateClick(rowData)} />
-                                                                             <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red" }} onClick={() => deleteUserHandle(rowData._id)} />
-                                                                    </>
-                                                                }></Column>
-                                                            </DataTable>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </>
-                                    )
-                                }
+                    <ConfirmDialog />
+                    <Toast ref={toast} />
+                    {
+                        loading ? <Loading /> : <>
+                            <div className="page-header">
+                                <h3 className="page-title">
+                                    Employees
+                                </h3>
+                                <nav aria-label="breadcrumb">
+                                    <ol className="breadcrumb">
+                                        <li className="breadcrumb-item"><a href="#">Dashboard</a></li>
+                                        <li className="breadcrumb-item active" aria-current="page">Employees</li>
+                                    </ol>
+                                </nav>
                             </div>
-                        </div>
-                    </div>
+                            <div className="row">
+                                <div className="col-12 grid-margin stretch-card">
+                                    <div className="card">
+                                        {
+                                            isFormOpen ? (
+                                                <div className="card-body">
+                                                    <div className="float-right">
+                                                        <button className="btn btn-primary" onClick={() => setIsFormOpen(false)}>Show Employees</button>
+                                                    </div>
+                                                    <h4 className="card-title">Save or Update Employee</h4>
+                                                    <div className="forms-sample">
+                                                        <div className="row">
+                                                            <div className="col-md-6">
+                                                                <div className="form-group">
+        
+                                                                    <label htmlFor="exampleInputName1">Full Name <span className="text-danger">*</span></label>
+                                                                    <input
+                                                                        type="text"
+        
+                                                                        className={`form-control ${formError.name ? 'is-invalid' : ''}`}
+                                                                        id="exampleInputName1"
+                                                                        placeholder="Eg, Jhon Dou"
+                                                                        name="name"
+                                                                        value={formData?.name}
+                                                                        onChange={handleChange}
+                                                                    />
+                                                                    {
+                                                                        formError.name && <p className="text-danger float-right mr-1">please enter valid Name</p>
+                                                                    }
+                                                                </div>
+                                                            </div>
+                                                            <div className="col-md-6">
+                                                                <div className="form-group">
+        
+                                                                    <label htmlFor="exampleInputName1">Password <span className="text-danger">*</span></label>
+                                                                    <input
+                                                                        type="text"
+                                                                        className={`form-control ${formError.password ? 'is-invalid' : ''}`}
+                                                                        id="exampleInputName1"
+                                                                        placeholder="Eg, ABC!@#"
+                                                                        name="password"
+                                                                        value={formData?.password}
+                                                                        onChange={handleChange}
+                                                                    />
+                                                                    {
+                                                                        formError.password && <p className="text-danger float-right mr-1">please enter valid Password</p>
+                                                                    }
+                                                                </div>
+                                                            </div>
+                                                            <div className="col-md-6">
+                                                                <div className="form-group">
+                                                                    <label htmlFor="locationSelect">Location <span className="text-danger">*</span></label>
+                                                                    <select
+        
+                                                                        className={`form-control ${formError.location ? 'is-invalid' : ''}`}
+                                                                        id="locationSelect"
+                                                                        name="location"
+                                                                        value={formData?.location || ""}
+                                                                        onChange={handleChange}
+                                                                    >
+                                                                        <option value="">-- Select Location --</option>
+                                                                        {location.map((loc: { _id: string; name: string }, index: number) => (
+                                                                            <option key={index} value={loc._id}>
+                                                                                {loc.name}
+                                                                            </option>
+                                                                        ))}
+        
+                                                                    </select>
+                                                                    {
+                                                                        formError.location && <p className="text-danger float-right mr-1">please enter valid location</p>
+                                                                    }
+                                                                </div>
+                                                            </div>
+        
+                                                            <div className="col-md-6">
+                                                                <div className="form-group">
+                                                                    <label htmlFor="exampleInputEmail3">Email<span className="text-danger">*</span></label>
+                                                                    <input
+                                                                        type="email"
+                                                                        className={`form-control ${formError.email ? 'is-invalid' : ''}`}
+                                                                        id="exampleInputEmail3"
+                                                                        placeholder="Eg, jhondou@email.com"
+                                                                        name="email"
+                                                                        value={formData?.email}
+                                                                        onChange={handleChange}
+                                                                    />
+                                                                    {
+                                                                        formError.email && <p className="text-danger float-right mr-1">please enter valid Email</p>
+                                                                    }
+                                                                </div>
+                                                            </div>
+                                                            <div className="col-md-6">
+                                                                <div className="form-group">
+        
+                                                                    <label htmlFor="exampleInputEmail3">Mobile <span className="text-danger">*</span></label>
+                                                                    <input
+                                                                        type="number"
+                                                                        className={`form-control ${formError.mobile ? 'is-invalid' : ''}`}
+                                                                        id="exampleInputEmail3"
+                                                                        placeholder="Eg, 9898989898"
+                                                                        name="mobile"
+                                                                        value={formData?.mobile}
+                                                                        onChange={handleChange}
+                                                                    />
+                                                                    {
+                                                                        formError.mobile && <p className="text-danger float-right mr-1">please enter valid Mobile No.</p>
+                                                                    }
+        
+                                                                </div>
+                                                            </div>
+                                                        </div>
+        
+                                                        <div className="form-group">
+                                                            <label>Upload Photo</label>
+                                                            <input type="file" name="img[]" className="file-upload-default" />
+                                                            <div className="input-group col-xs-12">
+                                                                <input
+                                                                    type="file"
+                                                                    className="form-control file-upload-info"
+                                                                    placeholder="Upload Photo"
+                                                                    defaultValue={formData.photo}
+                                                                    name="photo"
+                                                                    onChange={handleChange}
+                                                                />
+                                                                {
+                                                                    updateImage ? (<img src={updateImage} alt="" width={100} height={100} />) : ''
+                                                                }
+                                                            </div>
+                                                        </div>
+        
+                                                        {
+                                                            updateId ? (<button type="submit" className="btn btn-info mr-2" onClick={handleUpdate}>
+                                                                Update
+                                                            </button>) : (<button type="submit" className="btn btn-primary mr-2" onClick={handleSave}>
+                                                                Save
+                                                            </button>)
+                                                        }
+        
+                                                        <button className="btn btn-light" onClick={handleCancle}>Cancel</button>
+                                                    </div>
+                                                </div>) : (<>
+                                                    <div className="card-body">
+                                                        <div className="float-right">
+                                                            <button className="btn btn-success mb-3" onClick={() => setIsFormOpen(true)}>Add Employee</button>
+                                                        </div>
+                                                        <h4 className="card-title">Employees List</h4>
+        
+                                                        <div className="col-md-4 mb-3" style={{ justifySelf: "center" }}>
+                                                            <input
+                                                                type="text"
+                                                                className="form-control form-control-sm"
+                                                                placeholder="Search by Product Name or Category"
+                                                                value={query}
+                                                                onChange={(e) => setQuery(e.target.value)}
+                                                            />
+                                                        </div>
+        
+                                                        <div className="col-md-12 grid-margin stretch-card">
+                                                            <div className="card">
+                                                                <div className="card-body">
+                                                                    <DataTable value={filteredData} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]} tableStyle={{ minWidth: '20rem' }}>
+                                                                        <Column header="Photo" style={{ width: '20%' }}
+                                                                            body={(rowData) => <><img src={rowData?.photo} style={{ width: 80, height: 80 }} /></>}
+                                                                        ></Column>
+        
+                                                                        <Column field="userId" header="Employee Id" style={{ width: '20%' }}></Column>
+        
+                                                                        <Column field="name" header="Name" style={{ width: '20%' }}></Column>
+        
+                                                                        <Column field="mobile" header="Phone" style={{ width: '20%' }}></Column>
+        
+                                                                        <Column field="email" header="Email" style={{ width: '20%' }}></Column>
+        
+                                                                        <Column header="Status" style={{ width: '20%' }} body={(row) => (<>
+                                                                            {
+                                                                                <div className="btn-group">
+                                                                                    {
+                                                                                        row.status == 'active' ? (<button type="button" className="btn btn-success" onClick={() => statusUpdateEmployeeHandle(row._id, 'inactive')}>
+                                                                                            Active
+                                                                                        </button>) : row.status == 'inactive' ? (<button type="button" className="btn btn-danger" onClick={() => statusUpdateEmployeeHandle(row._id, 'active')}>
+                                                                                            Inactive
+                                                                                        </button>) : 'N/A'
+                                                                                    }
+                                                                                </div>
+                                                                            }
+                                                                        </>)}></Column>
+        
+                                                                        <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
+                                                                            <>
+                                                                                <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleUpdateClick(rowData)} />
+                                                                                <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red" }} onClick={() => deleteUserHandle(rowData._id)} />
+                                                                            </>
+                                                                        }></Column>
+                                                                    </DataTable>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </>
+                                            )
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </>
+                    }
                 </>
-            }
-        </>
     )
 }
 
