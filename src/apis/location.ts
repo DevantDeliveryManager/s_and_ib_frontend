@@ -48,3 +48,17 @@ export const updateLocationApi = async (id: string | null, formData: object) => 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateLocation/${id}`, options);
     return request;
 }
+
+
+export const statusUpdateLocationApi = async (id: any, status: String) => {
+    const options: object = {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/statusUpdatLocation/${id}/${status}`, options);
+    return request;
+}
