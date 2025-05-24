@@ -1,26 +1,38 @@
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { saveRequisitionApi } from "../../apis/requisition";
 import { useToast } from "../../hooks/useToast";
 import { Toast } from "primereact/toast";
 import Loading from "../../components/Loading";
 import { Dialog } from "primereact/dialog";
+import { useDispatch, useSelector } from "react-redux";
+import { getLocationionApi } from "../../apis/location";
+import { getLocation } from "../../redux/slices/Location";
+import { getEmployeeApi } from "../../apis/employee";
+import { getEmployee } from "../../redux/slices/EmployeeSlice";
+import { saveRequisition } from "../../redux/slices/RequisitionSlice";
 
 
 const CreateRequisition = () => {
-    // ========== STATES ==========
+    // ========== LOCAL STATES ==========
     const [loading, setLoading] = useState(false);
     const [visible, setVisible] = useState(false);
 
     const [formData, setFormData] = useState({
-        billNo: 'f', requisitionDate: '', productRefNo: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: ''
+        billNo: 'f', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
     });
-    const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, productRefNo: false, originFrom: false, originCity: false, originHub: false, shippedTo: false, destinationCity: false, delhiveryRouteNo: false, delhiveryDate: false, delhiveryBy: false, insuranceDetail: false, snibService: false, eWayBill: false, totalValue: false, insuredBy: false, liabilityType: false, netWeight: false, custGrossWeight: false, noOfPackages: false, othersInfo: false, additionalInfo: false });
+    const [routeList, setRouteList] = useState<any>([{ delhiveryPerson: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
 
+    const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, productRefNo: false, productDescription: false, originFrom: false, originCity: false, originHub: false, shippedTo: false, destinationCity: false, delhiveryRouteNo: false, delhiveryDate: false, delhiveryBy: false, receiverName: false, receivedDate: false, insuranceDetail: false, snibService: false, eWayBill: false, totalValue: false, insuredBy: false, liabilityType: false, netWeight: false, custGrossWeight: false, noOfPackages: false, othersInfo: false, additionalInfo: false });
+
+    // =========== GLOBAL STATES (REDUX) ============
+    const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
+    const { employees, isFetchEmployee } = useSelector((state: any) => state.EmployeeSlice);
 
 
     // =========== HOOKS ===========
     const { toast, show } = useToast();
+    const dispatch = useDispatch();
 
 
     // ============ FORM DATA HANDLER ===========
@@ -38,21 +50,35 @@ const CreateRequisition = () => {
     }
 
     // =========== FORM VALIDATION ============
-    const validateField = (name: string, value: string): boolean => {
+    const validateField = (name: String, value: String | any[]): boolean => {
         switch (name) {
+            case "routeList":
+                return value.length > 0;
+
             default:
                 return value.trim().length > 0;
         }
     };
 
+
+    const addRoute = () => {
+        if (routeList[routeList.length - 1].delhiveryPerson === '' || routeList[routeList.length - 1].pickupFrom === '' || routeList[routeList.length - 1].pickupDate === '' || routeList[routeList.length - 1].dropOutAt === '' || routeList[routeList.length - 1].dropOutDate === '') {
+            show("warn", "Warning!", "Please fill all the fields");
+            return;
+        }
+        setRouteList((prevData: any) => ([...prevData, { delhiveryPerson: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]));
+    }
+
+    const handleChangeRoute = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>, index: number) => {
+        const { name, value } = e.target;
+        const updatedRoutes = [...routeList];
+        updatedRoutes[index][name] = value;
+        setRouteList(updatedRoutes);
+    };
+
     // ============= FORM SUBMISSION ============
-    const saveRequisition = (e: React.FormEvent) => {
+    const updateRouteList = (e: React.FormEvent) => {
         e.preventDefault();
-
-
-        // setVisible(true);
-        // return;
-
 
         // form validation
         const errors: any = {};
@@ -63,10 +89,21 @@ const CreateRequisition = () => {
             if (!fieldIsValid) isValid = false;
         }
         setFormError(errors);
-        console.log(isValid, errors);
-
         if (!isValid) return;
-        console.log(formData);
+        setVisible(true);
+    }
+
+    const saveRequisitionHandle = () => {
+        // form validation
+        const errors: any = {};
+        let isValid = true;
+        for (const [key, value] of Object.entries(formData)) {
+            const fieldIsValid = validateField(key, value);
+            errors[key] = !fieldIsValid;
+            if (!fieldIsValid) isValid = false;
+        }
+        setFormError(errors);
+        if (!isValid) { setVisible(false); return };
 
         // if form is valid, show confirmation dialog to save
         confirmDialog({
@@ -78,18 +115,21 @@ const CreateRequisition = () => {
             draggable: false,
             accept: async () => {
                 setLoading(true);
-                const consignmentForm = new FormData();
+                // const consignmentForm = new FormData();
 
                 try {
-                    const request: any = await saveRequisitionApi(consignmentForm);
+                    const request: any = await saveRequisitionApi(formData);
                     const response = await request.json();
                     if (request.status === 200) {
+                        dispatch(saveRequisition(response.requisition));
                         show("success", "Done", response.message);
+                        setRouteList([{ delhiveryPerson: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
                         setFormData(
                             {
-                                billNo: '', requisitionDate: '', productRefNo: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: ''
+                                billNo: '', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
                             }
                         );
+                        setVisible(false);
                     } else {
                         show("info", "Sorry!", response.message);
                     }
@@ -102,6 +142,61 @@ const CreateRequisition = () => {
         })
     }
 
+    const getLocationionHandle = async () => {
+        try {
+            setLoading(true);
+            const request: any = await getLocationionApi();
+            const response = await request.json();
+
+            if (request.status === 200) {
+                dispatch(getLocation(response.getData));
+            } else {
+                show("info", "Sorry!", response.message);
+            }
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    const getEmployeeHandle = async () => {
+        try {
+            setLoading(true);
+            const request: any = await getEmployeeApi();
+            const response = await request.json();
+            if (request.status === 200) {
+                dispatch(getEmployee(response.getData));
+            } else {
+                show("info", "Sorry!", response.message);
+            }
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    // ============ USE EFFECTS ============
+    useEffect(() => {
+        setFormData((prevData) => ({
+            ...prevData,
+            routeList: routeList
+        }));
+    }, [routeList])
+
+    useEffect(() => {
+        console.log(formData);
+    }, [formData])
+
+    useEffect(() => {
+        if (isFetchLocation === false) {
+            getLocationionHandle();
+        }
+        if (isFetchEmployee === false) {
+            getEmployeeHandle();
+        }
+    }, []);
 
     return (
         <>
@@ -121,7 +216,7 @@ const CreateRequisition = () => {
                                             id="signupForm"
                                             method="get"
                                             action="#"
-                                            onSubmit={(e) => saveRequisition(e)}
+                                            onSubmit={(e) => updateRouteList(e)}
                                         >
                                             <fieldset>
                                                 <div className='row'>
@@ -129,24 +224,6 @@ const CreateRequisition = () => {
                                                     <div className='col-lg-12'>
                                                         <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Primary details</h3>
                                                     </div>
-
-                                                    {/* <div className='col-lg-6'>
-                                            <div className="form-group">
-                                                <label htmlFor="Bill No">Bill No</label>
-                                                <input
-                                                    id="Bill No"
-                                                    className={`form-control ${formError.billNo ? 'is-invalid' : ''}`}
-                                                    name="billNo"
-                                                    type="text"
-                                                    value={formData.billNo}
-                                                    onChange={(e) => handleChange(e)}
-                                                />
-
-                                                {
-                                                    formError.billNo && <p className="text-danger float-right mr-1">Bill No is required</p>
-                                                }
-                                            </div>
-                                        </div> */}
 
                                                     <div className='col-lg-2'>
                                                         <div className="form-group">
@@ -173,8 +250,12 @@ const CreateRequisition = () => {
                                                                 value={formData.originFrom}
                                                                 onChange={(e: any) => handleChange(e)}
                                                             >
-                                                                <option value="Origin Form">Origin Form</option>
-                                                                <option value="Origin">Origin</option>
+                                                                <option value="">Select an origin</option>
+                                                                {
+                                                                    location.map((item: any, index: number) => (
+                                                                        <option key={index} value={item._id}>{item.name}</option>
+                                                                    ))
+                                                                }
                                                             </select>
                                                             {
                                                                 formError.originFrom && <p className="text-danger float-right mr-1">Origin from location is required</p>
@@ -184,22 +265,26 @@ const CreateRequisition = () => {
 
                                                     <div className='col-lg-5'>
                                                         <div className="form-group">
-                                                            <label htmlFor="To be shipped to">To be shipped to<span className="text-danger">*</span></label>
+                                                            <label htmlFor="To be shipped to">Shipped to<span className="text-danger">*</span></label>
                                                             <select id="To be shipped to" className={`form-control form-control-lg ${formError.shippedTo ? 'is-invalid' : ''}`}
                                                                 name="shippedTo"
                                                                 value={formData.shippedTo}
                                                                 onChange={(e: any) => handleChange(e)}
                                                             >
-                                                                <option value="shippedTo Form">shippedTo to</option>
-                                                                <option value="shippedTo">shippedTo</option>
+                                                                <option value="">Select shipped to</option>
+                                                                {
+                                                                    location.map((item: any, index: number) => (
+                                                                        <option key={index} value={item._id}>{item.name}</option>
+                                                                    ))
+                                                                }
                                                             </select>
                                                             {
-                                                                formError.shippedTo && <p className="text-danger float-right mr-1">Shipped to location in required</p>
+                                                                formError.shippedTo && <p className="text-danger float-right mr-1">Shipped to location is required</p>
                                                             }
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-3'>
+                                                    <div className='col-lg-4'>
                                                         <div className="form-group">
                                                             <label htmlFor="Product Ref No">Product Ref No<span className="text-danger">*</span></label>
                                                             <input
@@ -216,7 +301,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-3'>
+                                                    <div className='col-lg-4'>
                                                         <div className="form-group">
                                                             <label htmlFor="Value">Value<span className="text-danger">*</span></label>
                                                             <input
@@ -228,12 +313,12 @@ const CreateRequisition = () => {
                                                                 onChange={(e) => handleChange(e)}
                                                             />
                                                             {
-                                                                formError.totalValue && <p className="text-danger float-right mr-1">Shipped to location in required</p>
+                                                                formError.totalValue && <p className="text-danger float-right mr-1">Total value is required</p>
                                                             }
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-3'>
+                                                    <div className='col-lg-4'>
                                                         <div className="form-group">
                                                             <label htmlFor="Weight">New Weight<span className="text-danger">*</span></label>
                                                             <input
@@ -245,12 +330,12 @@ const CreateRequisition = () => {
                                                                 onChange={(e) => handleChange(e)}
                                                             />
                                                             {
-                                                                formError.netWeight && <p className="text-danger float-right mr-1">Shipped to location in required</p>
+                                                                formError.netWeight && <p className="text-danger float-right mr-1">Net weigth is required</p>
                                                             }
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-3'>
+                                                    <div className='col-lg-12'>
                                                         <div className="form-group">
                                                             <label htmlFor="Insurance Details">Insurance Details<span className="text-danger">*</span></label>
                                                             <input
@@ -267,15 +352,22 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-12'>
+                                                    <div className="col-lg-12">
                                                         <div className="form-group">
-                                                            <label htmlFor="exampleTextarea1">Product Description<span className="text-danger">*</span></label>
+                                                            <label htmlFor="productDescription">
+                                                                Product Description <span className="text-danger">*</span>
+                                                            </label>
                                                             <textarea
-                                                                className="form-control"
-                                                                id="exampleTextarea1"
+                                                                className={`form-control ${formError.productDescription ? 'is-invalid' : ''}`}
+                                                                id="productDescription"
+                                                                name="productDescription"
                                                                 rows={4}
-                                                            // defaultValue={formData}
+                                                                value={formData.productDescription}
+                                                                onChange={(e: any) => handleChange(e)}
                                                             />
+                                                            {
+                                                                formError.productDescription && <p className="text-danger float-right mr-1">Product description is required</p>
+                                                            }
                                                         </div>
                                                     </div>
 
@@ -283,7 +375,7 @@ const CreateRequisition = () => {
                                                         <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment</h3>
                                                     </div>
 
-                                                    <div className='col-lg-4'>
+                                                    <div className='col-lg-6'>
                                                         <div className="form-group">
                                                             <label htmlFor="Delivery By">Delivery By<span className="text-danger">*</span></label>
                                                             <input
@@ -300,7 +392,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-4'>
+                                                    <div className='col-lg-6'>
                                                         <div className="form-group">
                                                             <label htmlFor="Date">Delivery Date<span className="text-danger">*</span></label>
                                                             <input
@@ -317,71 +409,41 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-4'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Name">Name</label>
-                                                            <input
-                                                                id="Name"
-                                                                className="form-control"
-                                                                name="Name"
-                                                                type="text"
-                                                            />
-                                                        </div>
-                                                    </div>
-
                                                     <div className='col-lg-12'>
                                                         <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Received By</h3>
                                                     </div>
 
                                                     <div className='col-lg-6'>
                                                         <div className="form-group">
-                                                            <label htmlFor="Name">Name</label>
+                                                            <label htmlFor="Name">Name<span className="text-danger">*</span></label>
                                                             <input
                                                                 id="Name"
-                                                                className="form-control"
-                                                                name="Name"
+                                                                className={`form-control ${formError.receiverName ? 'is-invalid' : ''}`}
+                                                                name="receiverName"
                                                                 type="text"
+                                                                value={formData.receiverName}
+                                                                onChange={(e) => handleChange(e)}
                                                             />
+                                                            {
+                                                                formError.receiverName && <p className="text-danger float-right mr-1">Receiver name is required</p>
+                                                            }
                                                         </div>
                                                     </div>
 
                                                     <div className='col-lg-6'>
                                                         <div className="form-group">
-                                                            <label htmlFor="Date">Date</label>
+                                                            <label htmlFor="Date">Date<span className="text-danger">*</span></label>
                                                             <input
                                                                 id="Date"
-                                                                className="form-control"
-                                                                name="Date"
+                                                                className={`form-control ${formError.receivedDate ? 'is-invalid' : ''}`}
+                                                                name="receivedDate"
                                                                 type="date"
+                                                                value={formData.receivedDate}
+                                                                onChange={(e) => handleChange(e)}
                                                             />
-                                                        </div>
-                                                    </div>
-
-                                                    <div className='col-lg-12'>
-                                                        <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Delivery By</h3>
-                                                    </div>
-
-                                                    <div className='col-lg-6'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Name">Name</label>
-                                                            <input
-                                                                id="Name"
-                                                                className="form-control"
-                                                                name="Name"
-                                                                type="text"
-                                                            />
-                                                        </div>
-                                                    </div>
-
-                                                    <div className='col-lg-6'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Date">Date</label>
-                                                            <input
-                                                                id="Date"
-                                                                className="form-control"
-                                                                name="Date"
-                                                                type="date"
-                                                            />
+                                                            {
+                                                                formError.receivedDate && <p className="text-danger float-right mr-1">Receiving date is required</p>
+                                                            }
                                                         </div>
                                                     </div>
 
@@ -617,10 +679,100 @@ const CreateRequisition = () => {
 
 
             <Dialog header='Update Delivery person' visible={visible} onHide={() => { if (!visible) return; setVisible(false); }}
-                style={{ width: '80vw' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={true}>
+                style={{ width: '85vw', height: '90vh' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={true}>
                 <hr />
-                <div className="flex flex-column gap-3" style={{ height: '50vh' }}>
+                <div className="container">
+                    <div className="flex flex-column gap-3" style={{ height: '50vh' }}>
+                        {
+                            routeList.map((item: any, index: number) => (
+                                <div className="row border rounded pt-3 px-2 mb-3 shadow" key={index}>
+                                    <div className="col-lg-4">
+                                        <div className="form-group">
+                                            <label htmlFor="routeNo">Delivery Person<span className="text-danger">*</span></label>
+                                            <select id="routeNo" className={`form-control form-control-lg ${item.delhiveryPerson ? 'is-invalid' : ''}`}
+                                                name="delhiveryPerson"
+                                                value={item.delhiveryPerson}
+                                                onChange={(e: any) => handleChangeRoute(e, index)}
+                                            >
+                                                <option value="">Select delhivery parson</option>
+                                                {
+                                                    employees.filter((item: any) => item.userType === "deliverypartner").map((item: any) => (<option value={item._id}>{item.name}</option>))
+                                                }
+                                            </select>
+                                            {/* {
+                                            formError.delhiveryRouteNo && <p className="text-danger float-right mr-1">Delhivery route no. is required</p>
+                                        } */}
+                                        </div>
+                                    </div>
 
+                                    <div className="col-lg-4">
+                                        <div className="form-group">
+                                            <label htmlFor="grossWeight">Pickup From<span className="text-danger">*</span></label>
+                                            <input id="grossWeight" type="text"
+                                                className={`form-control ${item.pickupFrom ? 'is-invalid' : ''}`}
+                                                name="pickupFrom"
+                                                value={item.pickupFrom}
+                                                onChange={(e) => handleChangeRoute(e, index)}
+                                            />
+                                            {/* {
+                                            formError.custGrossWeight && <p className="text-danger float-right mr-1">Cust gross weight is required</p>
+                                        } */}
+                                        </div>
+                                    </div>
+
+                                    <div className="col-lg-4">
+                                        <div className="form-group">
+                                            <label htmlFor="grossWeight">Drop Out At<span className="text-danger">*</span></label>
+                                            <input id="grossWeight" type="text"
+                                                className={`form-control ${item.dropOutAt ? 'is-invalid' : ''}`}
+                                                name="dropOutAt"
+                                                value={item.dropOutAt}
+                                                onChange={(e) => handleChangeRoute(e, index)}
+                                            />
+                                            {/* {
+                                            formError.custGrossWeight && <p className="text-danger float-right mr-1">Cust gross weight is required</p>
+                                        } */}
+                                        </div>
+                                    </div>
+
+                                    <div className="col-lg-3">
+                                        <div className="form-group">
+                                            <label htmlFor="grossWeight">Pickup Date<span className="text-danger">*</span></label>
+                                            <input id="grossWeight" type="date"
+                                                className={`form-control ${item.pickupDate ? 'is-invalid' : ''}`}
+                                                name="pickupDate"
+                                                value={item.pickupDate}
+                                                onChange={(e) => handleChangeRoute(e, index)}
+                                            />
+                                            {/* {
+                                            formError.custGrossWeight && <p className="text-danger float-right mr-1">Cust gross weight is required</p>
+                                        } */}
+                                        </div>
+                                    </div>
+
+                                    <div className="col-lg-3">
+                                        <div className="form-group">
+                                            <label htmlFor="grossWeight">Drop Out Date<span className="text-danger">*</span></label>
+                                            <input id="grossWeight" type="date"
+                                                className={`form-control ${item.dropOutDate ? 'is-invalid' : ''}`}
+                                                name="dropOutDate"
+                                                value={item.dropOutDate}
+                                                onChange={(e) => handleChangeRoute(e, index)}
+                                            />
+                                            {/* {
+                                            formError.custGrossWeight && <p className="text-danger float-right mr-1">Cust gross weight is required</p>
+                                        } */}
+                                        </div>
+                                    </div>
+                                </div>
+                            ))
+                        }
+
+                        <div className="float-right py-4">
+                            <button className="btn btn-info mx-2" onClick={addRoute}>Add</button>
+                            <button className="btn btn-success mx-2" onClick={saveRequisitionHandle}>Confirm & Save</button>
+                        </div>
+                    </div>
                 </div>
 
             </Dialog>

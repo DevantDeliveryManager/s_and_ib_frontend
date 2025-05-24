@@ -10,7 +10,6 @@ import { useEffect, useState } from "react";
 // const socket = io(`${import.meta.env.VITE_SOCKET_URL}`);
 
 
-
 const Header = () => {
 
     const { toast, show } = useToast();
@@ -23,6 +22,7 @@ const Header = () => {
             const response: any = await logoutUserApi();
             if (response.status === 200) {
                 dispatch(logOutUser());
+                window.location.reload();
                 navigate("/signin");
             } else {
                 show("error", "Error", response.message);
