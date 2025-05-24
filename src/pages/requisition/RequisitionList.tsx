@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { getRequisitionApi } from "../../apis/requisition";
-import { FaCheck, FaCodePullRequest, FaEye, FaGear, FaList, FaMoneyBillTransfer, FaPenToSquare, FaPersonBiking, FaPersonShelter, FaPlus, FaRegTrashCan, FaXmark } from "react-icons/fa6"
+import { FaCheck, FaGear,  FaPersonBiking, FaPersonShelter,} from "react-icons/fa6"
 const RequisitionList = () => {
     const [requisitions, setRequisitions] = useState([]);
 
