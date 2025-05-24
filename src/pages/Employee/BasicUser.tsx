@@ -66,6 +66,7 @@ const filteredData = searchedData.filter((item: any) => item.userType === "basic
                 employeeForm.append('location', formData.location);
                 employeeForm.append('userType', 'basicuser');
                 employeeForm.append('photo', formData.photo);
+                 employeeForm.append('password', formData.password);
 
                 try {
                     const request: any = await saveEmployeeApi(employeeForm);
