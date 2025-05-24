@@ -2,13 +2,16 @@ import { useEffect, useState } from "react";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { getRequisitionApi, updateRequisitionApproveStatusApi } from "../../apis/requisition";
-import { FaCheck, FaXmark } from "react-icons/fa6";
+import { FaCheck, FaEye, FaXmark } from "react-icons/fa6";
 import useDateFormat from "../../hooks/useDateFormat";
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
 import { useToast } from "../../hooks/useToast";
 import { Toast } from "primereact/toast";
 import Loading from "../../components/Loading";
 import usePermissionCheck from "../../hooks/usePermissionCheck";
+import { useNavigate } from "react-router";
+import { useDispatch } from "react-redux";
+import { getRequisition } from "../../redux/slices/RequisitionSlice";
 
 
 const RequisitionList = () => {
@@ -18,6 +21,8 @@ const RequisitionList = () => {
     const checkPermission = usePermissionCheck();
     const { formatDate } = useDateFormat();
     const { toast, show } = useToast();
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
 
     const getRequisitionHandle = async () => {
         try {
@@ -26,6 +31,7 @@ const RequisitionList = () => {
 
             if (request.status === 200) {
                 setRequisitions(response.getData);
+                dispatch(getRequisition(response.getData));
             } else {
                 // Optionally show a message or handle error
                 console.warn("Failed to fetch requisitions:", response.message);
@@ -103,60 +109,64 @@ const RequisitionList = () => {
                                         body={(rowData: any) => formatDate(rowData.requisitionDate)}
                                     />
                                     <Column field="shippedTo.name" header="Shipped To " style={{ width: '20%' }} />
-                                    <Column field="originFrom.address" header="Origin From  " style={{ width: '20%' }} />
+                                    <Column field="originFrom.name" header="Origin From  " style={{ width: '20%' }} />
 
-                                    {
-                                        checkPermission('approve_reject_requisition') && (
-                                            <Column header="Status" style={{ width: '10%' }} body={(row) => (<>
+                                    <Column header="Status" style={{ width: '10%' }} body={(row) => (<>
+                                        {
+                                            <div className="btn-group">
                                                 {
-                                                    <div className="btn-group">
-                                                        {
-                                                            row.approveStatus == 'Pending' ? (<button type="button" className="btn btn-warning">
-                                                                Pending
-                                                            </button>) : row.approveStatus == 'Approved' ? (<button type="button" className="btn btn-success">
-                                                                Approved
-                                                            </button>) : (<button type="button" className="btn btn-danger">
-                                                                Rejected
-                                                            </button>)
-                                                        }
-                                                        {
-                                                            row.approveStatus === 'Pending' ? (
-                                                                <button
-                                                                    type="button"
-                                                                    className="btn btn-outline dropdown-toggle dropdown-toggle-split"
-                                                                    id="dropdownMenuSplitButton3"
-                                                                    data-toggle="dropdown"
-                                                                    aria-haspopup="true"
-                                                                    aria-expanded="false"
-                                                                >
-                                                                    <span className="sr-only">Toggle Dropdown</span>
-                                                                </button>
-                                                            ) : null
-                                                        }
-                                                        <div
-                                                            className="dropdown-menu"
-                                                            aria-labelledby="dropdownMenuSplitButton3"
-                                                            x-placement="bottom-start"
-                                                            style={{
-                                                                position: "absolute",
-                                                                transform: "translate3d(103px, 37px, 0px)",
-                                                                top: 0,
-                                                                left: 0,
-                                                                willChange: "transform"
-                                                            }}
-                                                        >
-                                                            <a className='dropdown-item btn' onClick={() => updateRequisitionApproveStatusHandle(row._id, 'Approved')} >
-                                                                <FaCheck /> Approve
-                                                            </a>
-                                                            <a className='dropdown-item btn' onClick={() => updateRequisitionApproveStatusHandle(row._id, 'Rejected')} >
-                                                                <FaXmark /> Rejecte
-                                                            </a>
-                                                        </div>
-                                                    </div>
+                                                    row.approveStatus == 'Pending' ? (<button type="button" className="btn btn-warning">
+                                                        Pending
+                                                    </button>) : row.approveStatus == 'Approved' ? (<button type="button" className="btn btn-success">
+                                                        Approved
+                                                    </button>) : (<button type="button" className="btn btn-danger">
+                                                        Rejected
+                                                    </button>)
                                                 }
-                                            </>)} />
-                                        )
-                                    }
+                                                {
+                                                    checkPermission('approve_reject_requisition') && row.approveStatus === 'Pending' ? (
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-outline dropdown-toggle dropdown-toggle-split"
+                                                            id="dropdownMenuSplitButton3"
+                                                            data-toggle="dropdown"
+                                                            aria-haspopup="true"
+                                                            aria-expanded="false"
+                                                        >
+                                                            <span className="sr-only">Toggle Dropdown</span>
+                                                        </button>
+                                                    ) : null
+                                                }
+                                                <div
+                                                    className="dropdown-menu"
+                                                    aria-labelledby="dropdownMenuSplitButton3"
+                                                    x-placement="bottom-start"
+                                                    style={{
+                                                        position: "absolute",
+                                                        transform: "translate3d(103px, 37px, 0px)",
+                                                        top: 0,
+                                                        left: 0,
+                                                        willChange: "transform"
+                                                    }}
+                                                >
+                                                    <a className='dropdown-item btn' onClick={() => updateRequisitionApproveStatusHandle(row._id, 'Approved')} >
+                                                        <FaCheck /> Approve
+                                                    </a>
+                                                    <a className='dropdown-item btn' onClick={() => updateRequisitionApproveStatusHandle(row._id, 'Rejected')} >
+                                                        <FaXmark /> Rejecte
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        }
+                                    </>)} />
+
+                                    <Column
+                                        header="Action"
+                                        style={{ width: '20%' }}
+                                        body={(rowData: any) => (
+                                            <FaEye onClick={() => navigate(`/viewRequisition/${rowData._id}`)} />
+                                        )}
+                                    />
                                 </DataTable>
                             </div>
                         </div>
