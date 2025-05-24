@@ -535,7 +535,7 @@ const deleteUserHandle = async (id: any) => {
                                                                         <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
                                                                             <>
                                                                                 <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleUpdateClick(rowData)} />
-                                                                                <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red" }} onClick={() => deleteUserHandle(rowData._id)} />
+                                                                                {/* <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red" }} onClick={() => deleteUserHandle(rowData._id)} /> */}
                                                                             </>
                                                                         }></Column>
                                                                     </DataTable>

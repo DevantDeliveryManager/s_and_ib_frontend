@@ -238,32 +238,32 @@ const Admin = () => {
         }
     }
 
-    const deleteUserHandle = async (id: any) => {
-        confirmDialog({
-            message: 'Do you want to delete this record?',
-            header: 'Delete Confirmation',
-            icon: 'pi pi-info-circle',
-            defaultFocus: 'reject',
-            acceptClassName: 'p-button-danger',
-            accept: async () => {
-                setLoading(true);
-                try {
-                    const request: any = await deleteUserApi(id);
-                    const response = await request.json();
-                    if (request.status === 200) {
-                        dispatch(deleteEmployee({ _id: id }));
-                        show("success", "Done", response.message);
-                    } else {
-                        show("info", "Sorry!", response.message);
-                    }
-                } catch (error: any) {
-                    show("error", "Sorry!", error.message);
-                } finally {
-                    setLoading(false);
-                }
-            },
-        });
-    }
+    // const deleteUserHandle = async (id: any) => {
+    //     confirmDialog({
+    //         message: 'Do you want to delete this record?',
+    //         header: 'Delete Confirmation',
+    //         icon: 'pi pi-info-circle',
+    //         defaultFocus: 'reject',
+    //         acceptClassName: 'p-button-danger',
+    //         accept: async () => {
+    //             setLoading(true);
+    //             try {
+    //                 const request: any = await deleteUserApi(id);
+    //                 const response = await request.json();
+    //                 if (request.status === 200) {
+    //                     dispatch(deleteEmployee({ _id: id }));
+    //                     show("success", "Done", response.message);
+    //                 } else {
+    //                     show("info", "Sorry!", response.message);
+    //                 }
+    //             } catch (error: any) {
+    //                 show("error", "Sorry!", error.message);
+    //             } finally {
+    //                 setLoading(false);
+    //             }
+    //         },
+    //     });
+    // }
 
     const handleUpdateClick = (data: any) => {
         confirmDialog({
@@ -537,7 +537,7 @@ const Admin = () => {
                                                                 <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
                                                                     <>
                                                                         <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleUpdateClick(rowData)} />
-                                                                        <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red" }} onClick={() => deleteUserHandle(rowData._id)} />
+                                                                        {/* <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red" }} onClick={() => deleteUserHandle(rowData._id)} /> */}
                                                                     </>
                                                                 }></Column>
                                                             </DataTable>

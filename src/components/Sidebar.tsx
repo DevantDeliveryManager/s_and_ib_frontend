@@ -139,7 +139,7 @@ const Sidebar = () => {
                         ) : null
                     }
 
-                    {
+                    {/* {
                         checkPermission('system_settings_menu') ? (
                             <li className="nav-item">
                                 <a
@@ -172,7 +172,7 @@ const Sidebar = () => {
                                 </div>
                             </li>
                         ) : null
-                    }
+                    } */}
 
                     {
                         checkPermission('role') ? (

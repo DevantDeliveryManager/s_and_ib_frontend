@@ -6,7 +6,7 @@ import { Toast } from 'primereact/toast';
 import { useDispatch, useSelector } from 'react-redux';
 import { ConfirmDialog, confirmDialog } from 'primereact/confirmdialog';
 import Loading from '../../components/Loading';
-import { saveLocationApi, getLocationionApi, updateLocationApi,deleteLocationApi } from '../../apis/location';
+import { saveLocationApi, getLocationionApi, updateLocationApi,deleteLocationApi ,statusUpdateLocationApi} from '../../apis/location';
 import {saveLocation, getLocation, updateLocation,deleteLocation } from '../../redux/slices/Location';
 import { FaPenToSquare, FaRegTrashCan } from "react-icons/fa6";
 
@@ -104,34 +104,59 @@ const Location = () => {
 
 
 
-const deleteLocationHandle = async (id: any) => {
-        confirmDialog({
-            message: 'Do you want to delete this record?',
-            header: 'Delete Confirmation',
-            icon: 'pi pi-info-circle',
-            defaultFocus: 'reject',
-            acceptClassName: 'p-button-danger',
-            accept: async () => {
-                setLoading(true);
-                try {
-                    const request: any = await deleteLocationApi(id);
-                    const response = await request.json();
-                    if (request.status === 200) {
-                        dispatch(deleteLocation({ _id: id }));
-                        show("success", "Done", response.message);
-                    } else {
-                        show("info", "Sorry!", response.message);
-                    }
-                } catch (error: any) {
-                    show("error", "Sorry!", error.message);
-                } finally {
-                    setLoading(false);
-                }
-            },
-        });
-    }
+// const deleteLocationHandle = async (id: any) => {
+//         confirmDialog({
+//             message: 'Do you want to delete this record?',
+//             header: 'Delete Confirmation',
+//             icon: 'pi pi-info-circle',
+//             defaultFocus: 'reject',
+//             acceptClassName: 'p-button-danger',
+//             accept: async () => {
+//                 setLoading(true);
+//                 try {
+//                     const request: any = await deleteLocationApi(id);
+//                     const response = await request.json();
+//                     if (request.status === 200) {
+//                         dispatch(deleteLocation({ _id: id }));
+//                         show("success", "Done", response.message);
+//                     } else {
+//                         show("info", "Sorry!", response.message);
+//                     }
+//                 } catch (error: any) {
+//                     show("error", "Sorry!", error.message);
+//                 } finally {
+//                     setLoading(false);
+//                 }
+//             },
+//         });
+//     }
 
-    
+    const statusUpdateEmployeeHandle = async (id: string, status: String) => {
+            confirmDialog({
+                message: 'Do you want to update staus?',
+                header: 'Delete Confirmation',
+                icon: 'pi pi-info-circle',
+                defaultFocus: 'reject',
+                acceptClassName: 'p-button-danger',
+                draggable: false,
+                accept: async () => {
+                    try {
+                        setLoading(true);
+                        const request: any = await statusUpdateLocationApi(id, status);
+                        const response = await request.json();
+                        if (request.status === 200) {
+                            dispatch(updateLocation(response.locatonData));
+                        } else {
+                            show("info", "Sorry!", response.message);
+                        }
+                    } catch (error: any) {
+                        show("error", "Sorry!", error.message);
+                    } finally {
+                        setLoading(false);
+                    }
+                }
+            });
+        }
     const handleEdit = (data: any) => {
         setId(data._id);
         setFormdata({
@@ -235,7 +260,7 @@ const deleteLocationHandle = async (id: any) => {
                         <div className="col-md-8 grid-margin stretch-card">
                             <div className="card">
                                 <div className="card-body">
-                                    <h4 className="card-title">All Designations</h4>
+                                    <h4 className="card-title">All Locations</h4>
                                     <DataTable value={location} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]} tableStyle={{ minWidth: '20rem' }}>
 
                                         <Column field="name" header="Name" style={{ width: '20%' }}></Column>
@@ -245,9 +270,22 @@ const deleteLocationHandle = async (id: any) => {
                                         <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
                                             <>
                                                 <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleEdit(rowData)} />
-                                                <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red"}}   onClick={() => deleteLocationHandle(rowData._id)}/>
+                                                {/* <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red"}}   onClick={() => deleteLocationHandle(rowData._id)}/> */}
                                             </>
                                         }></Column>
+                                         <Column header="Status" style={{ width: '20%' }} body={(row) => (<>
+                                                                    {
+                                                                        <div className="btn-group">
+                                                                            {
+                                                                                row.status == 'active' ? (<button type="button" className="btn btn-success" onClick={() => statusUpdateEmployeeHandle(row._id, 'inactive')}>
+                                                                                    Active
+                                                                                </button>) : row.status == 'inactive' ? (<button type="button" className="btn btn-danger" onClick={() => statusUpdateEmployeeHandle(row._id, 'active')}>
+                                                                                    Inactive
+                                                                                </button>) : 'N/A'
+                                                                            }
+                                                                        </div>
+                                                                    }
+                                         </>)}></Column>
                                     </DataTable>
                                 </div>
                             </div>
