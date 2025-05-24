@@ -10,6 +10,7 @@ import { getLocationionApi } from "../../apis/location";
 import { getLocation } from "../../redux/slices/Location";
 import { getEmployeeApi } from "../../apis/employee";
 import { getEmployee } from "../../redux/slices/EmployeeSlice";
+import { saveRequisition } from "../../redux/slices/RequisitionSlice";
 
 
 const CreateRequisition = () => {
@@ -92,7 +93,7 @@ const CreateRequisition = () => {
         setVisible(true);
     }
 
-    const saveRequisition = () => {
+    const saveRequisitionHandle = () => {
         // form validation
         const errors: any = {};
         let isValid = true;
@@ -120,6 +121,7 @@ const CreateRequisition = () => {
                     const request: any = await saveRequisitionApi(formData);
                     const response = await request.json();
                     if (request.status === 200) {
+                        dispatch(saveRequisition(response.requisition));
                         show("success", "Done", response.message);
                         setRouteList([{ delhiveryPerson: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
                         setFormData(
@@ -768,7 +770,7 @@ const CreateRequisition = () => {
 
                         <div className="float-right py-4">
                             <button className="btn btn-info mx-2" onClick={addRoute}>Add</button>
-                            <button className="btn btn-success mx-2" onClick={saveRequisition}>Confirm & Save</button>
+                            <button className="btn btn-success mx-2" onClick={saveRequisitionHandle}>Confirm & Save</button>
                         </div>
                     </div>
                 </div>
