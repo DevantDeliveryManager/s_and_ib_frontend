@@ -25,7 +25,7 @@ export const getRouteApi = async () => {
 }
 export const deleteRouteApi = async (id: any) => {
     const options: object = {
-        method: 'GET',
+        method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },

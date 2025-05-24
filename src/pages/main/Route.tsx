@@ -3,12 +3,12 @@ import { Column } from 'primereact/column';
 import { useToast } from '../../hooks/useToast';
 import { useEffect, useState } from 'react';
 import { Toast } from 'primereact/toast';
-import { FaPenToSquare } from "react-icons/fa6";
+import { FaPenToSquare, FaRegTrashCan } from "react-icons/fa6";
 import { useDispatch, useSelector } from 'react-redux';
-import { ConfirmDialog } from 'primereact/confirmdialog';
+import { ConfirmDialog, confirmDialog } from 'primereact/confirmdialog';
 import Loading from '../../components/Loading';
-import { saveRouteApi, getRouteApi, updateRouteApi } from '../../apis/route';
-import { saveRoute, getRoute, updateRoute } from '../../redux/slices/RouteSlice';
+import { saveRouteApi, getRouteApi, updateRouteApi,deleteRouteApi } from '../../apis/route';
+import { saveRoute, getRoute, updateRoute ,deleteRoute} from '../../redux/slices/RouteSlice';
 
 
 const Route = () => {
@@ -102,7 +102,32 @@ const Route = () => {
             setLoading(false);
         }
     }
-
+const deleteRouteHandle = async (id: any) => {
+        confirmDialog({
+            message: 'Do you want to delete this record?',
+            header: 'Delete Confirmation',
+            icon: 'pi pi-info-circle',
+            defaultFocus: 'reject',
+            acceptClassName: 'p-button-danger',
+            accept: async () => {
+                setLoading(true);
+                try {
+                    const request: any = await deleteRouteApi(id);
+                    const response = await request.json();
+                    if (request.status === 200) {
+                        dispatch(deleteRoute({ _id: id }));
+                        show("success", "Done", response.message);
+                    } else {
+                        show("info", "Sorry!", response.message);
+                    }
+                } catch (error: any) {
+                    show("error", "Sorry!", error.message);
+                } finally {
+                    setLoading(false);
+                }
+            },
+        });
+    }
     const handleEdit = (data: any) => {
         setId(data._id);
         setFormdata({
@@ -201,6 +226,7 @@ const Route = () => {
                                         <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
                                             <>
                                                 <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleEdit(rowData)} />
+                                                 <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red"}}   onClick={() => deleteRouteHandle(rowData._id)}/>
                                             </>
                                         }></Column>
                                     </DataTable>

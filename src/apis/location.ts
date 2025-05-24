@@ -25,14 +25,14 @@ export const getLocationionApi = async () => {
 }
 export const deleteLocationApi = async (id: any) => {
     const options: object = {
-        method: 'GET',
+        method: 'POST',
         headers: {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
     };
 
-    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/deleteVendor/${id}`, options);
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/deletelocation/${id}`, options);
     return request;
 }
 export const updateLocationApi = async (id: string | null, formData: object) => {
