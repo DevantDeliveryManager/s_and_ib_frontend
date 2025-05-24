@@ -12,6 +12,8 @@ import { getEmployeeApi, saveEmployeeApi, statusUpdateEmployeeApi, updateEmploye
 import { getEmployee, saveEmployee, updateEmployee, deleteEmployee } from "../../redux/slices/EmployeeSlice"
 import { getLocationionApi } from '../../apis/location';
 import { getLocation } from '../../redux/slices/Location';
+
+
 const Admin = () => {
     const [loading, setLoading] = useState(false);
     const [isFormOpen, setIsFormOpen] = useState(false);
@@ -21,7 +23,6 @@ const Admin = () => {
         location: "",
         mobile: "",
         userType: "admin",
-        designation: "",
         photo: "",
         password: ""
     });
@@ -35,7 +36,7 @@ const Admin = () => {
 
     const { query, setQuery, filteredData: searchedData } = useSearch(employees, ["name", "userId", "mobile", "email", "userType"]);
     const filteredData = searchedData.filter((item: any) => item.userType === "admin");
-    const [formError, setFormError] = useState({ name: false, email: false, location: false, userType: false, password: false, mobile: false });
+    const [formError, setFormError] = useState({ name: false, email: false, location: false, userType: false, password: false, mobile: false, photo: false });
     const { toast, show } = useToast();
     const dispatch = useDispatch();
 
@@ -50,19 +51,23 @@ const Admin = () => {
             [name]: !validateField(name, value)
         }));
     }
+
     const validateField = (name: string, value: string): boolean => {
         switch (name) {
+            case "photo":
+                return true;
+
             default:
                 return value.trim().length > 0;
         }
     };
 
-    const handleSave = async (e: React.FormEvent) => {
-        e.preventDefault();
+    const handleSave = async () => {
+
         const errors: any = {};
         let isValid = true;
         for (const [key, value] of Object.entries(formData)) {
-            const fieldIsValid = validateField(key, value);
+            const fieldIsValid = validateField(key, value);            
             errors[key] = !fieldIsValid;
             if (!fieldIsValid) isValid = false;
         }
@@ -102,7 +107,6 @@ const Admin = () => {
                             mobile: "",
                             userType: "admin",
                             location: "",
-                            designation: "",
                             photo: "",
                             password: ""
                         });
@@ -137,7 +141,7 @@ const Admin = () => {
                 employeeForm.append('email', formData.email);
                 employeeForm.append('mobile', formData.mobile);
                 employeeForm.append('password', formData.password);
-                employeeForm.append('designation', formData.designation);
+               
                 employeeForm.append('location', formData.location);
                 employeeForm.append('userType', 'admin');
                 employeeForm.append('photo', formData.photo);
@@ -156,7 +160,6 @@ const Admin = () => {
                             mobile: "",
                             userType: "",
                             location: "",
-                            designation: "",
                             photo: "",
                             password: ""
                         });
@@ -282,7 +285,7 @@ const Admin = () => {
                     userType: data.userType,
                     mobile: data.mobile,
                     password: data.password,
-                    designation: data.designation,
+                  
                     photo: ""
                 });
                 setUpdateImage(data.photo);
@@ -308,7 +311,7 @@ const Admin = () => {
                     mobile: "",
                     userType: "basicuser",
                     location: "",
-                    designation: "",
+                    
                     photo: "",
                     password: ""
                 });
