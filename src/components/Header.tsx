@@ -179,7 +179,7 @@ const Header = () => {
                                 data-toggle="dropdown"
                                 id="profileDropdown"
                             >
-                                <img src="./assets/images/logo.png" alt="profile" />
+                                <img src="./assets/images/user.png" alt="profile" />
                             </a>
                             <div
                                 className="dropdown-menu dropdown-menu-right navbar-dropdown"

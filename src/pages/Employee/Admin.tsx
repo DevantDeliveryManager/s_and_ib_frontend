@@ -8,8 +8,8 @@ import { Column } from "primereact/column"
 import { FaPenToSquare, FaRegTrashCan } from "react-icons/fa6";
 import Loading from "../../components/Loading"
 import useSearch from "../../hooks/useSearch"
-import { getEmployeeApi, saveEmployeeApi, statusUpdateEmployeeApi, updateEmployeeApi ,deleteUserApi} from "../../apis/employee"
-import { getEmployee, saveEmployee, updateEmployee,deleteEmployee } from "../../redux/slices/EmployeeSlice"
+import { getEmployeeApi, saveEmployeeApi, statusUpdateEmployeeApi, updateEmployeeApi, deleteUserApi } from "../../apis/employee"
+import { getEmployee, saveEmployee, updateEmployee, deleteEmployee } from "../../redux/slices/EmployeeSlice"
 import { getLocationionApi } from '../../apis/location';
 import { getLocation } from '../../redux/slices/Location';
 const Admin = () => {
@@ -34,8 +34,8 @@ const Admin = () => {
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
 
     const { query, setQuery, filteredData: searchedData } = useSearch(employees, ["name", "userId", "mobile", "email", "userType"]);
-const filteredData = searchedData.filter((item: any) => item.userType === "admin");
-
+    const filteredData = searchedData.filter((item: any) => item.userType === "admin");
+    const [formError, setFormError] = useState({ name: false, email: false, location: false, userType: false, password: false, mobile: false });
     const { toast, show } = useToast();
     const dispatch = useDispatch();
 
@@ -45,9 +45,32 @@ const filteredData = searchedData.filter((item: any) => item.userType === "admin
             ...pre,
             [name]: files ? files[0] : value
         }))
+        setFormError((prevError) => ({
+            ...prevError,
+            [name]: !validateField(name, value)
+        }));
     }
+    const validateField = (name: string, value: string): boolean => {
+        switch (name) {
+            default:
+                return value.trim().length > 0;
+        }
+    };
 
-    const handleSave = async () => {
+    const handleSave = async (e: React.FormEvent) => {
+        e.preventDefault();
+        const errors: any = {};
+        let isValid = true;
+        for (const [key, value] of Object.entries(formData)) {
+            const fieldIsValid = validateField(key, value);
+            errors[key] = !fieldIsValid;
+            if (!fieldIsValid) isValid = false;
+        }
+        setFormError(errors);
+        console.log(isValid, errors);
+
+        if (!isValid) return;
+        console.log(formData);
         confirmDialog({
             message: 'Are you sure you want to save?',
             header: 'Save Confirmation',
@@ -181,7 +204,7 @@ const filteredData = searchedData.filter((item: any) => item.userType === "admin
     }
 
     const getEmployeeHandle = async () => {
-            try {
+        try {
             setLoading(true);
             const request: any = await getEmployeeApi();
             const response = await request.json();
@@ -215,32 +238,32 @@ const filteredData = searchedData.filter((item: any) => item.userType === "admin
         }
     }
 
-const deleteUserHandle = async (id: any) => {
-        confirmDialog({
-            message: 'Do you want to delete this record?',
-            header: 'Delete Confirmation',
-            icon: 'pi pi-info-circle',
-            defaultFocus: 'reject',
-            acceptClassName: 'p-button-danger',
-            accept: async () => {
-                setLoading(true);
-                try {
-                    const request: any = await deleteUserApi(id);
-                    const response = await request.json();
-                    if (request.status === 200) {
-                        dispatch(deleteEmployee({ _id: id }));
-                        show("success", "Done", response.message);
-                    } else {
-                        show("info", "Sorry!", response.message);
-                    }
-                } catch (error: any) {
-                    show("error", "Sorry!", error.message);
-                } finally {
-                    setLoading(false);
-                }
-            },
-        });
-    }
+    // const deleteUserHandle = async (id: any) => {
+    //     confirmDialog({
+    //         message: 'Do you want to delete this record?',
+    //         header: 'Delete Confirmation',
+    //         icon: 'pi pi-info-circle',
+    //         defaultFocus: 'reject',
+    //         acceptClassName: 'p-button-danger',
+    //         accept: async () => {
+    //             setLoading(true);
+    //             try {
+    //                 const request: any = await deleteUserApi(id);
+    //                 const response = await request.json();
+    //                 if (request.status === 200) {
+    //                     dispatch(deleteEmployee({ _id: id }));
+    //                     show("success", "Done", response.message);
+    //                 } else {
+    //                     show("info", "Sorry!", response.message);
+    //                 }
+    //             } catch (error: any) {
+    //                 show("error", "Sorry!", error.message);
+    //             } finally {
+    //                 setLoading(false);
+    //             }
+    //         },
+    //     });
+    // }
 
     const handleUpdateClick = (data: any) => {
         confirmDialog({
@@ -268,7 +291,7 @@ const deleteUserHandle = async (id: any) => {
         })
     }
 
-        const handleCancle = () => {
+    const handleCancle = () => {
         confirmDialog({
             message: 'Are you sure? Any unsaved changes will be lost.',
             header: 'Cancel Confirmation',
@@ -334,50 +357,51 @@ const deleteUserHandle = async (id: any) => {
                                                 <button className="btn btn-primary" onClick={() => setIsFormOpen(false)}>Show Employees</button>
                                             </div>
                                             <h4 className="card-title">Save or Update Employee</h4>
-                                               <div className="forms-sample">
+                                            <div className="forms-sample">
                                                 <div className="row">
                                                     <div className="col-md-6">
                                                         <div className="form-group">
-                                                            <label htmlFor="exampleInputName1">Full Name</label>
+
+                                                            <label htmlFor="exampleInputName1">Full Name <span className="text-danger">*</span></label>
                                                             <input
                                                                 type="text"
-                                                                className="form-control"
+
+                                                                className={`form-control ${formError.name ? 'is-invalid' : ''}`}
                                                                 id="exampleInputName1"
                                                                 placeholder="Eg, Jhon Dou"
                                                                 name="name"
                                                                 value={formData?.name}
                                                                 onChange={handleChange}
                                                             />
-                                                            {!formData?.name?.trim() && (
-                                                                <small className="text-danger"><strong>Name is required.</strong></small>
-                                                            )}
+                                                            {
+                                                                formError.name && <p className="text-danger float-right mr-1">please enter valid Name</p>
+                                                            }
                                                         </div>
                                                     </div>
                                                     <div className="col-md-6">
                                                         <div className="form-group">
-                                                            <label htmlFor="exampleInputName1">Password</label>
+
+                                                            <label htmlFor="exampleInputName1">Password <span className="text-danger">*</span></label>
                                                             <input
                                                                 type="text"
-                                                                className="form-control"
+                                                                className={`form-control ${formError.password ? 'is-invalid' : ''}`}
                                                                 id="exampleInputName1"
                                                                 placeholder="Eg, ABC!@#"
                                                                 name="password"
                                                                 value={formData?.password}
                                                                 onChange={handleChange}
                                                             />
-                                                            {!formData?.password?.trim() ? (
-                                                                <small className="text-danger"><strong>Password is required.</strong></small>
-                                                            ) : formData.password.length < 6 ? (
-                                                                <small className="text-danger"><strong>Password must be at least 6 characters.</strong></small>
-                                                            ) : null}
-
+                                                            {
+                                                                formError.password && <p className="text-danger float-right mr-1">please enter valid Password</p>
+                                                            }
                                                         </div>
                                                     </div>
                                                     <div className="col-md-6">
                                                         <div className="form-group">
-                                                            <label htmlFor="locationSelect">Location</label>
+                                                            <label htmlFor="locationSelect">Location <span className="text-danger">*</span></label>
                                                             <select
-                                                                className="form-control"
+
+                                                                className={`form-control ${formError.location ? 'is-invalid' : ''}`}
                                                                 id="locationSelect"
                                                                 name="location"
                                                                 value={formData?.location || ""}
@@ -391,50 +415,45 @@ const deleteUserHandle = async (id: any) => {
                                                                 ))}
 
                                                             </select>
-                                                            {!formData?.location?.trim() && (
-                                                                <small className="text-danger">
-                                                                    <strong>Location is required.</strong>
-                                                                </small>
-                                                            )}
+                                                            {
+                                                                formError.location && <p className="text-danger float-right mr-1">please enter valid location</p>
+                                                            }
                                                         </div>
                                                     </div>
 
                                                     <div className="col-md-6">
                                                         <div className="form-group">
-                                                            <label htmlFor="exampleInputEmail3">Email</label>
+                                                            <label htmlFor="exampleInputEmail3">Email<span className="text-danger">*</span></label>
                                                             <input
                                                                 type="email"
-                                                                className="form-control"
+                                                                className={`form-control ${formError.email ? 'is-invalid' : ''}`}
                                                                 id="exampleInputEmail3"
                                                                 placeholder="Eg, jhondou@email.com"
                                                                 name="email"
                                                                 value={formData?.email}
                                                                 onChange={handleChange}
                                                             />
-                                                            {!formData?.email?.trim() ? (
-                                                                <small className="text-danger"><strong>Email is required.</strong></small>
-                                                            ) : !/\S+@\S+\.\S+/.test(formData.email) && (
-                                                                <small className="text-danger"><strong>Email format is invalid.</strong></small>
-                                                            )}
+                                                            {
+                                                                formError.email && <p className="text-danger float-right mr-1">please enter valid Email</p>
+                                                            }
                                                         </div>
                                                     </div>
                                                     <div className="col-md-6">
                                                         <div className="form-group">
-                                                            <label htmlFor="exampleInputEmail3">Mobile</label>
+
+                                                            <label htmlFor="exampleInputEmail3">Mobile <span className="text-danger">*</span></label>
                                                             <input
                                                                 type="number"
-                                                                className="form-control"
+                                                                className={`form-control ${formError.mobile ? 'is-invalid' : ''}`}
                                                                 id="exampleInputEmail3"
                                                                 placeholder="Eg, 9898989898"
                                                                 name="mobile"
                                                                 value={formData?.mobile}
                                                                 onChange={handleChange}
                                                             />
-                                                            {!formData?.mobile?.trim() ? (
-                                                                <small className="text-danger"><strong>Mobile is required.</strong></small>
-                                                            ) : !/^\d{10}$/.test(formData.mobile) ? (
-                                                                <small className="text-danger"><strong>Mobile must be a 10-digit number.</strong></small>
-                                                            ) : null}
+                                                            {
+                                                                formError.mobile && <p className="text-danger float-right mr-1">please enter valid Mobile No.</p>
+                                                            }
 
                                                         </div>
                                                     </div>
@@ -488,7 +507,7 @@ const deleteUserHandle = async (id: any) => {
                                                 <div className="col-md-12 grid-margin stretch-card">
                                                     <div className="card">
                                                         <div className="card-body">
-                                                          <DataTable value={filteredData} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]} tableStyle={{ minWidth: '20rem' }}>
+                                                            <DataTable value={filteredData} paginator rows={5} rowsPerPageOptions={[5, 10, 25, 50]} tableStyle={{ minWidth: '20rem' }}>
                                                                 <Column header="Photo" style={{ width: '20%' }}
                                                                     body={(rowData) => <><img src={rowData?.photo} style={{ width: 80, height: 80 }} /></>}
                                                                 ></Column>
@@ -518,7 +537,7 @@ const deleteUserHandle = async (id: any) => {
                                                                 <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
                                                                     <>
                                                                         <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleUpdateClick(rowData)} />
-                                                                        <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red" }} onClick={() => deleteUserHandle(rowData._id)} />
+                                                                        {/* <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red" }} onClick={() => deleteUserHandle(rowData._id)} /> */}
                                                                     </>
                                                                 }></Column>
                                                             </DataTable>

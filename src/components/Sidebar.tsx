@@ -137,8 +137,39 @@ const Sidebar = (props: any) => {
                                                         <i className="fa-solid fa-sliders sub-menu-icon" />
                                                         Requisition List
                                                     </NavLink>
-                                                </li>
+                                                </li>) : null
+                                        }
 
+                                    </ul>
+                                </div>
+                            </li>
+                        ) : null
+                    }
+
+                    {/* {
+                        checkPermission('system_settings_menu') ? (
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link"
+                                    data-toggle="collapse"
+                                    href="#access"
+                                    aria-expanded="false"
+                                    aria-controls="access"
+                                >
+                                    <i className="fa-solid fa-gears menu-icon" />
+                                    <span className="menu-title">Employee</span>
+                                    <i className="menu-arrow" />
+                                </a>
+                                <div className="collapse" id="access">
+                                    <ul className="nav flex-column sub-menu">
+                                        {
+                                            checkPermission('settings') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/basicuser'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-sliders sub-menu-icon" />
+                                                        Basic User
+                                                    </NavLink>
+                                                </li>
                                             ) : null
                                         }
 
@@ -148,7 +179,7 @@ const Sidebar = (props: any) => {
                                 </div>
                             </li>
                         ) : null
-                    }
+                    } */}
 
                     {
                         checkPermission('role') ? (

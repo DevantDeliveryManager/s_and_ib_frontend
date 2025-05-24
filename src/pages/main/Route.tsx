@@ -7,7 +7,7 @@ import { FaPenToSquare, FaRegTrashCan } from "react-icons/fa6";
 import { useDispatch, useSelector } from 'react-redux';
 import { ConfirmDialog, confirmDialog } from 'primereact/confirmdialog';
 import Loading from '../../components/Loading';
-import { saveRouteApi, getRouteApi, updateRouteApi,deleteRouteApi } from '../../apis/route';
+import { saveRouteApi, getRouteApi, updateRouteApi,deleteRouteApi ,statusupdatedRouteApi} from '../../apis/route';
 import { saveRoute, getRoute, updateRoute ,deleteRoute} from '../../redux/slices/RouteSlice';
 
 
@@ -136,6 +136,32 @@ const deleteRouteHandle = async (id: any) => {
             address: data.address,
         });
     }
+       const statusUpdateEmployeeHandle = async (id: string, status: String) => {
+                confirmDialog({
+                    message: 'Do you want to update staus?',
+                    header: 'Delete Confirmation',
+                    icon: 'pi pi-info-circle',
+                    defaultFocus: 'reject',
+                    acceptClassName: 'p-button-danger',
+                    draggable: false,
+                    accept: async () => {
+                        try {
+                            setLoading(true);
+                            const request: any = await statusupdatedRouteApi(id, status);
+                            const response = await request.json();
+                            if (request.status === 200) {
+                                dispatch(updateRoute(response.routeData));
+                            } else {
+                                show("info", "Sorry!", response.message);
+                            }
+                        } catch (error: any) {
+                            show("error", "Sorry!", error.message);
+                        } finally {
+                            setLoading(false);
+                        }
+                    }
+                });
+            }
     const handleCancle = () => {
         setId(null);
         setFormdata({
@@ -171,10 +197,10 @@ const deleteRouteHandle = async (id: any) => {
                         <div className="col-md-4 grid-margin stretch-card">
                             <div className="card">
                                 <div className="card-body">
-                                    <h4 className="card-title">Save or Update Location</h4>
+                                    <h4 className="card-title">Save or Update Route</h4>
                                     <div className="forms-sample">
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Location Name</label>
+                                            <label htmlFor="exampleInputUsername1">Route Name</label>
                                             <input
                                                 type="text"
                                                 className="form-control"
@@ -226,9 +252,22 @@ const deleteRouteHandle = async (id: any) => {
                                         <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
                                             <>
                                                 <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleEdit(rowData)} />
-                                                 <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red"}}   onClick={() => deleteRouteHandle(rowData._id)}/>
+                                                 {/* <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red"}}   onClick={() => deleteRouteHandle(rowData._id)}/> */}
                                             </>
                                         }></Column>
+                                        <Column header="Status" style={{ width: '20%' }} body={(row) => (<>
+                                                                    {
+                                                                        <div className="btn-group">
+                                                                            {
+                                                                                row.status == 'active' ? (<button type="button" className="btn btn-success" onClick={() => statusUpdateEmployeeHandle(row._id, 'inactive')}>
+                                                                                    Active
+                                                                                </button>) : row.status == 'inactive' ? (<button type="button" className="btn btn-danger" onClick={() => statusUpdateEmployeeHandle(row._id, 'active')}>
+                                                                                    Inactive
+                                                                                </button>) : 'N/A'
+                                                                            }
+                                                                        </div>
+                                                                    }
+                                         </>)}></Column>
                                     </DataTable>
                                 </div>
                             </div>
