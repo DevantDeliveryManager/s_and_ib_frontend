@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router";
 import { getRequisitionApi } from "../../apis/requisition";
@@ -8,6 +8,8 @@ import Loading from "../../components/Loading";
 import { ConfirmDialog } from "primereact/confirmdialog";
 import { Toast } from "primereact/toast";
 import useDateFormat from "../../hooks/useDateFormat";
+import { useReactToPrint } from "react-to-print";
+import { FaPrint } from "react-icons/fa6";
 
 
 const ViewRequisition = () => {
@@ -16,6 +18,8 @@ const ViewRequisition = () => {
 
 
     const { requisitions, isFetchRequisition } = useSelector((state: any) => state.RequisitionSlice);
+
+    const printComponentRef = useRef<HTMLDivElement | null>(null);
 
     const { requisitionId } = useParams();
     const dispatch = useDispatch();
@@ -57,7 +61,12 @@ const ViewRequisition = () => {
         }
     }, [])
 
-
+    const handlePrint = useReactToPrint({
+        //@ts-ignore
+        contentRef: printComponentRef,
+        documentTitle: `Requisition-${requisition?.billNo}`,
+        onAfterPrint: () => show("success", "Success", "Requisition printed successfully!"),
+    });
 
     return (
         <>
@@ -65,8 +74,13 @@ const ViewRequisition = () => {
             <Toast ref={toast} />
             {
                 loading ? <Loading /> :
-                    <div>
-                        <div className='card'>
+                    (<div >
+                        <div className="d-flex justify-content-end">
+                            <button className="btn btn-success mb-4" onClick={() => handlePrint()}>
+                                <FaPrint /> Print
+                            </button>
+                        </div>
+                        <div ref={printComponentRef} className='card'>
                             <div className='card-body'>
                                 <img src="./assets/images/sib-logo-2023-min.webp" alt="image" className='sandlogo'></img>
                                 <h1 className='requisheader'>Consignment Copy</h1>
@@ -120,15 +134,15 @@ const ViewRequisition = () => {
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td colSpan={2}> <p className='fnwei1'>Received By</p>
-                                                        <p className='newbold'>Date</p>
-                                                        <p className='newbold'>Name</p>
+                                                    <td colSpan={2}><p className='fnwei1'>Received By</p>
+                                                        <p className='newbold'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
+                                                        <p className='newbold'>Name: <span>{requisition?.receiverName}</span></p>
                                                         <p className='newbold signt'>Signature</p>
 
                                                     </td>
                                                     <td colSpan={2}><p className='fnwei1'>Delivery By </p>
-                                                        <p className='newbold'>Date</p>
-                                                        <p className='newbold'>Name</p>
+                                                        <p className='newbold'>Date: <span>{formatDatePlain(requisition?.delhiveryDate)}</span></p>
+                                                        <p className='newbold'>Name: <span>{requisition?.delhiveryBy}</span></p>
                                                         <p className='newbold signt'>Signature</p>
                                                     </td>
                                                 </tr>
@@ -215,7 +229,7 @@ const ViewRequisition = () => {
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div>)
             }
         </>
     )
