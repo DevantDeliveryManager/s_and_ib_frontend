@@ -54,7 +54,7 @@ const Login = () => {
                             <div className="auth-form-light text-left firstform_outsecdtion">
                                 <div className="authfrom_lights">
                                     <div className="brand-logo">
-                                        <img src="./assets/images/logo.png" alt="logo" />
+                                        <img src="./assets/images/sib-logo-2023-min.webp" alt="logo" />
                                     </div>
                                     <h4 className="hlsd_textdesign">Hello! let's get started</h4>
                                     <h6 className="font-weight-light hlsd_textdesign1">Sign in to continue.</h6>

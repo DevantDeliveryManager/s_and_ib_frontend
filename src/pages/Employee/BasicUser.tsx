@@ -279,7 +279,7 @@ const BasicUser = () => {
                     location: data.location,
                     userType: data.userType,
                     mobile: data.mobile,
-                    password: data.password,
+                    password: '',
                     photo: ""
                 });
                 setUpdateImage(data.photo);
@@ -385,6 +385,7 @@ const BasicUser = () => {
                                                                 name="password"
                                                                 value={formData?.password}
                                                                 onChange={handleChange}
+                                                                disabled={!!updateId} 
                                                             />
                                                             {
                                                                 formError.password && <p className="text-danger float-right mr-1">please enter valid Password</p>
