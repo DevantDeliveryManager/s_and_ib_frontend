@@ -11,6 +11,8 @@ import { getLocation } from "../../redux/slices/Location";
 import { getEmployeeApi } from "../../apis/employee";
 import { getEmployee } from "../../redux/slices/EmployeeSlice";
 import { saveRequisition } from "../../redux/slices/RequisitionSlice";
+import { getRouteApi } from "../../apis/route";
+import { getRoute } from "../../redux/slices/RouteSlice";
 
 
 const CreateRequisition = () => {
@@ -28,6 +30,7 @@ const CreateRequisition = () => {
     // =========== GLOBAL STATES (REDUX) ============
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
     const { employees, isFetchEmployee } = useSelector((state: any) => state.EmployeeSlice);
+    const { route, isFetchRoute } = useSelector((state: any) => state.RouteSlice);
 
     // =========== HOOKS ===========
     const { toast, show } = useToast();
@@ -174,6 +177,24 @@ const CreateRequisition = () => {
         }
     }
 
+    const getRouteionHandle = async () => {
+        try {
+            setLoading(true);
+            const request: any = await getRouteApi();
+            const response = await request.json();
+
+            if (request.status === 200) {
+                dispatch(getRoute(response.getData));
+            } else {
+                show("info", "Sorry!", response.message);
+            }
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        } finally {
+            setLoading(false);
+        }
+    }
+
     // ============ USE EFFECTS ============
     useEffect(() => {
         setFormData((prevData) => ({
@@ -192,6 +213,9 @@ const CreateRequisition = () => {
         }
         if (isFetchEmployee === false) {
             getEmployeeHandle();
+        }
+        if (isFetchRoute === false) {
+            getRouteionHandle();
         }
     }, []);
 
@@ -499,8 +523,12 @@ const CreateRequisition = () => {
                                                                 value={formData.delhiveryRouteNo}
                                                                 onChange={(e: any) => handleChange(e)}
                                                             >
-                                                                <option value="shippedTo Form">shippedTo to</option>
-                                                                <option value="shippedTo">shippedTo</option>
+                                                                <option value="">Select delivery route</option>
+                                                                {
+                                                                    route.map((item: any, index: number) => (
+                                                                        <option key={index} value={item._id}>{item.routeNo}</option>
+                                                                    ))
+                                                                }
                                                             </select>
                                                             {
                                                                 formError.delhiveryRouteNo && <p className="text-danger float-right mr-1">Delhivery route no. is required</p>

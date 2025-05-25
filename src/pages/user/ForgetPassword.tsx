@@ -1,5 +1,5 @@
 import { useDispatch } from "react-redux"
-import {useState } from "react";
+import { useState } from "react";
 import { ForgetPasswordApi } from "../../apis/auth";
 import { setLoggedInUser } from "../../redux/slices/AuthSlice";
 import { useToast } from "../../hooks/useToast";
@@ -42,16 +42,16 @@ const ForgetPassword = () => {
                             <div className="auth-form-light text-left firstform_outsecdtion">
                                 <div className="authfrom_lights">
                                     <div className="brand-logo">
-                                        <img src="./assets/images/logo.png" alt="logo" />
+                                        <img src="./assets/images/sib-logo-2023-min.webp" alt="logo" />
                                     </div>
                                     <h4 className="hlsd_textdesign">Hello! let's get started</h4>
                                     <h6 className="font-weight-light hlsd_textdesign1">Sign in to continue.</h6>
                                     <form className="pt-3" onSubmit={handleEmailSend}>
                                         <div className="form-group">
                                             <input
-                                                type="email"
+                                                type="text"
                                                 className="form-control form-control-lg modify_loginformarea"
-                                                placeholder="Username"
+                                                placeholder="Username or Employee ID"
                                                 value={email} onChange={e => setEmail(e.target.value)}
                                             />
                                         </div>

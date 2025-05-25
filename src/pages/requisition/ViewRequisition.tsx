@@ -7,6 +7,7 @@ import { useToast } from "../../hooks/useToast";
 import Loading from "../../components/Loading";
 import { ConfirmDialog } from "primereact/confirmdialog";
 import { Toast } from "primereact/toast";
+import useDateFormat from "../../hooks/useDateFormat";
 
 
 const ViewRequisition = () => {
@@ -19,6 +20,7 @@ const ViewRequisition = () => {
     const { requisitionId } = useParams();
     const dispatch = useDispatch();
     const { toast, show } = useToast();
+    const { formatDatePlain } = useDateFormat();
 
 
     const getRequisitionHandle = async () => {
@@ -100,9 +102,9 @@ const ViewRequisition = () => {
                                                         SHIPPED TO: {requisition?.shippedTo?.name}
                                                     </td>
                                                     <td colSpan={3}>
-                                                        <p className='newbold'>Value: <span></span></p>
-                                                        <p className='newbold'>Weight: <span></span> </p>
-                                                        <p className='newbold'>Insurance Details:<span></span></p>
+                                                        <p className='newbold'>Value: <span>{requisition?.value}</span></p>
+                                                        <p className='newbold'>Weight: <span>{requisition?.weight}</span> </p>
+                                                        <p className='newbold'>Insurance Details:<span>{requisition?.insuranceDetail}</span></p>
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -128,7 +130,6 @@ const ViewRequisition = () => {
                                                         <p className='newbold'>Date</p>
                                                         <p className='newbold'>Name</p>
                                                         <p className='newbold signt'>Signature</p>
-
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -141,7 +142,7 @@ const ViewRequisition = () => {
                                             <table >
                                                 <tr>
                                                     <td className='fnwei'>Date</td>
-                                                    <td>{requisition?.requisitionDate}</td>
+                                                    <td>{formatDatePlain(requisition?.requisitionDate)}</td>
                                                 </tr>
                                                 {/* <tr>
                                                     <td className='fnwei'>Checked By</td>
@@ -165,7 +166,7 @@ const ViewRequisition = () => {
                                                 </tr>
                                                 <tr>
                                                     <td className='fnwei'>Delivery Route No</td>
-                                                    <td>{requisition?.delhiveryRouteNo}</td>
+                                                    <td>{requisition?.delhiveryRouteNo?.name}</td>
                                                 </tr>
                                                 <tr>
                                                     <td className='fnwei'>SNIB Service</td>

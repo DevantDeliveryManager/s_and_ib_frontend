@@ -63,7 +63,7 @@ const Login = () => {
                                             <input
                                                 type="text"
                                                 className="form-control form-control-lg modify_loginformarea"
-                                                placeholder="Username"
+                                                placeholder="Email or Employee ID"
                                                 value={email} onChange={e => setEmail(e.target.value)}
                                             />
                                         </div>

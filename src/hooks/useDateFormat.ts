@@ -13,6 +13,15 @@ const useDateFormat = () => {
         });
     }
 
+    const formatDatePlain = (isoString: string) => {
+        const date = new Date(isoString);
+        return date.toLocaleString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    }
+
     const formatDate = (isoString: string = Date()) => {
         const date = new Date(isoString);
         const today = new Date();
@@ -40,7 +49,7 @@ const useDateFormat = () => {
         return date.toISOString().split('T')[0]; // Extract YYYY-MM-DD
     };
 
-    return { formatDateTime, formatDate, formatDateForDateField }
+    return { formatDateTime, formatDatePlain, formatDate, formatDateForDateField }
 }
 
 export default useDateFormat
