@@ -58,6 +58,7 @@ const CreateRequisition = () => {
                 return value.length > 0;
 
             default:
+                // @ts-ignore
                 return value.trim().length > 0;
         }
     };
@@ -69,6 +70,16 @@ const CreateRequisition = () => {
             return;
         }
         setRouteList((prevData: any) => ([...prevData, { delhiveryPerson: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]));
+    }
+
+    const removeRoute = (index: number) => {
+        if (routeList.length === 1) {
+            show("warn", "Warning!", "At least one route is required");
+            return;
+        }
+        const updatedRoutes = [...routeList];
+        updatedRoutes.splice(index, 1);
+        setRouteList(updatedRoutes);
     }
 
     const handleChangeRoute = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>, index: number) => {
@@ -106,6 +117,11 @@ const CreateRequisition = () => {
         }
         setFormError(errors);
         if (!isValid) { setVisible(false); return };
+
+        if (routeList[routeList.length - 1].delhiveryPerson === '' || routeList[routeList.length - 1].pickupFrom === '' || routeList[routeList.length - 1].pickupDate === '' || routeList[routeList.length - 1].dropOutAt === '' || routeList[routeList.length - 1].dropOutDate === '') {
+            show("warn", "Warning!", "Please fill all the fields");
+            return;
+        }
 
         // if form is valid, show confirmation dialog to save
         confirmDialog({
@@ -500,7 +516,7 @@ const CreateRequisition = () => {
                                                             <input id="originHub" className={`form-control ${formError.originHub ? 'is-invalid' : ''}`}
                                                                 name="originHub" type="text"
                                                                 value={formData.originHub}
-                                                                   placeholder="eg. Kolkata"
+                                                                placeholder="eg. Kolkata"
                                                                 onChange={(e) => handleChange(e)}
                                                             />
                                                             {
@@ -807,6 +823,11 @@ const CreateRequisition = () => {
                                             {/* {
                                             formError.custGrossWeight && <p className="text-danger float-right mr-1">Cust gross weight is required</p>
                                         } */}
+                                        </div>
+                                    </div>
+                                    <div className="col-lg-3 mt-4">
+                                        <div className="form-group">
+                                            <button className="btn btn-danger" onClick={() => removeRoute(index)}>Remove</button>
                                         </div>
                                     </div>
                                 </div>

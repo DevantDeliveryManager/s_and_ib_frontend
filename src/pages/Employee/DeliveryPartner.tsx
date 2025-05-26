@@ -5,13 +5,13 @@ import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { DataTable } from "primereact/datatable"
 import { Column } from "primereact/column"
-import { FaPenToSquare, FaRegTrashCan } from "react-icons/fa6";
+import { FaPenToSquare } from "react-icons/fa6"
 import Loading from "../../components/Loading"
 import useSearch from "../../hooks/useSearch"
-import { getEmployeeApi, saveEmployeeApi, statusUpdateEmployeeApi, updateEmployeeApi, deleteUserApi } from "../../apis/employee"
-import { getEmployee, saveEmployee, updateEmployee, deleteEmployee } from "../../redux/slices/EmployeeSlice"
-import { getLocationionApi } from '../../apis/location';
-import { getLocation } from '../../redux/slices/Location';
+import { getEmployeeApi, saveEmployeeApi, statusUpdateEmployeeApi, updateEmployeeApi } from "../../apis/employee"
+import { getEmployee, saveEmployee, updateEmployee } from "../../redux/slices/EmployeeSlice"
+import { getLocationionApi } from '../../apis/location'
+import { getLocation } from '../../redux/slices/Location'
 const DeliveryPartner = () => {
     const [loading, setLoading] = useState(false);
     const [isFormOpen, setIsFormOpen] = useState(false);

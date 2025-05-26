@@ -13,8 +13,6 @@ import AccessDenied from './pages/AccessDenied'
 import BasicUser from './pages/Employee/BasicUser'
 import Admin from './pages/Employee/Admin'
 import Location from './pages/Location/Location'
-import RequisitionForm from './RequisitionForm/RequisitionForm'
-import Form from './RequisitionForm/Form'
 import CreateRequisition from './pages/requisition/CreateRequisition'
 import RouteEntry from './pages/main/Route'
 import DeliveryPartner from './pages/Employee/DeliveryPartner'
@@ -65,8 +63,6 @@ const Router = () => {
                     <Route path='requisitionlist' element={checkPermission('requisition_list') ? <RequisitionList /> : <AccessDenied />} />
                     <Route path='viewRequisition/:requisitionId' element={checkPermission('requisition_list') ? <ViewRequisition /> : <AccessDenied />} />
 
-                    <Route path="requisitionForm" element={checkPermission('settings') ? <RequisitionForm /> : <AccessDenied />} />
-                    <Route path="form" element={checkPermission('settings') ? <Form /> : <AccessDenied />} />
                 </Route>
 
 

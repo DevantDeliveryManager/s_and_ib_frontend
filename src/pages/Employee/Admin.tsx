@@ -5,13 +5,13 @@ import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { DataTable } from "primereact/datatable"
 import { Column } from "primereact/column"
-import { FaPenToSquare, FaRegTrashCan } from "react-icons/fa6";
+import { FaPenToSquare } from "react-icons/fa6"
 import Loading from "../../components/Loading"
 import useSearch from "../../hooks/useSearch"
-import { getEmployeeApi, saveEmployeeApi, statusUpdateEmployeeApi, updateEmployeeApi, deleteUserApi } from "../../apis/employee"
-import { getEmployee, saveEmployee, updateEmployee, deleteEmployee } from "../../redux/slices/EmployeeSlice"
-import { getLocationionApi } from '../../apis/location';
-import { getLocation } from '../../redux/slices/Location';
+import { getEmployeeApi, saveEmployeeApi, statusUpdateEmployeeApi, updateEmployeeApi } from "../../apis/employee"
+import { getEmployee, saveEmployee, updateEmployee } from "../../redux/slices/EmployeeSlice"
+import { getLocationionApi } from '../../apis/location'
+import { getLocation } from '../../redux/slices/Location'
 
 
 const Admin = () => {
@@ -67,7 +67,7 @@ const Admin = () => {
         const errors: any = {};
         let isValid = true;
         for (const [key, value] of Object.entries(formData)) {
-            const fieldIsValid = validateField(key, value);            
+            const fieldIsValid = validateField(key, value);
             errors[key] = !fieldIsValid;
             if (!fieldIsValid) isValid = false;
         }
@@ -141,7 +141,7 @@ const Admin = () => {
                 employeeForm.append('email', formData.email);
                 employeeForm.append('mobile', formData.mobile);
                 employeeForm.append('password', formData.password);
-               
+
                 employeeForm.append('location', formData.location);
                 employeeForm.append('userType', 'admin');
                 employeeForm.append('photo', formData.photo);
@@ -285,7 +285,7 @@ const Admin = () => {
                     userType: data.userType,
                     mobile: data.mobile,
                     password: '',
-                  
+
                     photo: ""
                 });
                 setUpdateImage(data.photo);
@@ -311,7 +311,7 @@ const Admin = () => {
                     mobile: "",
                     userType: "basicuser",
                     location: "",
-                    
+
                     photo: "",
                     password: ""
                 });
@@ -393,7 +393,7 @@ const Admin = () => {
                                                                 name="password"
                                                                 value={formData?.password}
                                                                 onChange={handleChange}
-                                                                disabled={!!updateId} 
+                                                                disabled={!!updateId}
                                                             />
                                                             {
                                                                 formError.password && <p className="text-danger float-right mr-1">please enter valid Password</p>
