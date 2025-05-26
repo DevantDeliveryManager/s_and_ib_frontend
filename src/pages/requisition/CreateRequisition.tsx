@@ -289,6 +289,7 @@ const CreateRequisition = () => {
                                                                 className={`form-control ${formError.productRefNo ? 'is-invalid' : ''}`}
                                                                 type="text"
                                                                 name="productRefNo"
+                                                                placeholder="eg. PRD-00123"
                                                                 value={formData.productRefNo}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -306,6 +307,7 @@ const CreateRequisition = () => {
                                                                 className={`form-control ${formError.value ? 'is-invalid' : ''}`}
                                                                 type="text"
                                                                 name="value"
+                                                                placeholder="eg. 100"
                                                                 value={formData.value}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -323,6 +325,7 @@ const CreateRequisition = () => {
                                                                 className={`form-control ${formError.weight ? 'is-invalid' : ''}`}
                                                                 type="text"
                                                                 name="weight"
+                                                                placeholder="eg. 250 grams"
                                                                 value={formData.weight}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -340,6 +343,7 @@ const CreateRequisition = () => {
                                                                 className={`form-control ${formError.insuranceDetail ? 'is-invalid' : ''}`}
                                                                 type="text"
                                                                 name="insuranceDetail"
+                                                                placeholder="eg. Policy No: INS-12345678"
                                                                 value={formData.insuranceDetail}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -359,6 +363,7 @@ const CreateRequisition = () => {
                                                                 className={`form-control ${formError.productDescription ? 'is-invalid' : ''}`}
                                                                 type="text"
                                                                 name="productDescription"
+                                                                placeholder="eg. Describe the product features and usage"
                                                                 value={formData.productDescription}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -380,6 +385,7 @@ const CreateRequisition = () => {
                                                                 className={`form-control ${formError.delhiveryBy ? 'is-invalid' : ''}`}
                                                                 type="text"
                                                                 name="delhiveryBy"
+                                                                placeholder="eg. 30 May 2025"
                                                                 value={formData.delhiveryBy}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -418,6 +424,7 @@ const CreateRequisition = () => {
                                                                 className={`form-control ${formError.receiverName ? 'is-invalid' : ''}`}
                                                                 name="receiverName"
                                                                 type="text"
+                                                                placeholder="eg. John Doe"
                                                                 value={formData.receiverName}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -453,6 +460,7 @@ const CreateRequisition = () => {
                                                             <label htmlFor="originCity">Origin City<span className="text-danger">*</span></label>
                                                             <input id="originCity" className={`form-control ${formError.originCity ? 'is-invalid' : ''}`}
                                                                 name="originCity" type="text"
+                                                                placeholder="eg. Kolkata"
                                                                 value={formData.originCity}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -468,6 +476,7 @@ const CreateRequisition = () => {
                                                             <input id="originHub" className={`form-control ${formError.originHub ? 'is-invalid' : ''}`}
                                                                 name="originHub" type="text"
                                                                 value={formData.originHub}
+                                                                   placeholder="eg. Kolkata"
                                                                 onChange={(e) => handleChange(e)}
                                                             />
                                                             {
@@ -482,6 +491,7 @@ const CreateRequisition = () => {
                                                             <input id="destinationCity" type="text"
                                                                 className={`form-control ${formError.destinationCity ? 'is-invalid' : ''}`}
                                                                 name="destinationCity"
+                                                                placeholder="eg. Kolkata"
                                                                 value={formData.destinationCity}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -514,6 +524,7 @@ const CreateRequisition = () => {
                                                             <input id="snibService" type="text"
                                                                 className={`form-control ${formError.snibService ? 'is-invalid' : ''}`}
                                                                 name="snibService"
+                                                                placeholder="eg. SNIB-12345"
                                                                 value={formData.snibService}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -530,6 +541,7 @@ const CreateRequisition = () => {
                                                                 className={`form-control ${formError.eWayBill ? 'is-invalid' : ''}`}
                                                                 name="eWayBill"
                                                                 value={formData.eWayBill}
+                                                                placeholder="eg. AB1234567890123"
                                                                 onChange={(e) => handleChange(e)}
                                                             />
                                                             {
@@ -544,6 +556,7 @@ const CreateRequisition = () => {
                                                             <input id="totalValue" type="text"
                                                                 className={`form-control ${formError.totalValue ? 'is-invalid' : ''}`}
                                                                 name="totalValue"
+                                                                placeholder="eg. 1500.00"
                                                                 value={formData.totalValue}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -559,6 +572,7 @@ const CreateRequisition = () => {
                                                             <input id="insuredBy" type="text"
                                                                 className={`form-control ${formError.insuredBy ? 'is-invalid' : ''}`}
                                                                 name="insuredBy"
+                                                                placeholder="eg. ABC Insurance Co."
                                                                 value={formData.insuredBy}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -575,6 +589,7 @@ const CreateRequisition = () => {
                                                                 className={`form-control ${formError.liabilityType ? 'is-invalid' : ''}`}
                                                                 name="liabilityType"
                                                                 value={formData.liabilityType}
+                                                                placeholder="eg. Third-Party Liability"
                                                                 onChange={(e) => handleChange(e)}
                                                             />
                                                             {
@@ -589,6 +604,7 @@ const CreateRequisition = () => {
                                                             <input id="netWeight" type="text"
                                                                 className={`form-control ${formError.netWeight ? 'is-invalid' : ''}`}
                                                                 name="netWeight"
+                                                                placeholder="eg. 500  "
                                                                 value={formData.netWeight}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -604,6 +620,7 @@ const CreateRequisition = () => {
                                                             <input id="grossWeight" type="text"
                                                                 className={`form-control ${formError.custGrossWeight ? 'is-invalid' : ''}`}
                                                                 name="custGrossWeight"
+                                                                placeholder="eg. 500  "
                                                                 value={formData.custGrossWeight}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -620,6 +637,7 @@ const CreateRequisition = () => {
                                                                 className={`form-control ${formError.noOfPackages ? 'is-invalid' : ''}`}
                                                                 name="noOfPackages"
                                                                 value={formData.noOfPackages}
+                                                                placeholder="eg. 3"
                                                                 onChange={(e) => handleChange(e)}
                                                             />
                                                             {
@@ -634,6 +652,7 @@ const CreateRequisition = () => {
                                                             <input id="othersType" type="text"
                                                                 className={`form-control ${formError.othersInfo ? 'is-invalid' : ''}`}
                                                                 name="othersInfo"
+                                                                placeholder="eg. other information "
                                                                 value={formData.othersInfo}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
@@ -649,6 +668,7 @@ const CreateRequisition = () => {
                                                             <input id="additionalInfo" type="text"
                                                                 className={`form-control ${formError.additionalInfo ? 'is-invalid' : ''}`}
                                                                 name="additionalInfo"
+                                                                placeholder="eg. additional information "
                                                                 value={formData.additionalInfo}
                                                                 onChange={(e) => handleChange(e)}
                                                             />
