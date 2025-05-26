@@ -111,54 +111,54 @@ const RequisitionList = () => {
                         </nav>
                     </div>
 
-                    {/* Filters row */}
-                    <div className="row mb-3">
-                        <div className="col-md-4">
-                                  <div className="form-group">
-                            <select
-                                className="form-control"
-                                value={statusFilter}
-                                onChange={(e) => setStatusFilter(e.target.value)}
-                            >
-                                <option value="">All Status</option>
-                                <option value="Pending">Pending</option>
-                                <option value="Approved">Approved</option>
-                                <option value="Rejected">Rejected</option>
-                            </select>
-                            </div>
-                        </div>
-
-                        <div className="col-md-4">
-                            <select
-                                className="form-control"
-                                value={originFilter}
-                                onChange={(e) => setOriginFilter(e.target.value)}
-                            >
-                                <option value="">All Origin From</option>
-                                {uniqueOrigins.map((origin, idx) => (
-                                    <option key={idx} value={origin}>{origin}</option>
-                                ))}
-                            </select>
-                        </div>
-
-                        <div className="col-md-4">
-                            <select
-                                className="form-control"
-                                value={shippedToFilter}
-                                onChange={(e) => setShippedToFilter(e.target.value)}
-                            >
-                                <option value="">All Shipped To</option>
-                                {uniqueShippedTos.map((ship, idx) => (
-                                    <option key={idx} value={ship}>{ship}</option>
-                                ))}
-                            </select>
-                        </div>
-                    </div>
-
                     <div className="col-md-12 grid-margin stretch-card">
                         <div className="card">
                             <div className="card-body">
                                 <h4 className="card-title">All Requisitions</h4>
+                                {/* Filters row */}
+                                <div className="row mb-3">
+                                    <div className="col-md-4">
+                                        <div className="form-group">
+                                            <select
+                                                className="form-control"
+                                                value={statusFilter}
+                                                onChange={(e) => setStatusFilter(e.target.value)}
+                                            >
+                                                <option value="">All Status</option>
+                                                <option value="Pending">Pending</option>
+                                                <option value="Approved">Approved</option>
+                                                <option value="Rejected">Rejected</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div className="col-md-4">
+                                        <select
+                                            className="form-control"
+                                            value={originFilter}
+                                            onChange={(e) => setOriginFilter(e.target.value)}
+                                        >
+                                            <option value="">All Origin From</option>
+                                            {uniqueOrigins.map((origin, idx) => (
+                                                <option key={idx} value={origin}>{origin}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+
+                                    <div className="col-md-4">
+                                        <select
+                                            className="form-control"
+                                            value={shippedToFilter}
+                                            onChange={(e) => setShippedToFilter(e.target.value)}
+                                        >
+                                            <option value="">All Shipped To</option>
+                                            {uniqueShippedTos.map((ship, idx) => (
+                                                <option key={idx} value={ship}>{ship}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                </div>
+
                                 <DataTable
                                     value={filteredRequisitions}
                                     paginator
