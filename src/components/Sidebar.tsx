@@ -228,11 +228,21 @@ const Sidebar = (props: any) => {
                                 <div className="collapse" id="report">
                                     <ul className="nav flex-column sub-menu">
                                         {
+                                            checkPermission('requisition_log_report') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/requisitionAuditLog'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
+                                                        Requisition Log
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+                                        {
                                             checkPermission('login_report') ? (
                                                 <li className="nav-item d-none d-lg-block">
                                                     <NavLink to={'/loginLogs'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
                                                         <i className="fa-solid fa-user-shield sub-menu-icon" />
-                                                        Login Logs
+                                                        Login Log
                                                     </NavLink>
                                                 </li>
                                             ) : null

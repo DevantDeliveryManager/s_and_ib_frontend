@@ -20,6 +20,7 @@ import RequisitionList from './pages/requisition/RequisitionList'
 import ViewRequisition from './pages/requisition/ViewRequisition'
 import LoginLogs from './pages/reports/LoginLogs'
 import AuditLogTable from './pages/reports/AuditLog'
+import RequisitionAuditLog from './pages/reports/RequisitionAuditLog'
 
 
 const Router = () => {
@@ -65,11 +66,12 @@ const Router = () => {
                     <Route path='requisitionlist' element={checkPermission('requisition_list') ? <RequisitionList /> : <AccessDenied />} />
                     <Route path='viewRequisition/:requisitionId' element={checkPermission('requisition_list') ? <ViewRequisition /> : <AccessDenied />} />
 
-                    <Route path='loginLogs' element={<LoginLogs />} />
-                   {/* AuditLogTable */}
-                   <Route path='activelog' element={  <AuditLogTable />  }/>
+                    {/* AUDIT REPORT */}
+                    <Route path='loginLogs' element={checkPermission('login_report') ? <LoginLogs /> : <AccessDenied />} />
+                    <Route path='requisitionAuditLog' element={checkPermission('requisition_log_report') ? <RequisitionAuditLog /> : <AccessDenied />} />
+                    <Route path='activelog' element={checkPermission('activity_log') ? <AuditLogTable /> : <AccessDenied />} />
                 </Route>
-                
+
 
             </Routes>
         </HashRouter>

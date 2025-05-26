@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router";
-import { getRequisitionApi } from "../../apis/requisition";
-import { getRequisition } from "../../redux/slices/RequisitionSlice";
+import { getRequisitionApi, printRequisitionApi } from "../../apis/requisition";
+import { getRequisition, updateRequisition } from "../../redux/slices/RequisitionSlice";
 import { useToast } from "../../hooks/useToast";
 import Loading from "../../components/Loading";
 import { ConfirmDialog } from "primereact/confirmdialog";
@@ -27,7 +27,23 @@ const ViewRequisition = () => {
     const { toast, show } = useToast();
     const { formatDatePlain } = useDateFormat();
 
+    const printRequisitionHandle = async () => {
+        try {
+            setLoading(true);
+            const request: any = await printRequisitionApi(requisitionId);
+            const response = await request.json();
 
+            if (request.status === 200) {
+                dispatch(updateRequisition(response.getData));
+            } else {
+                show("info", "Sorry!", response.message);
+            }
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        } finally {
+            setLoading(false);
+        }
+    }
 
     const getRequisitionHandle = async () => {
         try {
@@ -67,7 +83,10 @@ const ViewRequisition = () => {
         //@ts-ignore
         contentRef: printComponentRef,
         documentTitle: `Requisition-${requisition?.billNo}`,
-        onAfterPrint: () => show("success", "Success", "Requisition printed successfully!"),
+        onAfterPrint: () => {
+            printRequisitionHandle();
+            show("success", "Success", "Requisition printed successfully!")
+        },
     });
 
     return (
@@ -78,17 +97,25 @@ const ViewRequisition = () => {
                 loading ? <Loading /> :
                     (<div >
                         {
-                            checkPermission('print_consignment') && requisition.approveStatus === 'Approved' && <div className="d-flex justify-content-end">
-                                <button className="btn btn-success mb-4" onClick={() => handlePrint()}>
-                                    <FaPrint /> Print
-                                </button>
-                            </div>
+                            checkPermission('print_consignment') && requisition.approveStatus === 'Approved' ? (
+                                checkPermission('no_limit_print_consignment') || requisition.printCount < 2 ? (
+                                    <div className="d-flex justify-content-end">
+                                        <button className="btn btn-success mb-4" onClick={() => handlePrint()}>
+                                            <FaPrint /> Print
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <h5 className="text-danger text-center">You have reached the maximum print limit.</h5>
+                                )
+                            ) : null
                         }
+
+
                         <div ref={printComponentRef} className='card'>
                             <div className='card-body'>
                                 <div className="logoimg">
-                                <img src="./assets/images/sib-logo-2023-min.webp" alt="image" className='sandlogo'></img>
-                                <img src="./assets/images/pcchandrajewel.png" alt="image" className='sandlogo'></img>
+                                    <img src="./assets/images/sib-logo-2023-min.webp" alt="image" className='sandlogo'></img>
+                                    <img src="./assets/images/pcchandrajewel.png" alt="image" className='sandlogo'></img>
                                 </div>
                                 <h1 className='requisheader'>Consignment Copy</h1>
                                 <div className='tablerexquisitform'>
@@ -135,15 +162,15 @@ const ViewRequisition = () => {
                                                         <p className='newbold'>Signature:</p>
                                                         {/* <p className='newbold'>Stamp</p> */}
                                                     </td>
-                                                  
+
                                                 </tr>
                                                 <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Delivery By </p>
                                                         <p className='newbold mrtopq'>Date: </p>
                                                         <p className='newbold'>Name:</p>
                                                         <p className='newbold'>Signature</p>
-                                                    </td>  
-                                                    </tr>
+                                                    </td>
+                                                </tr>
                                                 <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Received By</p>
                                                         <p className='newbold mrtopq'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
@@ -151,15 +178,15 @@ const ViewRequisition = () => {
                                                         <p className='newbold'>Signature</p>
 
                                                     </td>
-                                                    </tr>
-                                                    <tr>
+                                                </tr>
+                                                <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Cust S&IB </p>
                                                         <p className='newbold mrtopq'>Date: <span></span></p>
                                                         <p className='newbold'>Name: <span></span></p>
                                                         <p className='newbold'>Signature</p>
 
                                                     </td>
-                                                    </tr> 
+                                                </tr>
                                                 {/* <tr>
                                                     <td colSpan={2}><p className='fnwei1'>Received By</p>
                                                         <p className='newbold'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
@@ -252,11 +279,11 @@ const ViewRequisition = () => {
                                 </div>
 
                                 <div className='tablerexquisitform nh'>
-                                <div className="logoimg">
-                                <img src="./assets/images/sib-logo-2023-min.webp" alt="image" className='sandlogo'></img>
-                                <img src="./assets/images/pcchandrajewel.png" alt="image" className='sandlogo'></img>
-                                </div>
-                                <h1 className='requisheader'>Consignment Copy</h1>
+                                    <div className="logoimg">
+                                        <img src="./assets/images/sib-logo-2023-min.webp" alt="image" className='sandlogo'></img>
+                                        <img src="./assets/images/pcchandrajewel.png" alt="image" className='sandlogo'></img>
+                                    </div>
+                                    <h1 className='requisheader'>Consignment Copy</h1>
                                     <div className='nn'>
                                         <div className='n'>
                                             <table >
@@ -300,15 +327,15 @@ const ViewRequisition = () => {
                                                         <p className='newbold'>Signature:</p>
                                                         {/* <p className='newbold'>Stamp</p> */}
                                                     </td>
-                                                  
+
                                                 </tr>
                                                 <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Delivery By </p>
                                                         <p className='newbold mrtopq'>Date: </p>
                                                         <p className='newbold'>Name:</p>
                                                         <p className='newbold'>Signature</p>
-                                                    </td>  
-                                                    </tr>
+                                                    </td>
+                                                </tr>
                                                 <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Received By</p>
                                                         <p className='newbold mrtopq'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
@@ -316,15 +343,15 @@ const ViewRequisition = () => {
                                                         <p className='newbold'>Signature</p>
 
                                                     </td>
-                                                    </tr>
-                                                    <tr>
+                                                </tr>
+                                                <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Cust S&IB </p>
                                                         <p className='newbold mrtopq'>Date: <span></span></p>
                                                         <p className='newbold'>Name: <span></span></p>
                                                         <p className='newbold'>Signature</p>
 
                                                     </td>
-                                                    </tr> 
+                                                </tr>
                                                 {/* <tr>
                                                     <td colSpan={2}><p className='fnwei1'>Received By</p>
                                                         <p className='newbold'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>

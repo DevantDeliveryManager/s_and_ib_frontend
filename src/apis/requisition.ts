@@ -39,3 +39,29 @@ export const getRequisitionApi = async () => {
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getRequisition`, options);
     return request;
 }
+
+export const getRequisitionByIdApi = async (id: String) => {
+    const options: object = {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getRequisitionById/${id}`, options);
+    return request;
+}
+
+export const printRequisitionApi = async (id: any) => {
+    const options: object = {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/printRequisition/${id}`, options);
+    return request;
+}
