@@ -29,7 +29,7 @@ const BasicUser = () => {
     const [updateId, setUpdateId] = useState("");
 
     const { employees, isFetchEmployee } = useSelector((state: any) => state.EmployeeSlice);
-    const [formError, setFormError] = useState({ name: false, email: false, location: false, userType: false, password: false, mobile: false,photo:false });
+    const [formError, setFormError] = useState({ name: false, email: false, location: false, userType: false, password: false, mobile: false, photo: false });
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
 
     const { query, setQuery, filteredData: searchedData } = useSearch(employees, ["name", "userId", "mobile", "email", "userType"]);
@@ -50,7 +50,7 @@ const BasicUser = () => {
             [name]: !validateField(name, value)
         }));
     }
-   const validateField = (name: string, value: string): boolean => {
+    const validateField = (name: string, value: string): boolean => {
         switch (name) {
             case "photo":
                 return true;
@@ -385,7 +385,7 @@ const BasicUser = () => {
                                                                 name="password"
                                                                 value={formData?.password}
                                                                 onChange={handleChange}
-                                                                disabled={!!updateId} 
+                                                                disabled={!!updateId}
                                                             />
                                                             {
                                                                 formError.password && <p className="text-danger float-right mr-1">please enter valid Password</p>
@@ -494,7 +494,7 @@ const BasicUser = () => {
                                                     <input
                                                         type="text"
                                                         className="form-control form-control-sm"
-                                                        placeholder="Search by Product Name or Category"
+                                                        placeholder="Search by BasicUser Id or Name or Phone"
                                                         value={query}
                                                         onChange={(e) => setQuery(e.target.value)}
                                                     />
@@ -515,7 +515,7 @@ const BasicUser = () => {
                                                                 <Column field="mobile" header="Phone" style={{ width: '20%' }}></Column>
 
                                                                 <Column field="email" header="Email" style={{ width: '20%' }}></Column>
-
+                                                                <Column field="location.name" header="Location" style={{ width: '20%' }}></Column>
                                                                 <Column header="Status" style={{ width: '20%' }} body={(row) => (<>
                                                                     {
                                                                         <div className="btn-group">
