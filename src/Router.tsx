@@ -19,7 +19,7 @@ import DeliveryPartner from './pages/Employee/DeliveryPartner'
 import RequisitionList from './pages/requisition/RequisitionList'
 import ViewRequisition from './pages/requisition/ViewRequisition'
 import LoginLogs from './pages/reports/LoginLogs'
-import AuditLogTable from './pages/AuditLogs/AuditLog'
+import AuditLogTable from './pages/reports/AuditLog'
 
 
 const Router = () => {

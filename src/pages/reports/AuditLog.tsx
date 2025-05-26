@@ -12,6 +12,7 @@ const TransactionReport = () => {
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
 
+  // @ts-ignore
   const { toast, show } = useToast();
   const { formatDate } = useDateFormat();
 
@@ -23,7 +24,7 @@ const TransactionReport = () => {
         setLogs(response.getData || []);
       } catch (error) {
         console.error('Error fetching audit logs:', error);
-       
+
       } finally {
         setLoading(false);
       }
@@ -36,12 +37,12 @@ const TransactionReport = () => {
   const filteredLogs =
     startDate && endDate
       ? logs.filter(log => {
-          const logDate = new Date(log.createdAt);
-          const start = new Date(startDate);
-          const end = new Date(endDate);
-          // Include logs from start to end date inclusive
-          return logDate >= start && logDate <= end;
-        })
+        const logDate = new Date(log.createdAt);
+        const start = new Date(startDate);
+        const end = new Date(endDate);
+        // Include logs from start to end date inclusive
+        return logDate >= start && logDate <= end;
+      })
       : [];
 
   return (
@@ -53,14 +54,17 @@ const TransactionReport = () => {
       ) : (
         <>
           <div className="page-header">
+            <h3 className="page-title">
+              Activity Log Report
+            </h3>
             <nav aria-label="breadcrumb">
               <ol className="breadcrumb">
                 <li className="breadcrumb-item"><a href="#">Dashboard</a></li>
-                <li className="breadcrumb-item active" aria-current="page">Audit Log Report</li>
+                <li className="breadcrumb-item active" aria-current="page">Activity Log Report</li>
               </ol>
             </nav>
           </div>
-        <h3 className="mb-3">Activity Logs</h3>
+
           <div className="row">
             <div className="col-12 grid-margin stretch-card">
               <div className="card">

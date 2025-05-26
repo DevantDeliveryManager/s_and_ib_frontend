@@ -168,15 +168,14 @@ const Sidebar = (props: any) => {
                             </NavLink>
                         ) : null
                     }
- 
-                                                <li className="nav-item d-none d-lg-block">
-                                                    <NavLink to={'/activelog'}
 
-                                                        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
-                                                        <i className="fa-solid fa-user-shield sub-menu-icon" /> Active Log
-                                                    </NavLink>
-                                                </li>
-                                         
+                    {/* <li className="nav-item d-none d-lg-block">
+                        <NavLink to={'/activelog'}
+                            className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                            <i className="fa-solid fa-user-shield sub-menu-icon" /> Active Log
+                        </NavLink>
+                    </li> */}
+
                     {/* {
                         checkPermission('system_settings_menu') ? (
                             <li className="nav-item">
@@ -211,6 +210,48 @@ const Sidebar = (props: any) => {
                             </li>
                         ) : null
                     } */}
+
+                    {
+                        checkPermission('audit_report') ? (
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link"
+                                    data-toggle="collapse"
+                                    href="#report"
+                                    aria-expanded="false"
+                                    aria-controls="report"
+                                >
+                                    <i className="fa-solid fa-list menu-icon" />
+                                    <span className="menu-title">Audit Report</span>
+                                    <i className="menu-arrow" />
+                                </a>
+                                <div className="collapse" id="report">
+                                    <ul className="nav flex-column sub-menu">
+                                        {
+                                            checkPermission('login_report') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/loginLogs'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
+                                                        Login Logs
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+                                        {
+                                            checkPermission('activity_log') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/activelog'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
+                                                        Activity log
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+                                    </ul>
+                                </div>
+                            </li>
+                        ) : null
+                    }
 
                     {
                         checkPermission('system_settings_menu') ? (
@@ -265,30 +306,6 @@ const Sidebar = (props: any) => {
                         ) : null
                     }
 
-
-                    <li className="nav-item">
-                        <a
-                            className="nav-link"
-                            data-toggle="collapse"
-                            href="#report"
-                            aria-expanded="false"
-                            aria-controls="report"
-                        >
-                            <i className="fa-solid fa-gears menu-icon" />
-                            <span className="menu-title">Audit Report</span>
-                            <i className="menu-arrow" />
-                        </a>
-                        <div className="collapse" id="report">
-                            <ul className="nav flex-column sub-menu">
-                                <li className="nav-item d-none d-lg-block">
-                                    <NavLink to={'/loginLogs'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
-                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
-                                        Login Logs
-                                    </NavLink>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
                 </ul>
             </nav >
         </>
