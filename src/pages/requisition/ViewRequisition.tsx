@@ -84,7 +84,6 @@ const ViewRequisition = () => {
                                 </button>
                             </div>
                         }
-
                         <div ref={printComponentRef} className='card'>
                             <div className='card-body'>
                                 <img src="./assets/images/sib-logo-2023-min.webp" alt="image" className='sandlogo'></img>
@@ -183,7 +182,7 @@ const ViewRequisition = () => {
                                                     <td>{requisition?.delhiveryRouteNo?.name}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className='fnwei'>SNIB Service</td>
+                                                    <td className='fnwei'>S&IB Service</td>
                                                     <td>{requisition?.snibService}</td>
                                                 </tr>
                                                 <tr>
@@ -215,7 +214,7 @@ const ViewRequisition = () => {
                                                     <td>{requisition?.noOfPackages}</td>
                                                 </tr>
                                                 <tr>
-                                                    <td className='fnwei'>Others Type</td>
+                                                    <td className='fnwei'>Others Information</td>
                                                     <td>{requisition?.othersInfo}</td>
                                                 </tr>
                                                 <tr>
