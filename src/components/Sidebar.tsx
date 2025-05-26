@@ -168,15 +168,14 @@ const Sidebar = (props: any) => {
                             </NavLink>
                         ) : null
                     }
- 
-                                                <li className="nav-item d-none d-lg-block">
-                                                    <NavLink to={'/activelog'}
 
-                                                        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
-                                                        <i className="fa-solid fa-user-shield sub-menu-icon" /> Active Log
-                                                    </NavLink>
-                                                </li>
-                                         
+                    {/* <li className="nav-item d-none d-lg-block">
+                        <NavLink to={'/activelog'}
+                            className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                            <i className="fa-solid fa-user-shield sub-menu-icon" /> Active Log
+                        </NavLink>
+                    </li> */}
+
                     {/* {
                         checkPermission('system_settings_menu') ? (
                             <li className="nav-item">
@@ -234,6 +233,16 @@ const Sidebar = (props: any) => {
                                                     <NavLink to={'/loginLogs'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
                                                         <i className="fa-solid fa-user-shield sub-menu-icon" />
                                                         Login Logs
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+                                        {
+                                            checkPermission('activity_log') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/activelog'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
+                                                        Activity log
                                                     </NavLink>
                                                 </li>
                                             ) : null

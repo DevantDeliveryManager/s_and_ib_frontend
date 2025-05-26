@@ -10,6 +10,7 @@ import { Toast } from "primereact/toast";
 import useDateFormat from "../../hooks/useDateFormat";
 import { useReactToPrint } from "react-to-print";
 import { FaPrint } from "react-icons/fa6";
+import usePermissionCheck from "../../hooks/usePermissionCheck";
 
 
 const ViewRequisition = () => {
@@ -20,11 +21,12 @@ const ViewRequisition = () => {
     const { requisitions, isFetchRequisition } = useSelector((state: any) => state.RequisitionSlice);
 
     const printComponentRef = useRef<HTMLDivElement | null>(null);
-
+    const checkPermission = usePermissionCheck();
     const { requisitionId } = useParams();
     const dispatch = useDispatch();
     const { toast, show } = useToast();
     const { formatDatePlain } = useDateFormat();
+
 
 
     const getRequisitionHandle = async () => {
@@ -75,11 +77,14 @@ const ViewRequisition = () => {
             {
                 loading ? <Loading /> :
                     (<div >
-                        <div className="d-flex justify-content-end">
-                            <button className="btn btn-success mb-4" onClick={() => handlePrint()}>
-                                <FaPrint /> Print
-                            </button>
-                        </div>
+                        {
+                            checkPermission('print_consignment') && requisition.approveStatus === 'Approved' && <div className="d-flex justify-content-end">
+                                <button className="btn btn-success mb-4" onClick={() => handlePrint()}>
+                                    <FaPrint /> Print
+                                </button>
+                            </div>
+                        }
+
                         <div ref={printComponentRef} className='card'>
                             <div className='card-body'>
                                 <img src="./assets/images/sib-logo-2023-min.webp" alt="image" className='sandlogo'></img>
@@ -123,9 +128,8 @@ const ViewRequisition = () => {
                                                 </tr>
                                                 <tr>
                                                     <td colSpan={3} > <p className='fnwei1'>Shipping Acknowledgment</p>
-                                                        <p className='newbold'>Delivery By:</p>
-                                                        <p className='newbold'>Date:</p>
-                                                        <p className='newbold'>Name:</p>
+                                                        <p className='newbold'>Delivery By: <span>{requisition?.delhiveryBy}</span></p>
+                                                        <p className='newbold'>Date: <span>{formatDatePlain(requisition?.delhiveryDate)}</span></p>
                                                         <p className='newbold signt'>Signature:</p>
                                                         {/* <p className='newbold'>Stamp</p> */}
                                                     </td>
@@ -141,8 +145,8 @@ const ViewRequisition = () => {
 
                                                     </td>
                                                     <td colSpan={2}><p className='fnwei1'>Delivery By </p>
-                                                        <p className='newbold'>Date: <span>{formatDatePlain(requisition?.delhiveryDate)}</span></p>
-                                                        <p className='newbold'>Name: <span>{requisition?.delhiveryBy}</span></p>
+                                                        <p className='newbold'>Date: </p>
+                                                        <p className='newbold'>Name: </p>
                                                         <p className='newbold signt'>Signature</p>
                                                     </td>
                                                 </tr>
@@ -155,17 +159,13 @@ const ViewRequisition = () => {
                                         <div className='n1'>
                                             <table >
                                                 <tr>
-                                                    <td className='fnwei'>Date</td>
+                                                    <td className='fnwei'>Consignment Date</td>
                                                     <td>{formatDatePlain(requisition?.requisitionDate)}</td>
                                                 </tr>
-                                                {/* <tr>
-                                                    <td className='fnwei'>Checked By</td>
-                                                    <td>{requisition?.productRefNo}</td>
-                                                </tr>
                                                 <tr>
-                                                    <td className='fnwei'>Date & Time</td>
-                                                    <td>{requisition?.productRefNo}</td>
-                                                </tr> */}
+                                                    <td className='fnwei'>Requisition Date</td>
+                                                    <td>{formatDatePlain(requisition?.createdAt)}</td>
+                                                </tr>
                                                 <tr>
                                                     <td className='fnwei'>Origin City</td>
                                                     <td>{requisition?.originCity}</td>

@@ -23,7 +23,7 @@ const CreateRequisition = () => {
     const [formData, setFormData] = useState({
         billNo: 'f', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', value: '', weight: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
     });
-    const [routeList, setRouteList] = useState<any>([{ delhiveryPerson: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
+    const [routeList, setRouteList] = useState<any>([{ deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
 
     const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, productRefNo: false, productDescription: false, originFrom: false, originCity: false, originHub: false, shippedTo: false, destinationCity: false, value: false, weight: false, delhiveryRouteNo: false, delhiveryDate: false, delhiveryBy: false, receiverName: false, receivedDate: false, insuranceDetail: false, snibService: false, eWayBill: false, totalValue: false, insuredBy: false, liabilityType: false, netWeight: false, custGrossWeight: false, noOfPackages: false, othersInfo: false, additionalInfo: false });
 
@@ -65,11 +65,11 @@ const CreateRequisition = () => {
 
 
     const addRoute = () => {
-        if (routeList[routeList.length - 1].delhiveryPerson === '' || routeList[routeList.length - 1].pickupFrom === '' || routeList[routeList.length - 1].pickupDate === '' || routeList[routeList.length - 1].dropOutAt === '' || routeList[routeList.length - 1].dropOutDate === '') {
+        if (routeList[routeList.length - 1].deliveryPartner === '' || routeList[routeList.length - 1].pickupFrom === '' || routeList[routeList.length - 1].pickupDate === '' || routeList[routeList.length - 1].dropOutAt === '' || routeList[routeList.length - 1].dropOutDate === '') {
             show("warn", "Warning!", "Please fill all the fields");
             return;
         }
-        setRouteList((prevData: any) => ([...prevData, { delhiveryPerson: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]));
+        setRouteList((prevData: any) => ([...prevData, { deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]));
     }
 
     const removeRoute = (index: number) => {
@@ -86,6 +86,11 @@ const CreateRequisition = () => {
         const { name, value } = e.target;
         const updatedRoutes = [...routeList];
         updatedRoutes[index][name] = value;
+
+        if (name === 'pickupDate') {
+            updatedRoutes[index].dropOutDate = '';
+        }
+
         setRouteList(updatedRoutes);
     };
 
@@ -118,7 +123,7 @@ const CreateRequisition = () => {
         setFormError(errors);
         if (!isValid) { setVisible(false); return };
 
-        if (routeList[routeList.length - 1].delhiveryPerson === '' || routeList[routeList.length - 1].pickupFrom === '' || routeList[routeList.length - 1].pickupDate === '' || routeList[routeList.length - 1].dropOutAt === '' || routeList[routeList.length - 1].dropOutDate === '') {
+        if (routeList[routeList.length - 1].deliveryPartner === '' || routeList[routeList.length - 1].pickupFrom === '' || routeList[routeList.length - 1].pickupDate === '' || routeList[routeList.length - 1].dropOutAt === '' || routeList[routeList.length - 1].dropOutDate === '') {
             show("warn", "Warning!", "Please fill all the fields");
             return;
         }
@@ -139,7 +144,7 @@ const CreateRequisition = () => {
                     if (request.status === 200) {
                         dispatch(saveRequisition(response.requisition));
                         show("success", "Done", response.message);
-                        setRouteList([{ delhiveryPerson: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
+                        setRouteList([{ deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
                         setFormData(
                             {
                                 billNo: '', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', value: '', weight: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
@@ -414,7 +419,7 @@ const CreateRequisition = () => {
                                                     </div>
 
                                                     <div className='col-lg-12'>
-                                                        <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment</h3>
+                                                        <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment (For client use)</h3>
                                                     </div>
 
                                                     <div className='col-lg-6'>
@@ -722,12 +727,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
                                                 </div>
-
-                                                <input
-                                                    className="btn btn-primary newbutton"
-                                                    type="submit"
-                                                    defaultValue="Submit"
-                                                />
+                                                <button className="btn btn-primary newbutton" type="submit">Submit</button>
                                             </fieldset>
                                         </form>
                                     </div>
@@ -739,7 +739,7 @@ const CreateRequisition = () => {
             }
 
 
-            <Dialog header='Update Delivery person' visible={visible} onHide={() => { if (!visible) return; setVisible(false); }}
+            <Dialog header='Update Delivery partner' visible={visible} onHide={() => { if (!visible) return; setVisible(false); }}
                 style={{ width: '85vw', height: '90vh' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={true}>
                 <hr />
                 <div className="container">
@@ -749,13 +749,13 @@ const CreateRequisition = () => {
                                 <div className="row border rounded pt-3 px-2 mb-3 shadow" key={index}>
                                     <div className="col-lg-4">
                                         <div className="form-group">
-                                            <label htmlFor="routeNo">Delivery Person<span className="text-danger">*</span></label>
-                                            <select id="routeNo" className={`form-control form-control-lg ${item.delhiveryPerson ? 'is-invalid' : ''}`}
-                                                name="delhiveryPerson"
-                                                value={item.delhiveryPerson}
+                                            <label htmlFor="routeNo">Delivery Partner<span className="text-danger">*</span></label>
+                                            <select id="routeNo" className={`form-control form-control-lg ${item.deliveryPartner ? 'is-invalid' : ''}`}
+                                                name="deliveryPartner"
+                                                value={item.deliveryPartner}
                                                 onChange={(e: any) => handleChangeRoute(e, index)}
                                             >
-                                                <option value="">Select delhivery parson</option>
+                                                <option value="">Select delivery partner</option>
                                                 {
                                                     employees.filter((item: any) => item.userType === "deliverypartner").map((item: any) => (<option value={item._id}>{item.name}</option>))
                                                 }
@@ -769,30 +769,36 @@ const CreateRequisition = () => {
                                     <div className="col-lg-4">
                                         <div className="form-group">
                                             <label htmlFor="grossWeight">Pickup From<span className="text-danger">*</span></label>
-                                            <input id="grossWeight" type="text"
-                                                className={`form-control ${item.pickupFrom ? 'is-invalid' : ''}`}
+                                            <select id="Origin Form" className={`form-control form-control-lg ${item.pickupFrom ? 'is-invalid' : ''}`}
                                                 name="pickupFrom"
                                                 value={item.pickupFrom}
                                                 onChange={(e) => handleChangeRoute(e, index)}
-                                            />
-                                            {/* {
-                                            formError.custGrossWeight && <p className="text-danger float-right mr-1">Cust gross weight is required</p>
-                                        } */}
+                                            >
+                                                <option value="">Select pickup location</option>
+                                                {
+                                                    location.map((item: any, index: number) => (
+                                                        <option key={index} value={item._id}>{item.name}</option>
+                                                    ))
+                                                }
+                                            </select>
                                         </div>
                                     </div>
 
                                     <div className="col-lg-4">
                                         <div className="form-group">
                                             <label htmlFor="grossWeight">Drop Out At<span className="text-danger">*</span></label>
-                                            <input id="grossWeight" type="text"
-                                                className={`form-control ${item.dropOutAt ? 'is-invalid' : ''}`}
+                                            <select id="Origin Form" className={`form-control form-control-lg ${item.dropOutAt ? 'is-invalid' : ''}`}
                                                 name="dropOutAt"
                                                 value={item.dropOutAt}
                                                 onChange={(e) => handleChangeRoute(e, index)}
-                                            />
-                                            {/* {
-                                            formError.custGrossWeight && <p className="text-danger float-right mr-1">Cust gross weight is required</p>
-                                        } */}
+                                            >
+                                                <option value="">Select pickup location</option>
+                                                {
+                                                    location.map((item: any, index: number) => (
+                                                        <option key={index} value={item._id}>{item.name}</option>
+                                                    ))
+                                                }
+                                            </select>
                                         </div>
                                     </div>
 
@@ -816,9 +822,11 @@ const CreateRequisition = () => {
                                             <label htmlFor="grossWeight">Drop Out Date<span className="text-danger">*</span></label>
                                             <input id="grossWeight" type="date"
                                                 className={`form-control ${item.dropOutDate ? 'is-invalid' : ''}`}
+                                                min={item.pickupDate}
                                                 name="dropOutDate"
                                                 value={item.dropOutDate}
                                                 onChange={(e) => handleChangeRoute(e, index)}
+                                                readOnly={!item.pickupDate || item.pickupDate === ""}
                                             />
                                             {/* {
                                             formError.custGrossWeight && <p className="text-danger float-right mr-1">Cust gross weight is required</p>
