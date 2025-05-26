@@ -1,7 +1,10 @@
 
 const AdminDashboard = () => {
   return (
-    <div>AdminDashboard</div>
+    <div className="text-center">
+      <h1 className="lead">Coming Soon</h1>
+      <p>Dashboard is under construction.</p>
+    </div>
   )
 }
 

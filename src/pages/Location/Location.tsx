@@ -6,9 +6,9 @@ import { Toast } from 'primereact/toast';
 import { useDispatch, useSelector } from 'react-redux';
 import { ConfirmDialog, confirmDialog } from 'primereact/confirmdialog';
 import Loading from '../../components/Loading';
-import { saveLocationApi, getLocationionApi, updateLocationApi,deleteLocationApi ,statusUpdateLocationApi} from '../../apis/location';
-import {saveLocation, getLocation, updateLocation,deleteLocation } from '../../redux/slices/Location';
-import { FaPenToSquare, FaRegTrashCan } from "react-icons/fa6";
+import { saveLocationApi, getLocationionApi, updateLocationApi, statusUpdateLocationApi } from '../../apis/location';
+import { saveLocation, getLocation, updateLocation } from '../../redux/slices/Location';
+import { FaPenToSquare } from "react-icons/fa6";
 
 const Location = () => {
     const [loading, setLoading] = useState(false);
