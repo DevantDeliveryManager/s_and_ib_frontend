@@ -12,18 +12,18 @@ import usePermissionCheck from "../../hooks/usePermissionCheck";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { getRequisition, updateRequisition } from "../../redux/slices/RequisitionSlice";
-
+import { getLocationionApi } from '../../apis/location';
+import { getLocation } from '../../redux/slices/Location';
 
 const RequisitionList = () => {
     const [loading, setLoading] = useState(false);
-
-    // Filters states
     const [statusFilter, setStatusFilter] = useState("");
     const [originFilter, setOriginFilter] = useState("");
     const [shippedToFilter, setShippedToFilter] = useState("");
+    const [originFromFilter, setOriginFromFilter] = useState("");
 
     const { requisitions, isFetchRequisition } = useSelector((state: any) => state.RequisitionSlice);
-
+    const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
     const checkPermission = usePermissionCheck();
     const { formatDate } = useDateFormat();
     const { toast, show } = useToast();
@@ -56,14 +56,13 @@ const RequisitionList = () => {
                 }
             }
         });
-    };
+    }
 
     const getRequisitionHandle = async () => {
         try {
             setLoading(true);
             const request: any = await getRequisitionApi();
             const response = await request.json();
-
             if (request.status === 200) {
                 dispatch(getRequisition(response.getData));
             } else {
@@ -74,25 +73,45 @@ const RequisitionList = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }
+
+    const getLocationionHandle = async () => {
+        try {
+            setLoading(true);
+            const request: any = await getLocationionApi();
+            const response = await request.json();
+            console.log('api response is', response);
+            if (request.status === 200) {
+                dispatch(getLocation(response.getData));
+            } else {
+                show("info", "Sorry!", response.message);
+            }
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        } finally {
+            setLoading(false);
+        }
+    }
 
     useEffect(() => {
         if (isFetchRequisition === false) {
             getRequisitionHandle();
         }
+        if (isFetchLocation === false) {
+            getLocationionHandle();
+        }
     }, []);
 
-    // Get unique location names for dropdowns
-    const uniqueOrigins = [...new Set(requisitions.map((req: any) => req.originFrom?.name).filter(Boolean))] as any[];
-    const uniqueShippedTos = [...new Set(requisitions.map((req: any) => req.shippedTo?.name).filter(Boolean))] as any[];
-
-
-    // Filter requisitions based on dropdown selections
     const filteredRequisitions = requisitions.filter((req: any) => {
-        const matchesStatus = statusFilter ? req.approveStatus === statusFilter : true;
-        const matchesOrigin = originFilter ? req.originFrom?.name === originFilter : true;
-        const matchesShippedTo = shippedToFilter ? req.shippedTo?.name === shippedToFilter : true;
-        return matchesStatus && matchesOrigin && matchesShippedTo;
+        const matchesStatus = statusFilter ? req.approveStatus?.toLowerCase().includes(statusFilter.toLowerCase()) : true;
+        const matchesOrigin = originFilter ? (
+            req.originFrom?.name?.toLowerCase().includes(originFilter.toLowerCase()) ||
+            req.shippedTo?.name?.toLowerCase().includes(originFilter.toLowerCase())
+        ) : true;
+        const matchesShippedTo = shippedToFilter ? req.shippedTo?._id === shippedToFilter : true;
+        const matchesOriginFrom = originFromFilter ? req.originFrom?._id === originFromFilter : true;
+
+        return matchesStatus && matchesOrigin && matchesShippedTo && matchesOriginFrom;
     });
 
     return (
@@ -111,6 +130,45 @@ const RequisitionList = () => {
                         </nav>
                     </div>
 
+                    {/* Filter section */}
+                    <div className="row mb-3">
+                        <div className="col-md-3">
+                            <select
+                                className="form-control"
+                                value={statusFilter}
+                                onChange={(e) => setStatusFilter(e.target.value)}
+                            >
+                                <option value="">All Status</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div className="col-md-3">
+                            <select
+                                className="form-control"
+                                value={shippedToFilter}
+                                onChange={(e) => setShippedToFilter(e.target.value)}
+                            >
+                                <option value="">All Shipped To</option>
+                                {location.map((loc: any) => (
+                                    <option key={loc._id} value={loc._id}>{loc.name}</option>
+                                ))}
+                            </select>
+                        </div>
+                        <div className="col-md-3">
+                            <select
+                                className="form-control"
+                                value={originFromFilter}
+                                onChange={(e) => setOriginFromFilter(e.target.value)}
+                            >
+                                <option value="">All Origin From</option>
+                                {location.map((loc: any) => (
+                                    <option key={loc._id} value={loc._id}>{loc.name}</option>
+                                ))}
+                            </select>
+                        </div>
+                    </div>
                     <div className="col-md-12 grid-margin stretch-card">
                         <div className="card">
                             <div className="card-body">
@@ -173,44 +231,63 @@ const RequisitionList = () => {
                                         style={{ width: '20%' }}
                                         body={(rowData: any) => formatDate(rowData.requisitionDate)}
                                     />
-                                    <Column field="shippedTo.name" header="Shipped To" style={{ width: '20%' }} />
-                                    <Column field="originFrom.name" header="Origin From" style={{ width: '20%' }} />
+                                    <Column field="shippedTo.name" header="Shipped To " style={{ width: '20%' }} />
+                                    <Column field="originFrom.name" header="Origin From  " style={{ width: '20%' }} />
 
-                                    <Column header="Status" style={{ width: '10%' }} body={(row) => (
-                                        <div className="btn-group">
-                                            {row.approveStatus === 'Pending' && <button className="btn btn-warning">Pending</button>}
-                                            {row.approveStatus === 'Approved' && <button className="btn btn-success">Approved</button>}
-                                            {row.approveStatus === 'Rejected' && <button className="btn btn-danger">Rejected</button>}
-
-                                            {checkPermission('approve_reject_requisition') && row.approveStatus === 'Pending' && (
-                                                <>
-                                                    <button
-                                                        type="button"
-                                                        className="btn btn-outline dropdown-toggle dropdown-toggle-split"
-                                                        data-toggle="dropdown"
-                                                        aria-haspopup="true"
-                                                        aria-expanded="false"
-                                                    >
-                                                        <span className="sr-only">Toggle Dropdown</span>
-                                                    </button>
-                                                    <div className="dropdown-menu">
-                                                        <a className='dropdown-item btn' onClick={() => updateRequisitionApproveStatusHandle(row._id, 'Approved')} >
-                                                            <FaCheck /> Approve
-                                                        </a>
-                                                        <a className='dropdown-item btn' onClick={() => updateRequisitionApproveStatusHandle(row._id, 'Rejected')} >
-                                                            <FaXmark /> Reject
-                                                        </a>
-                                                    </div>
-                                                </>
-                                            )}
-                                        </div>
-                                    )} />
+                                    <Column header="Status" style={{ width: '10%' }} body={(row) => (<>
+                                        {
+                                            <div className="btn-group">
+                                                {
+                                                    row.approveStatus == 'Pending' ? (<button type="button" className="btn btn-warning">
+                                                        Pending
+                                                    </button>) : row.approveStatus == 'Approved' ? (<button type="button" className="btn btn-success">
+                                                        Approved
+                                                    </button>) : (<button type="button" className="btn btn-danger">
+                                                        Rejected
+                                                    </button>)
+                                                }
+                                                {
+                                                    checkPermission('approve_reject_requisition') && row.approveStatus === 'Pending' ? (
+                                                        <button
+                                                            type="button"
+                                                            className="btn btn-outline dropdown-toggle dropdown-toggle-split"
+                                                            id="dropdownMenuSplitButton3"
+                                                            data-toggle="dropdown"
+                                                            aria-haspopup="true"
+                                                            aria-expanded="false"
+                                                        >
+                                                            <span className="sr-only">Toggle Dropdown</span>
+                                                        </button>
+                                                    ) : null
+                                                }
+                                                <div
+                                                    className="dropdown-menu"
+                                                    aria-labelledby="dropdownMenuSplitButton3"
+                                                    x-placement="bottom-start"
+                                                    style={{
+                                                        position: "absolute",
+                                                        transform: "translate3d(103px, 37px, 0px)",
+                                                        top: 0,
+                                                        left: 0,
+                                                        willChange: "transform"
+                                                    }}
+                                                >
+                                                    <a className='dropdown-item btn' onClick={() => updateRequisitionApproveStatusHandle(row._id, 'Approved')} >
+                                                        <FaCheck /> Approve
+                                                    </a>
+                                                    <a className='dropdown-item btn' onClick={() => updateRequisitionApproveStatusHandle(row._id, 'Rejected')} >
+                                                        <FaXmark /> Reject
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        }
+                                    </>)} />
 
                                     <Column
                                         header="Action"
                                         style={{ width: '20%' }}
                                         body={(rowData: any) => (
-                                            <FaEye onClick={() => navigate(`/viewRequisition/${rowData._id}`)} style={{ cursor: 'pointer' }} />
+                                            <FaEye onClick={() => navigate(`/viewRequisition/${rowData._id}`)} />
                                         )}
                                     />
                                 </DataTable>
