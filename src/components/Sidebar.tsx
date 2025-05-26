@@ -152,7 +152,7 @@ const Sidebar = (props: any) => {
                         checkPermission('create_requisition') ? (
                             <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={'/createRequisition'}>
                                 <span className="nav-link">
-                                    <i className="fa-solid fa-sliders menu-icon" />
+                                    <i className="fa-solid fa-cart-plus menu-icon" />
                                     <span className="menu-title">Create Requisition</span>
                                 </span>
                             </NavLink>
@@ -162,7 +162,7 @@ const Sidebar = (props: any) => {
                         checkPermission('requisition_list') ? (
                             <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={'/requisitionlist'}>
                                 <span className="nav-link">
-                                    <i className="fa-solid fa-sliders menu-icon" />
+                                    <i className="fa-solid fa-cart-plus menu-icon" />
                                     <span className="menu-title">Requisition List</span>
                                 </span>
                             </NavLink>
@@ -264,6 +264,31 @@ const Sidebar = (props: any) => {
                             </li>
                         ) : null
                     }
+
+
+                    <li className="nav-item">
+                        <a
+                            className="nav-link"
+                            data-toggle="collapse"
+                            href="#report"
+                            aria-expanded="false"
+                            aria-controls="report"
+                        >
+                            <i className="fa-solid fa-gears menu-icon" />
+                            <span className="menu-title">Audit Report</span>
+                            <i className="menu-arrow" />
+                        </a>
+                        <div className="collapse" id="report">
+                            <ul className="nav flex-column sub-menu">
+                                <li className="nav-item d-none d-lg-block">
+                                    <NavLink to={'/loginLogs'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                        <i className="fa-solid fa-user-shield sub-menu-icon" />
+                                        Login Logs
+                                    </NavLink>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
                 </ul>
             </nav >
         </>

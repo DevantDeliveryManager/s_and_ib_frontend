@@ -425,7 +425,7 @@ const CreateRequisition = () => {
                                                                 className={`form-control ${formError.delhiveryBy ? 'is-invalid' : ''}`}
                                                                 type="text"
                                                                 name="delhiveryBy"
-                                                                placeholder="eg. 30 May 2025"
+                                                                placeholder="eg. John Doe"
                                                                 value={formData.delhiveryBy}
                                                                 onChange={(e) => handleChange(e)}
                                                             />

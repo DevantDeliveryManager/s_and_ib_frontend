@@ -18,7 +18,9 @@ import RouteEntry from './pages/main/Route'
 import DeliveryPartner from './pages/Employee/DeliveryPartner'
 import RequisitionList from './pages/requisition/RequisitionList'
 import ViewRequisition from './pages/requisition/ViewRequisition'
+import LoginLogs from './pages/reports/LoginLogs'
 import AuditLogTable from './pages/AuditLogs/AuditLog'
+
 
 const Router = () => {
     const checkPermission = usePermissionCheck();
@@ -62,6 +64,8 @@ const Router = () => {
                     <Route path="createRequisition" element={checkPermission('create_requisition') ? <CreateRequisition /> : <AccessDenied />} />
                     <Route path='requisitionlist' element={checkPermission('requisition_list') ? <RequisitionList /> : <AccessDenied />} />
                     <Route path='viewRequisition/:requisitionId' element={checkPermission('requisition_list') ? <ViewRequisition /> : <AccessDenied />} />
+
+                    <Route path='loginLogs' element={<LoginLogs />} />
                    {/* AuditLogTable */}
                    <Route path='activelog' element={  <AuditLogTable />  }/>
                 </Route>
