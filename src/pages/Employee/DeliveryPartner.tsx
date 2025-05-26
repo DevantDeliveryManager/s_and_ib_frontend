@@ -496,7 +496,7 @@ const DeliveryPartner = () => {
                                                     <input
                                                         type="text"
                                                         className="form-control form-control-sm"
-                                                        placeholder="Search by Product Name or Category"
+                                                        placeholder="Search by  DP Id or Name or Phone"
                                                         value={query}
                                                         onChange={(e) => setQuery(e.target.value)}
                                                     />
@@ -517,7 +517,7 @@ const DeliveryPartner = () => {
                                                                 <Column field="mobile" header="Phone" style={{ width: '20%' }}></Column>
 
                                                                 <Column field="email" header="Email" style={{ width: '20%' }}></Column>
-
+                                                                <Column field="location.name" header="Location" style={{ width: '20%' }}></Column>
                                                                 <Column header="Status" style={{ width: '20%' }} body={(row) => (<>
                                                                     {
                                                                         <div className="btn-group">
