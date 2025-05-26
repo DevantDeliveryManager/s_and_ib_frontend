@@ -103,7 +103,8 @@ const Sidebar = (props: any) => {
                         ) : null
                     }
 
-                    {
+
+                    {/* {
                         checkPermission('requisition') ? (
                             <li className="nav-item">
                                 <a
@@ -144,6 +145,28 @@ const Sidebar = (props: any) => {
                                 </div>
                             </li>
                         ) : null
+                    } */}
+
+
+                    {
+                        checkPermission('create_requisition') ? (
+                            <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={'/createRequisition'}>
+                                <span className="nav-link">
+                                    <i className="fa-solid fa-sliders menu-icon" />
+                                    <span className="menu-title">Create Requisition</span>
+                                </span>
+                            </NavLink>
+                        ) : null
+                    }
+                    {
+                        checkPermission('requisition_list') ? (
+                            <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={'/requisitionlist'}>
+                                <span className="nav-link">
+                                    <i className="fa-solid fa-sliders menu-icon" />
+                                    <span className="menu-title">Requisition List</span>
+                                </span>
+                            </NavLink>
+                        ) : null
                     }
 
                     {/* {
@@ -182,26 +205,6 @@ const Sidebar = (props: any) => {
                     } */}
 
                     {
-                        checkPermission('role') ? (
-                            <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={"/requisitionForm"} target="_blank">
-                                <span className="nav-link">
-                                    <i className="fa fa-home menu-icon" />
-                                    <span className="menu-title">Requisition Form</span>
-                                </span>
-                            </NavLink>
-                        ) : null
-                    }
-                    {
-                        checkPermission('role') ? (
-                            <NavLink className={({ isActive }) => isActive ? "nav-item active" : "nav-item"} to={"/form"} target="_blank">
-                                <span className="nav-link">
-                                    <i className="fa fa-home menu-icon" />
-                                    <span className="menu-title">Form</span>
-                                </span>
-                            </NavLink>
-                        ) : null
-                    }
-                    {
                         checkPermission('system_settings_menu') ? (
                             <li className="nav-item">
                                 <a
@@ -217,16 +220,6 @@ const Sidebar = (props: any) => {
                                 </a>
                                 <div className="collapse" id="access">
                                     <ul className="nav flex-column sub-menu">
-                                        {
-                                            checkPermission('settings') ? (
-                                                <li className="nav-item d-none d-lg-block">
-                                                    <NavLink to={'/settings'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
-                                                        <i className="fa-solid fa-sliders sub-menu-icon" />
-                                                        Settings
-                                                    </NavLink>
-                                                </li>
-                                            ) : null
-                                        }
                                         {
                                             checkPermission('assign_role_and_permission') ? (
                                                 <li className="nav-item d-none d-lg-block">

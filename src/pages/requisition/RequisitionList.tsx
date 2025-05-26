@@ -10,37 +10,20 @@ import { Toast } from "primereact/toast";
 import Loading from "../../components/Loading";
 import usePermissionCheck from "../../hooks/usePermissionCheck";
 import { useNavigate } from "react-router";
-import { useDispatch } from "react-redux";
-import { getRequisition } from "../../redux/slices/RequisitionSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { getRequisition, updateRequisition } from "../../redux/slices/RequisitionSlice";
 
 
 const RequisitionList = () => {
     const [loading, setLoading] = useState(false);
-    const [requisitions, setRequisitions] = useState([]);
+
+    const { requisitions, isFetchRequisition } = useSelector((state: any) => state.RequisitionSlice);
 
     const checkPermission = usePermissionCheck();
     const { formatDate } = useDateFormat();
     const { toast, show } = useToast();
     const navigate = useNavigate();
     const dispatch = useDispatch();
-
-    const getRequisitionHandle = async () => {
-        try {
-            const request: any = await getRequisitionApi();
-            const response = await request.json();
-
-            if (request.status === 200) {
-                setRequisitions(response.getData);
-                dispatch(getRequisition(response.getData));
-            } else {
-                // Optionally show a message or handle error
-                console.warn("Failed to fetch requisitions:", response.message);
-            }
-        } catch (error: any) {
-            // Optionally show an error message
-            console.error("Error fetching requisitions:", error.message);
-        }
-    };
 
 
     const updateRequisitionApproveStatusHandle = async (id: string, status: String) => {
@@ -57,6 +40,7 @@ const RequisitionList = () => {
                     const request: any = await updateRequisitionApproveStatusApi(id, status);
                     const response = await request.json();
                     if (request.status === 200) {
+                        dispatch(updateRequisition(response.requisitionData));
                         show("success", "Done!", response.message);
                     } else {
                         show("error", "Sorry!", response.message);
@@ -70,8 +54,28 @@ const RequisitionList = () => {
         });
     }
 
+    const getRequisitionHandle = async () => {
+        try {
+            setLoading(true);
+            const request: any = await getRequisitionApi();
+            const response = await request.json();
+
+            if (request.status === 200) {
+                dispatch(getRequisition(response.getData));
+            } else {
+                show("info", "Sorry!", response.message);
+            }
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        } finally {
+            setLoading(false);
+        }
+    }
+
     useEffect(() => {
-        getRequisitionHandle();
+        if (isFetchRequisition === false) {
+            getRequisitionHandle();
+        }
     }, []);
 
     return (

@@ -61,9 +61,9 @@ const Login = () => {
                                     <form className="pt-3" onSubmit={handleSignin}>
                                         <div className="form-group">
                                             <input
-                                                type="email"
+                                                type="text"
                                                 className="form-control form-control-lg modify_loginformarea"
-                                                placeholder="Username"
+                                                placeholder="Email or Employee ID"
                                                 value={email} onChange={e => setEmail(e.target.value)}
                                             />
                                         </div>
