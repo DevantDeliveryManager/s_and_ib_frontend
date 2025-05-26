@@ -341,12 +341,12 @@ const Admin = () => {
                 loading ? <Loading /> : <>
                     <div className="page-header">
                         <h3 className="page-title">
-                            Employees
+                            Admin
                         </h3>
                         <nav aria-label="breadcrumb">
                             <ol className="breadcrumb">
                                 <li className="breadcrumb-item"><a href="#">Dashboard</a></li>
-                                <li className="breadcrumb-item active" aria-current="page">Employees</li>
+                                <li className="breadcrumb-item active" aria-current="page">Admin</li>
                             </ol>
                         </nav>
                     </div>
@@ -357,9 +357,9 @@ const Admin = () => {
                                     isFormOpen ? (
                                         <div className="card-body">
                                             <div className="float-right">
-                                                <button className="btn btn-primary" onClick={() => setIsFormOpen(false)}>Show Employees</button>
+                                                <button className="btn btn-primary" onClick={() => setIsFormOpen(false)}>Show Admin</button>
                                             </div>
-                                            <h4 className="card-title">Save or Update Employee</h4>
+                                            <h4 className="card-title">Save or Update Admin</h4>
                                             <div className="forms-sample">
                                                 <div className="row">
                                                     <div className="col-md-6">
@@ -494,9 +494,9 @@ const Admin = () => {
                                         </div>) : (<>
                                             <div className="card-body">
                                                 <div className="float-right">
-                                                    <button className="btn btn-success mb-3" onClick={() => setIsFormOpen(true)}>Add Employee</button>
+                                                    <button className="btn btn-success mb-3" onClick={() => setIsFormOpen(true)}>Add Admin</button>
                                                 </div>
-                                                <h4 className="card-title">Employees List</h4>
+                                                <h4 className="card-title">Admin List</h4>
 
                                                 <div className="col-md-4 mb-3" style={{ justifySelf: "center" }}>
                                                     <input

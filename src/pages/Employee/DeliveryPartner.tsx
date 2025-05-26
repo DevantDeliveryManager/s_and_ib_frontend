@@ -335,12 +335,12 @@ const DeliveryPartner = () => {
                 loading ? <Loading /> : <>
                     <div className="page-header">
                         <h3 className="page-title">
-                            Employees
+                           Delivery Partner
                         </h3>
                         <nav aria-label="breadcrumb">
                             <ol className="breadcrumb">
                                 <li className="breadcrumb-item"><a href="#">Dashboard</a></li>
-                                <li className="breadcrumb-item active" aria-current="page">Employees</li>
+                                <li className="breadcrumb-item active" aria-current="page">Delivery Partners</li>
                             </ol>
                         </nav>
                     </div>
@@ -351,9 +351,9 @@ const DeliveryPartner = () => {
                                     isFormOpen ? (
                                         <div className="card-body">
                                             <div className="float-right">
-                                                <button className="btn btn-primary" onClick={() => setIsFormOpen(false)}>Show Employees</button>
+                                                <button className="btn btn-primary" onClick={() => setIsFormOpen(false)}>Show Delivery Partners</button>
                                             </div>
-                                            <h4 className="card-title">Save or Update Employee</h4>
+                                            <h4 className="card-title">Save or Update Delivery Partner</h4>
                                             <div className="forms-sample">
                                                 <div className="row">
                                                     <div className="col-md-6">
@@ -488,9 +488,9 @@ const DeliveryPartner = () => {
                                         </div>) : (<>
                                             <div className="card-body">
                                                 <div className="float-right">
-                                                    <button className="btn btn-success mb-3" onClick={() => setIsFormOpen(true)}>Add Employee</button>
+                                                    <button className="btn btn-success mb-3" onClick={() => setIsFormOpen(true)}>Add Delivery Partner</button>
                                                 </div>
-                                                <h4 className="card-title">Employees List</h4>
+                                                <h4 className="card-title">Delivery Partners List</h4>
 
                                                 <div className="col-md-4 mb-3" style={{ justifySelf: "center" }}>
                                                     <input
@@ -510,7 +510,7 @@ const DeliveryPartner = () => {
                                                                     body={(rowData) => <><img src={rowData?.photo} style={{ width: 80, height: 80 }} /></>}
                                                                 ></Column>
 
-                                                                <Column field="userId" header="Employee Id" style={{ width: '20%' }}></Column>
+                                                                <Column field="userId" header="DP Id" style={{ width: '20%' }}></Column>
 
                                                                 <Column field="name" header="Name" style={{ width: '20%' }}></Column>
 
