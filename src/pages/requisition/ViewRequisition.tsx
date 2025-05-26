@@ -86,7 +86,10 @@ const ViewRequisition = () => {
                         }
                         <div ref={printComponentRef} className='card'>
                             <div className='card-body'>
+                                <div className="logoimg">
                                 <img src="./assets/images/sib-logo-2023-min.webp" alt="image" className='sandlogo'></img>
+                                <img src="./assets/images/pcchandrajewel.png" alt="image" className='sandlogo'></img>
+                                </div>
                                 <h1 className='requisheader'>Consignment Copy</h1>
                                 <div className='tablerexquisitform'>
                                     <div className='nn'>
@@ -126,17 +129,38 @@ const ViewRequisition = () => {
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td colSpan={3} > <p className='fnwei1'>Shipping Acknowledgment</p>
-                                                        <p className='newbold'>Delivery By: <span>{requisition?.delhiveryBy}</span></p>
+                                                    <td colSpan={4} > <p className='fnwei1'>Shipping Acknowledgment :</p>
+                                                        <p className='newbold mrtopq'>Name: <span>{requisition?.delhiveryBy}</span></p>
                                                         <p className='newbold'>Date: <span>{formatDatePlain(requisition?.delhiveryDate)}</span></p>
-                                                        <p className='newbold signt'>Signature:</p>
+                                                        <p className='newbold'>Signature:</p>
                                                         {/* <p className='newbold'>Stamp</p> */}
                                                     </td>
-                                                    <td >
-                                                        <p className='newbold stamp' >Stamp</p>
-                                                    </td>
+                                                  
                                                 </tr>
                                                 <tr>
+                                                    <td colSpan={4}><p className='fnwei1'>Delivery By </p>
+                                                        <p className='newbold mrtopq'>Date: </p>
+                                                        <p className='newbold'>Name:</p>
+                                                        <p className='newbold'>Signature</p>
+                                                    </td>  
+                                                    </tr>
+                                                <tr>
+                                                    <td colSpan={4}><p className='fnwei1'>Received By</p>
+                                                        <p className='newbold mrtopq'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
+                                                        <p className='newbold'>Name: <span>{requisition?.receiverName}</span></p>
+                                                        <p className='newbold'>Signature</p>
+
+                                                    </td>
+                                                    </tr>
+                                                    <tr>
+                                                    <td colSpan={4}><p className='fnwei1'>Cust S&IB </p>
+                                                        <p className='newbold mrtopq'>Date: <span></span></p>
+                                                        <p className='newbold'>Name: <span></span></p>
+                                                        <p className='newbold'>Signature</p>
+
+                                                    </td>
+                                                    </tr> 
+                                                {/* <tr>
                                                     <td colSpan={2}><p className='fnwei1'>Received By</p>
                                                         <p className='newbold'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
                                                         <p className='newbold'>Name: <span>{requisition?.receiverName}</span></p>
@@ -148,11 +172,176 @@ const ViewRequisition = () => {
                                                         <p className='newbold'>Name: </p>
                                                         <p className='newbold signt'>Signature</p>
                                                     </td>
-                                                </tr>
-                                                <tr>
+                                                </tr> */}
+                                                {/* <tr>
                                                     <td colSpan={2}> <p className='newbold stamp1' >Stamp</p></td>
                                                     <td colSpan={2}><p className='newbold stamp1' >Stamp</p></td>
+                                                </tr> */}
+                                            </table>
+                                        </div>
+                                        <div className='n1'>
+                                            <table >
+                                                <tr>
+                                                    <td className='fnwei'>Consignment Date</td>
+                                                    <td>{formatDatePlain(requisition?.requisitionDate)}</td>
                                                 </tr>
+                                                <tr>
+                                                    <td className='fnwei'>Requisition Date</td>
+                                                    <td>{formatDatePlain(requisition?.createdAt)}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>Origin City</td>
+                                                    <td>{requisition?.originCity}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>Origin Hub</td>
+                                                    <td>{requisition?.originHub}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>Destination City</td>
+                                                    <td>{requisition?.destinationCity}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>Delivery Route No</td>
+                                                    <td>{requisition?.delhiveryRouteNo?.name}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>SNIB Service</td>
+                                                    <td>{requisition?.snibService}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>E-way Bill</td>
+                                                    <td>{requisition?.eWayBill}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>Total Value</td>
+                                                    <td>{requisition?.totalValue}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>Insured by</td>
+                                                    <td>{requisition?.insuredBy}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>Liability Type</td>
+                                                    <td>{requisition?.liabilityType}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>Net Weight(gm)</td>
+                                                    <td>{requisition?.netWeight}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>Cust Gross Weight(gm)</td>
+                                                    <td>{requisition?.custGrossWeight}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>No.of Packages</td>
+                                                    <td>{requisition?.noOfPackages}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>Others Type</td>
+                                                    <td>{requisition?.othersInfo}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>Additional Information</td>
+                                                    <td>{requisition?.additionalInfo}</td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div className='tablerexquisitform nh'>
+                                <div className="logoimg">
+                                <img src="./assets/images/sib-logo-2023-min.webp" alt="image" className='sandlogo'></img>
+                                <img src="./assets/images/pcchandrajewel.png" alt="image" className='sandlogo'></img>
+                                </div>
+                                <h1 className='requisheader'>Consignment Copy</h1>
+                                    <div className='nn'>
+                                        <div className='n'>
+                                            <table >
+                                                <tr>
+                                                    <td colSpan={2} className='fnwei'>Bill No: {requisition?.billNo}</td>
+                                                    <td colSpan={2} className='fnwei'>Unique No: {requisition?.uniqueNo}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei' rowSpan={2} >
+                                                        Origin Form: {requisition?.originFrom?.name}
+                                                    </td>
+                                                    <td className='fnwei' >
+                                                        Product Ref No
+                                                    </td>
+                                                    <td colSpan={2}>
+                                                        {requisition?.productRefNo}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei'>
+                                                        Product Description
+                                                    </td>
+                                                    <td colSpan={2}>
+                                                        {requisition?.productDescription}
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td className='fnwei' >
+                                                        SHIPPED TO: {requisition?.shippedTo?.name}
+                                                    </td>
+                                                    <td colSpan={3}>
+                                                        <p className='newbold'>Value: <span>{requisition?.value}</span></p>
+                                                        <p className='newbold'>Weight: <span>{requisition?.weight}</span> </p>
+                                                        <p className='newbold'>Insurance Details:<span>{requisition?.insuranceDetail}</span></p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td colSpan={4} > <p className='fnwei1'>Shipping Acknowledgment :</p>
+                                                        <p className='newbold mrtopq'>Name: <span>{requisition?.delhiveryBy}</span></p>
+                                                        <p className='newbold'>Date: <span>{formatDatePlain(requisition?.delhiveryDate)}</span></p>
+                                                        <p className='newbold'>Signature:</p>
+                                                        {/* <p className='newbold'>Stamp</p> */}
+                                                    </td>
+                                                  
+                                                </tr>
+                                                <tr>
+                                                    <td colSpan={4}><p className='fnwei1'>Delivery By </p>
+                                                        <p className='newbold mrtopq'>Date: </p>
+                                                        <p className='newbold'>Name:</p>
+                                                        <p className='newbold'>Signature</p>
+                                                    </td>  
+                                                    </tr>
+                                                <tr>
+                                                    <td colSpan={4}><p className='fnwei1'>Received By</p>
+                                                        <p className='newbold mrtopq'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
+                                                        <p className='newbold'>Name: <span>{requisition?.receiverName}</span></p>
+                                                        <p className='newbold'>Signature</p>
+
+                                                    </td>
+                                                    </tr>
+                                                    <tr>
+                                                    <td colSpan={4}><p className='fnwei1'>Cust S&IB </p>
+                                                        <p className='newbold mrtopq'>Date: <span></span></p>
+                                                        <p className='newbold'>Name: <span></span></p>
+                                                        <p className='newbold'>Signature</p>
+
+                                                    </td>
+                                                    </tr> 
+                                                {/* <tr>
+                                                    <td colSpan={2}><p className='fnwei1'>Received By</p>
+                                                        <p className='newbold'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
+                                                        <p className='newbold'>Name: <span>{requisition?.receiverName}</span></p>
+                                                        <p className='newbold signt'>Signature</p>
+
+                                                    </td>
+                                                    <td colSpan={2}><p className='fnwei1'>Delivery By </p>
+                                                        <p className='newbold'>Date: </p>
+                                                        <p className='newbold'>Name: </p>
+                                                        <p className='newbold signt'>Signature</p>
+                                                    </td>
+                                                </tr> */}
+                                                {/* <tr>
+                                                    <td colSpan={2}> <p className='newbold stamp1' >Stamp</p></td>
+                                                    <td colSpan={2}><p className='newbold stamp1' >Stamp</p></td>
+                                                </tr> */}
                                             </table>
                                         </div>
                                         <div className='n1'>

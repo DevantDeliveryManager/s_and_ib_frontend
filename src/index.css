@@ -9,7 +9,7 @@ body{
 }
 .sandlogo{
     width: 150px;
-    margin-left:431px;
+    
 }
 .nn {
     display: flex;
@@ -33,7 +33,7 @@ body{
 
   .tablerexquisitform td {
     border: 1px solid #000;
-    padding: 10px;
+    padding: 8px;
     font-size: 14px;
   }
   .fnwei{
@@ -42,11 +42,27 @@ body{
   .fnwei1{
     font-weight: 600;
     font-size: 14px;
-    text-align: center;
+    text-align:left;
   }
   .newbold{
+    /* font-weight: 600;
+    font-size: 13px;
+    line-height: 8px; */
     font-weight: 600;
     font-size: 14px;
+    line-height: 13px;
+    margin-bottom: 9px;
+  }
+  .logoimg{
+    display:flex;
+    margin-left:38%;
+  }
+  .mrtopq{
+    margin-top: -11px;
+  }
+  .tablerexquisitform span{
+    font-weight: 500;
+  
   }
   .fnwei2{
     font-weight: 600;
@@ -91,4 +107,7 @@ body{
     vertical-align: top;
     margin-bottom: .5rem;
     font-weight: 500;
+}
+.nh{
+  margin-top: 20px;
 }
