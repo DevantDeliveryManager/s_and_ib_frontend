@@ -18,6 +18,7 @@ import RouteEntry from './pages/main/Route'
 import DeliveryPartner from './pages/Employee/DeliveryPartner'
 import RequisitionList from './pages/requisition/RequisitionList'
 import ViewRequisition from './pages/requisition/ViewRequisition'
+import LoginLogs from './pages/reports/LoginLogs'
 
 
 const Router = () => {
@@ -63,6 +64,8 @@ const Router = () => {
                     <Route path='requisitionlist' element={checkPermission('requisition_list') ? <RequisitionList /> : <AccessDenied />} />
                     <Route path='viewRequisition/:requisitionId' element={checkPermission('requisition_list') ? <ViewRequisition /> : <AccessDenied />} />
 
+
+                    <Route path='loginLogs' element={<LoginLogs />} />
                 </Route>
 
 
