@@ -516,7 +516,7 @@ const Admin = () => {
                                                                     body={(rowData) => <><img src={rowData?.photo} style={{ width: 80, height: 80 }} /></>}
                                                                 ></Column>
 
-                                                                <Column field="userId" header="Employee Id" style={{ width: '20%' }}></Column>
+                                                                <Column field="userId" header="Admin Id" style={{ width: '20%' }}></Column>
 
                                                                 <Column field="name" header="Name" style={{ width: '20%' }}></Column>
 
