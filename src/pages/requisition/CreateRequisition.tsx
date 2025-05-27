@@ -916,7 +916,6 @@ const CreateRequisition = () => {
                         </div>
                     </div>
                 </div>
-
             </Dialog>
         </>
     )

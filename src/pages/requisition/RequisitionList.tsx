@@ -14,10 +14,20 @@ import { useDispatch, useSelector } from "react-redux";
 import { getRequisition, updateRequisition } from "../../redux/slices/RequisitionSlice";
 import { getLocationionApi } from '../../apis/location';
 import { getLocation } from '../../redux/slices/Location';
+import { Dialog } from "primereact/dialog";
+
 
 const RequisitionList = () => {
     const [loading, setLoading] = useState(false);
     const [statusFilter, setStatusFilter] = useState("");
+    const [visible, setVisible] = useState(false);
+    const [status, setStatus] = useState<any>(null);
+    const [id, setId] = useState<any>(null);
+    const [remarks, setRemarks] = useState<any>(null);
+    const [reason, setReason] = useState<any>(null);
+    const [agreed, setAgreed] = useState<any>(null);
+
+    // @ts-ignore
     const [originFilter, setOriginFilter] = useState("");
     const [shippedToFilter, setShippedToFilter] = useState("");
     const [originFromFilter, setOriginFromFilter] = useState("");
@@ -30,32 +40,41 @@ const RequisitionList = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
-    const updateRequisitionApproveStatusHandle = async (id: string, status: String) => {
-        confirmDialog({
-            message: 'Do you want to update status?',
-            header: 'Update Confirmation',
-            icon: 'pi pi-info-circle',
-            defaultFocus: 'reject',
-            acceptClassName: 'p-button-success',
-            draggable: false,
-            accept: async () => {
-                try {
-                    setLoading(true);
-                    const request: any = await updateRequisitionApproveStatusApi(id, status);
-                    const response = await request.json();
-                    if (request.status === 200) {
-                        dispatch(updateRequisition(response.requisitionData));
-                        show("success", "Done!", response.message);
-                    } else {
-                        show("error", "Sorry!", response.message);
-                    }
-                } catch (error: any) {
-                    show("error", "Sorry!", error.message);
-                } finally {
-                    setLoading(false);
-                }
+
+    const updateRequisitionApproveStatusHandle = async () => {
+        if (!remarks || remarks.trim() === "") {
+            show("warn", "Warning!", "Remarks is required!");
+            return;
+        }
+        if (!agreed) {
+            show("warn", "Warning!", "You must agree to update the status!");
+            return;
+        }
+        if (status === 'Rejected' && (!reason || reason.trim() === "")) {
+            show("warn", "Warning!", "Reason for rejection is required!");
+            return;
+        }
+
+
+        try {
+            setLoading(true);
+            const request: any = await updateRequisitionApproveStatusApi({ id, status, remarks, reason });
+            const response = await request.json();
+            if (request.status === 200) {
+                dispatch(updateRequisition(response.requisitionData));
+                setAgreed(null);
+                setRemarks(null);
+                setReason(null);
+                setVisible(false);
+                show("success", "Done!", response.message);
+            } else {
+                show("error", "Sorry!", response.message);
             }
-        });
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        } finally {
+            setLoading(false);
+        }
     }
 
     const getRequisitionHandle = async () => {
@@ -230,10 +249,18 @@ const RequisitionList = () => {
                                                         willChange: "transform"
                                                     }}
                                                 >
-                                                    <a className='dropdown-item btn' onClick={() => updateRequisitionApproveStatusHandle(row._id, 'Approved')} >
+                                                    <a className='dropdown-item btn' onClick={() => {
+                                                        setStatus('Approved');
+                                                        setId(row._id);
+                                                        setVisible(true);
+                                                    }} >
                                                         <FaCheck /> Approve
                                                     </a>
-                                                    <a className='dropdown-item btn' onClick={() => updateRequisitionApproveStatusHandle(row._id, 'Rejected')} >
+                                                    <a className='dropdown-item btn' onClick={() => {
+                                                        setStatus('Rejected');
+                                                        setId(row._id);
+                                                        setVisible(true);
+                                                    }} >
                                                         <FaXmark /> Reject
                                                     </a>
                                                 </div>
@@ -252,6 +279,66 @@ const RequisitionList = () => {
                             </div>
                         </div>
                     </div>
+
+
+                    <Dialog header='Status update Confirmation' visible={visible} onHide={() => { if (!visible) return; setVisible(false); }}
+                        style={{ width: '30vw', height: 'auto' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={true}>
+                        <div className="row">
+                            {
+                                status === 'Rejected' ? (
+                                    <div className="col-lg-12">
+                                        <div className="form-group">
+                                            <label htmlFor="grossWeight">Reason of reject<span className="text-danger">*</span></label>
+                                            <select id="Origin Form" className={`form-control form-control-lg`}
+                                                name="dropOutAt"
+                                                value={reason}
+                                                onChange={(e) => setReason(e.target.value)}
+                                            >
+                                                <option value="Select pickup location 33">Select pickup location</option>
+                                                <option value="Select pickup location 22">Select pickup location</option>
+                                                <option value="Select pickup location 11">Select pickup location</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                ) : null
+                            }
+
+                            <div className="col-lg-12">
+                                <div className="form-group">
+                                    <label htmlFor="grossWeight">Remarks<span className="text-danger">*</span></label>
+                                    <input id="grossWeight" type="text"
+                                        className={`form-control`}
+                                        name="remarks"
+                                        placeholder="Enter remarks"
+                                        value={remarks}
+                                        onChange={(e) => setRemarks(e.target.value)}
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="col-lg-12">
+                                <div className="form-group">
+                                    <div className="form-check form-check-flat form-check-primary">
+                                        <label className="form-check-label">
+                                            <input
+                                                type="checkbox"
+                                                className="form-check-input"
+                                                value={agreed ? "yes" : "no"}
+                                                checked={agreed}
+                                                onChange={(e) => setAgreed(e.target.checked)}
+                                            />
+                                            I agree for update status
+                                            <i className="input-helper" />
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <button className="btn btn-danger mr-2" onClick={() => setVisible(false)}>Cancel</button>
+                        <button className="btn btn-success" onClick={updateRequisitionApproveStatusHandle}>Submit</button>
+                    </Dialog>
                 </>
             }
         </>
