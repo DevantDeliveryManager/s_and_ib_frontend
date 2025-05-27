@@ -230,7 +230,7 @@ const RequisitionList = () => {
                                     <Column field="billNo" header="Bill No" style={{ width: '15%' }} />
                                     <Column field="uniqueNo" header="Unique No" style={{ width: '15%' }} />
                                     <Column
-                                        header="Requisition Date"
+                                        header="Consignment Date"
                                         style={{ width: '20%' }}
                                         body={(rowData: any) => formatDate(rowData.requisitionDate)}
                                     />
