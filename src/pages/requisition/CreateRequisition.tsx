@@ -313,378 +313,301 @@ const CreateRequisition = () => {
             <Toast ref={toast} />
             {
                 loading ? <Loading /> : <>
-                    <div>
-                        <div className="row">
-                            <div className="col-lg-12">
-                                <div className="card">
-                                    <div className="card-body">
-                                        <h4 className="card-title newtitle">Consignment Copy</h4>
-                                        <hr />
-                                        <form
-                                            className="cmxform"
-                                            id="signupForm"
-                                            method="get"
-                                            action="#"
-                                            onSubmit={(e) => updateRouteList(e)}
-                                        >
-                                            <fieldset>
-                                                <div className='row'>
+                  <div>
+   <div className="card">
+      <div className="card-body">
+         <h4 className="card-title newtitle">Consignment Copy</h4>
+         <form
+            className="cmxform"
+            id="signupForm"
+            method="get"
+            action="#"
+            onSubmit={(e) =>
+            updateRouteList(e)}
+            >
+            <fieldset>
+               <div className="border rounded px-4 pt-4 mb-4 neboxshadow">
+                  <div className="row">
+                     <div className='col-lg-12'>
+                        <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Primary details</h3>
+                     </div>
+                     <div className='col-lg-3'>
+                        <div className="form-group">
+                           <label htmlFor="Date">Consignment Date<span className="text-danger">*</span></label>
+                           <input
+                           id="Date"
+                           className={`form-control ${formError.requisitionDate ? 'is-invalid' : ''}`}
+                           name="requisitionDate"
+                           type="date"
+                           value={formData.requisitionDate}
+                           onChange={(e) => handleChange(e)}
+                           />
+                           {
+                           formError.requisitionDate && 
+                           <p className="text-danger float-right mr-1">please enter valid date</p>
+                           }
+                        </div>
+                     </div>
+                     <div className='col-lg-3'>
+                        <div className="form-group">
+                           <label htmlFor="Origin Form">Origin Form<span className="text-danger">*</span></label>
+                           {/* <select id="Origin Form" className={`form-control form-control-lg ${formError.originFrom ? 'is-invalid' : ''}`}
+                           name="originFrom"
+                           value={formData.originFrom}
+                           onChange={(e: any) => handleChange(e)}
+                           >
+                           <option value="">Select an origin</option>
+                           {
+                           location.map((item: any, index: number) => (
+                           <option key={index} value={item._id}>{item.name}</option>
+                           ))
+                           }
+                           </select> */}
+                           <div className="card flex justify-content-center">
+                              <Dropdown value={originForm} onChange={(e) =>
+                              setOriginForm(e.value)} options={locations} optionLabel="name" placeholder="Select origin from location"
+                              filter valueTemplate={selectedCountryTemplate} itemTemplate={countryOptionTemplate} className="" />
+                           </div>
+                           {
+                           formError.originFrom && 
+                           <p className="text-danger float-right mr-1">Origin from location is required</p>
+                           }
+                        </div>
+                     </div>
+                     <div className='col-lg-3'>
+                        <div className="form-group">
+                           <label htmlFor="To be shipped to">Shipped to<span className="text-danger">*</span></label>
+                           {/* <select id="To be shipped to" className={`form-control form-control-lg ${formError.shippedTo ? 'is-invalid' : ''}`}
+                           name="shippedTo"
+                           value={formData.shippedTo}
+                           onChange={(e: any) => handleChange(e)}
+                           >
+                           <option value="">Select shipped to</option>
+                           {
+                           location.map((item: any, index: number) => (
+                           <option key={index} value={item._id}>{item.name}</option>
+                           ))
+                           }
+                           </select> */}
+                           <div className="card flex justify-content-center">
+                              <Dropdown value={shippedTo} onChange={(e) =>
+                              setShippedTo(e.value)} options={locations} optionLabel="name" placeholder="Select shipped to location"
+                              filter valueTemplate={selectedCountryTemplate} itemTemplate={countryOptionTemplate} className="" />
+                           </div>
+                           {
+                           formError.shippedTo && 
+                           <p className="text-danger float-right mr-1">Shipped to location is required</p>
+                           }
+                        </div>
+                     </div>
+                     <div className='col-lg-3'>
+                        <div className="form-group">
+                           <label htmlFor="Product Ref No">Product Ref No<span className="text-danger">*</span></label>
+                           <input
+                           id="Product Ref No"
+                           className={`form-control ${formError.productRefNo ? 'is-invalid' : ''}`}
+                           type="text"
+                           name="productRefNo"
+                           placeholder="eg. PRD-00123"
+                           value={formData.productRefNo}
+                           onChange={(e) => handleChange(e)}
+                           />
+                           {
+                           formError.productRefNo && 
+                           <p className="text-danger float-right mr-1">Product ref no. is required</p>
+                           }
+                        </div>
+                     </div>
+                     {
+                     products.map((product: any, index: number) => (
+                     <div className="row">
+                        <div className='col-lg-3'>
+                           <div className="form-group">
+                              <label htmlFor="Value">Product<span className="text-danger">*</span></label>
+                              <select id="To be shipped to" className={`form-control form-control-lg`}
+                                 >
+                                 <option value="">Select product type</option>
+                                 <option value="Gold">Gold</option>
+                                 <option value="White Gold">White Gold</option>
+                                 <option value="Diamond">Diamond</option>
+                                 <option value="platinum">Platinum</option>
+                              </select>
+                           </div>
+                        </div>
+                        <div className='col-lg-3'>
+                           <div className="form-group">
+                              <label htmlFor="Value">Value<span className="text-danger">*</span></label>
+                              <input
+                                 id="Value"
+                                 className={`form-control`}
+                                 type="number"
+                                 placeholder="eg. 100"
+                                 />
+                           </div>
+                        </div>
+                        <div className='col-lg-2'>
+                           <div className="form-group">
+                              <label htmlFor="Weight">Unit<span className="text-danger">*</span></label>
+                              <select id="To be shipped to" className={`form-control form-control-lg`}>
+                                 <option value="">Select product unit</option>
+                                 <option value="Gram">Gram</option>
+                                 <option value="Carat">Carat</option>
+                              </select>
+                           </div>
+                        </div>
+                        <div className='col-lg-2'>
+                           <div className="form-group">
+                              <label htmlFor="Weight">Total Amount<span className="text-danger">*</span></label>
+                              <input
+                                 id="Weight"
+                                 className={`form-control`}
+                                 type="number"
+                                 placeholder="eg. 590000"
+                                 />
+                           </div>
+                        </div>
+                        {
+                        (products.length == index + 1) ? (
+                        < div className='col-lg-2'>
+                        <a className="btn btn-info mt-4" onClick={addProductField}>
+                           <FaPlus />
+                           Add
+                        </a>
+                     </div>
+                     ) : (
+                     <div className='col-lg-2'>
+                        <a className="btn btn-danger mt-4" onClick={() =>
+                           removeProductField(index)}>
+                           <FaMinus />
+                           Remove
+                        </a>
+                     </div>
+                     )
+                     }
+                  </div>
+                  ))}
+                  <div className='col-lg-3'>
+                     <div className="form-group">
+                        <label htmlFor="Value">Value<span className="text-danger">*</span></label>
+                        <input
+                        id="Value"
+                        className={`form-control ${formError.value ? 'is-invalid' : ''}`}
+                        type="text"
+                        name="value"
+                        placeholder="eg. 100"
+                        value={formData.value}
+                        onChange={(e) => handleChange(e)}
+                        />
+                        {
+                        formError.value && 
+                        <p className="text-danger float-right mr-1">Value is required</p>
+                        }
+                     </div>
+                  </div>
+                  <div className='col-lg-3'>
+                     <div className="form-group">
+                        <label htmlFor="Weight">Weight<span className="text-danger">*</span></label>
+                        <input
+                        id="Weight"
+                        className={`form-control ${formError.weight ? 'is-invalid' : ''}`}
+                        type="text"
+                        name="weight"
+                        placeholder="eg. 250 grams"
+                        value={formData.weight}
+                        onChange={(e) => handleChange(e)}
+                        />
+                        {
+                        formError.weight && 
+                        <p className="text-danger float-right mr-1">Weigth is required</p>
+                        }
+                     </div>
+                  </div>
+                  <div className='col-lg-3'>
+                     <div className="form-group">
+                        <label htmlFor="Insurance Details">Insurance Details<span className="text-danger">*</span></label>
+                        <input
+                        id="Insurance Details"
+                        className={`form-control ${formError.insuranceDetail ? 'is-invalid' : ''}`}
+                        type="text"
+                        name="insuranceDetail"
+                        placeholder="eg. Policy No: INS-12345678"
+                        value={formData.insuranceDetail}
+                        onChange={(e) => handleChange(e)}
+                        />
+                        {
+                        formError.insuranceDetail && 
+                        <p className="text-danger float-right mr-1">Shipped to location in required</p>
+                        }
+                     </div>
+                  </div>
+                  <div className="col-lg-3">
+                     <div className="form-group">
+                        <label htmlFor="productDescription">
+                        Product Description<span className="text-danger">*</span>
+                        </label>
+                        <input
+                        id="Insurance Details"
+                        className={`form-control ${formError.productDescription ? 'is-invalid' : ''}`}
+                        type="text"
+                        name="productDescription"
+                        placeholder="eg. Describe the product features and usage"
+                        value={formData.productDescription}
+                        onChange={(e) => handleChange(e)}
+                        />
+                        {
+                        formError.productDescription && 
+                        <p className="text-danger float-right mr-1">Product description is required</p>
+                        }
+                     </div>
+                  </div>
+               </div>
+               </div>
 
-                                                    <div className='col-lg-12'>
-                                                        <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Primary details</h3>
-                                                    </div>
+               <div className="border rounded px-4 pt-4 mb-4 neboxshadow">
 
-                                                    <div className='col-lg-3'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Date">Consignment Date<span className="text-danger">*</span></label>
-                                                            <input
-                                                                id="Date"
-                                                                className={`form-control ${formError.requisitionDate ? 'is-invalid' : ''}`}
-                                                                name="requisitionDate"
-                                                                type="date"
-                                                                value={formData.requisitionDate}
-                                                                onChange={(e) => handleChange(e)}
-                                                            />
-                                                            {
-                                                                formError.requisitionDate && <p className="text-danger float-right mr-1">please enter valid date</p>
-                                                            }
-                                                        </div>
-                                                    </div>
+                <div className="row">
+                <div className='col-lg-12'>
+                <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment (For client use)</h3>
+                 </div>
 
-                                                    <div className='col-lg-3'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Origin Form">Origin Form<span className="text-danger">*</span></label>
-
-                                                            {/* <select id="Origin Form" className={`form-control form-control-lg ${formError.originFrom ? 'is-invalid' : ''}`}
-                                                                name="originFrom"
-                                                                value={formData.originFrom}
-                                                                onChange={(e: any) => handleChange(e)}
-                                                            >
-                                                                <option value="">Select an origin</option>
+                           
+                 <div className="col-lg-6" >
+                                                        
+                                                        <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Delivery By</h3>
+                                                            <div className="form-group">
+                                                                <label htmlFor="Delivery By">Delivery By<span className="text-danger">*</span></label>
+                                                                <input
+                                                                    id="Delivery By"
+                                                                    className={`form-control ${formError.delhiveryBy ? 'is-invalid' : ''}`}
+                                                                    type="text"
+                                                                    name="delhiveryBy"
+                                                                    placeholder="eg. John Doe"
+                                                                    value={formData.delhiveryBy}
+                                                                    onChange={(e) => handleChange(e)}
+                                                                />
                                                                 {
-                                                                    location.map((item: any, index: number) => (
-                                                                        <option key={index} value={item._id}>{item.name}</option>
-                                                                    ))
+                                                                    formError.delhiveryBy && <p className="text-danger float-right mr-1">Delhivery by is required</p>
                                                                 }
-                                                            </select> */}
-
-                                                            <div className="card flex justify-content-center">
-                                                                <Dropdown value={originForm} onChange={(e) => setOriginForm(e.value)} options={locations} optionLabel="name" placeholder="Select origin from location"
-                                                                    filter valueTemplate={selectedCountryTemplate} itemTemplate={countryOptionTemplate} className="" />
                                                             </div>
-
-                                                            {
-                                                                formError.originFrom && <p className="text-danger float-right mr-1">Origin from location is required</p>
-                                                            }
-                                                        </div>
-                                                    </div>
-
-                                                    <div className='col-lg-3'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="To be shipped to">Shipped to<span className="text-danger">*</span></label>
-                                                            {/* <select id="To be shipped to" className={`form-control form-control-lg ${formError.shippedTo ? 'is-invalid' : ''}`}
-                                                                name="shippedTo"
-                                                                value={formData.shippedTo}
-                                                                onChange={(e: any) => handleChange(e)}
-                                                            >
-                                                                <option value="">Select shipped to</option>
+                                                            <div className="form-group">
+                                                                <label htmlFor="Date">Date<span className="text-danger">*</span></label>
+                                                                <input
+                                                                    id="Date"
+                                                                    className={`form-control ${formError.delhiveryDate ? 'is-invalid' : ''}`}
+                                                                    type="date"
+                                                                    min={formData.requisitionDate}
+                                                                    name="delhiveryDate"
+                                                                    value={formData.delhiveryDate}
+                                                                    onChange={(e) => handleChange(e)}
+                                                                />
                                                                 {
-                                                                    location.map((item: any, index: number) => (
-                                                                        <option key={index} value={item._id}>{item.name}</option>
-                                                                    ))
+                                                                    formError.delhiveryDate && <p className="text-danger float-right mr-1">Delhivery date is required</p>
                                                                 }
-                                                            </select> */}
-
-                                                            <div className="card flex justify-content-center">
-                                                                <Dropdown value={shippedTo} onChange={(e) => setShippedTo(e.value)} options={locations} optionLabel="name" placeholder="Select shipped to location"
-                                                                    filter valueTemplate={selectedCountryTemplate} itemTemplate={countryOptionTemplate} className="" />
                                                             </div>
-
-                                                            {
-                                                                formError.shippedTo && <p className="text-danger float-right mr-1">Shipped to location is required</p>
-                                                            }
                                                         </div>
-                                                    </div>
-
-                                                    <div className='col-lg-3'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Product Ref No">Product Ref No<span className="text-danger">*</span></label>
-                                                            <input
-                                                                id="Product Ref No"
-                                                                className={`form-control ${formError.productRefNo ? 'is-invalid' : ''}`}
-                                                                type="text"
-                                                                name="productRefNo"
-                                                                placeholder="eg. PRD-00123"
-                                                                value={formData.productRefNo}
-                                                                onChange={(e) => handleChange(e)}
-                                                            />
-                                                            {
-                                                                formError.productRefNo && <p className="text-danger float-right mr-1">Product ref no. is required</p>
-                                                            }
-                                                        </div>
-                                                    </div>
 
 
-
-
-                                                    <div className="border rounded px-4 pt-4 mb-4 col-lg-12">
-                                                        {
-                                                            products.map((product: any, index: number) => (
-                                                                <div className="row">
-                                                                    <div className='col-lg-3'>
-                                                                        <div className="form-group">
-                                                                            <label htmlFor="Value">Product<span className="text-danger">*</span></label>
-                                                                            <select id="To be shipped to" className={`form-control form-control-lg`}
-                                                                            >
-                                                                                <option value="">Select product type</option>
-                                                                                <option value="Gold">Gold</option>
-                                                                                <option value="White Gold">White Gold</option>
-                                                                                <option value="Diamond">Diamond</option>
-                                                                                <option value="platinum">Platinum</option>
-                                                                            </select>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div className='col-lg-3'>
-                                                                        <div className="form-group">
-                                                                            <label htmlFor="Value">Value<span className="text-danger">*</span></label>
-                                                                            <input
-                                                                                id="Value"
-                                                                                className={`form-control`}
-                                                                                type="number"
-                                                                                placeholder="eg. 100"
-                                                                            />
-                                                                        </div>
-                                                                    </div>
-                                                                    <div className='col-lg-2'>
-                                                                        <div className="form-group">
-                                                                            <label htmlFor="Weight">Unit<span className="text-danger">*</span></label>
-                                                                            <select id="To be shipped to" className={`form-control form-control-lg`}>
-                                                                                <option value="">Select product unit</option>
-                                                                                <option value="Gram">Gram</option>
-                                                                                <option value="Carat">Carat</option>
-                                                                            </select>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div className='col-lg-2'>
-                                                                        <div className="form-group">
-                                                                            <label htmlFor="Weight">Total Amount<span className="text-danger">*</span></label>
-                                                                            <input
-                                                                                id="Weight"
-                                                                                className={`form-control`}
-                                                                                type="number"
-                                                                                placeholder="eg. 590000"
-                                                                            />
-                                                                        </div>
-                                                                    </div>
-                                                                    {
-                                                                        (products.length == index + 1) ? (
-                                                                            < div className='col-lg-2'>
-                                                                                <a className="btn btn-info mt-4" onClick={addProductField}><FaPlus /> Add</a>
-                                                                            </div>
-                                                                        ) : (
-                                                                            <div className='col-lg-2'>
-                                                                                <a className="btn btn-danger mt-4" onClick={() => removeProductField(index)}><FaMinus /> Remove</a>
-                                                                            </div>
-                                                                        )
-                                                                    }
-                                                                </div>
-                                                            ))}
-                                                    </div>
-                                                    <hr />
-
-
-
-
-                                                    <div className='col-lg-3'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Value">Value<span className="text-danger">*</span></label>
-                                                            <input
-                                                                id="Value"
-                                                                className={`form-control ${formError.value ? 'is-invalid' : ''}`}
-                                                                type="text"
-                                                                name="value"
-                                                                placeholder="eg. 100"
-                                                                value={formData.value}
-                                                                onChange={(e) => handleChange(e)}
-                                                            />
-                                                            {
-                                                                formError.value && <p className="text-danger float-right mr-1">Value is required</p>
-                                                            }
-                                                        </div>
-                                                    </div>
-
-                                                    <div className='col-lg-3'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Weight">Weight<span className="text-danger">*</span></label>
-                                                            <input
-                                                                id="Weight"
-                                                                className={`form-control ${formError.weight ? 'is-invalid' : ''}`}
-                                                                type="text"
-                                                                name="weight"
-                                                                placeholder="eg. 250 grams"
-                                                                value={formData.weight}
-                                                                onChange={(e) => handleChange(e)}
-                                                            />
-                                                            {
-                                                                formError.weight && <p className="text-danger float-right mr-1">Weigth is required</p>
-                                                            }
-                                                        </div>
-                                                    </div>
-
-                                                    <div className='col-lg-3'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Insurance Details">Insurance Details<span className="text-danger">*</span></label>
-                                                            <input
-                                                                id="Insurance Details"
-                                                                className={`form-control ${formError.insuranceDetail ? 'is-invalid' : ''}`}
-                                                                type="text"
-                                                                name="insuranceDetail"
-                                                                placeholder="eg. Policy No: INS-12345678"
-                                                                value={formData.insuranceDetail}
-                                                                onChange={(e) => handleChange(e)}
-                                                            />
-                                                            {
-                                                                formError.insuranceDetail && <p className="text-danger float-right mr-1">Shipped to location in required</p>
-                                                            }
-                                                        </div>
-                                                    </div>
-
-                                                    <div className="col-lg-3">
-                                                        <div className="form-group">
-                                                            <label htmlFor="productDescription">
-                                                                Product Description<span className="text-danger">*</span>
-                                                            </label>
-                                                            <input
-                                                                id="Insurance Details"
-                                                                className={`form-control ${formError.productDescription ? 'is-invalid' : ''}`}
-                                                                type="text"
-                                                                name="productDescription"
-                                                                placeholder="eg. Describe the product features and usage"
-                                                                value={formData.productDescription}
-                                                                onChange={(e) => handleChange(e)}
-                                                            />
-                                                            {
-                                                                formError.productDescription && <p className="text-danger float-right mr-1">Product description is required</p>
-                                                            }
-                                                        </div>
-                                                    </div>
-
-                                                    {/* 
-                                                    <div className='col-lg-12'>
-                                                        <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment (For client use)</h3>
-                                                    </div>
-
-                                                    <div className='col-lg-6'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Delivery By">Delivery By<span className="text-danger">*</span></label>
-                                                            <input
-                                                                id="Delivery By"
-                                                                className={`form-control ${formError.delhiveryBy ? 'is-invalid' : ''}`}
-                                                                type="text"
-                                                                name="delhiveryBy"
-                                                                placeholder="eg. John Doe"
-                                                                value={formData.delhiveryBy}
-                                                                onChange={(e) => handleChange(e)}
-                                                            />
-                                                            {
-                                                                formError.delhiveryBy && <p className="text-danger float-right mr-1">Delhivery by is required</p>
-                                                            }
-                                                        </div>
-                                                    </div>
-
-                                                    <div className='col-lg-6'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Date">Date<span className="text-danger">*</span></label>
-                                                            <input
-                                                                id="Date"
-                                                                className={`form-control ${formError.delhiveryDate ? 'is-invalid' : ''}`}
-                                                                type="date"
-                                                                min={formData.requisitionDate}
-                                                                name="delhiveryDate"
-                                                                value={formData.delhiveryDate}
-                                                                onChange={(e) => handleChange(e)}
-                                                            />
-                                                            {
-                                                                formError.delhiveryDate && <p className="text-danger float-right mr-1">Delhivery date is required</p>
-                                                            }
-                                                        </div>
-                                                    </div>
-
-                                                    <div className='col-lg-12'>
-                                                        <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Received By</h3>
-                                                    </div>
-
-                                                    <div className='col-lg-6'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Name">Name<span className="text-danger">*</span></label>
-                                                            <input
-                                                                id="Name"
-                                                                className={`form-control ${formError.receiverName ? 'is-invalid' : ''}`}
-                                                                name="receiverName"
-                                                                type="text"
-                                                                placeholder="eg. John Doe"
-                                                                value={formData.receiverName}
-                                                                onChange={(e) => handleChange(e)}
-                                                            />
-                                                            {
-                                                                formError.receiverName && <p className="text-danger float-right mr-1">Receiver name is required</p>
-                                                            }
-                                                        </div>
-                                                    </div>
-
-                                                    <div className='col-lg-6'>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Date">Date<span className="text-danger">*</span></label>
-                                                            <input
-                                                                id="Date"
-                                                                className={`form-control ${formError.receivedDate ? 'is-invalid' : ''}`}
-                                                                min={formData.delhiveryDate}
-                                                                name="receivedDate"
-                                                                type="date"
-                                                                value={formData.receivedDate}
-                                                                onChange={(e) => handleChange(e)}
-                                                            />
-                                                            {
-                                                                formError.receivedDate && <p className="text-danger float-right mr-1">Receiving date is required</p>
-                                                            }
-                                                        </div>
-                                                    </div> */}
-
-                                                    < div className="col-lg-6" >
-                                                        <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment (For client use)</h3>
-
-                                                        <div className="form-group">
-                                                            <label htmlFor="Delivery By">Delivery By<span className="text-danger">*</span></label>
-                                                            <input
-                                                                id="Delivery By"
-                                                                className={`form-control ${formError.delhiveryBy ? 'is-invalid' : ''}`}
-                                                                type="text"
-                                                                name="delhiveryBy"
-                                                                placeholder="eg. John Doe"
-                                                                value={formData.delhiveryBy}
-                                                                onChange={(e) => handleChange(e)}
-                                                            />
-                                                            {
-                                                                formError.delhiveryBy && <p className="text-danger float-right mr-1">Delhivery by is required</p>
-                                                            }
-                                                        </div>
-                                                        <div className="form-group">
-                                                            <label htmlFor="Date">Date<span className="text-danger">*</span></label>
-                                                            <input
-                                                                id="Date"
-                                                                className={`form-control ${formError.delhiveryDate ? 'is-invalid' : ''}`}
-                                                                type="date"
-                                                                min={formData.requisitionDate}
-                                                                name="delhiveryDate"
-                                                                value={formData.delhiveryDate}
-                                                                onChange={(e) => handleChange(e)}
-                                                            />
-                                                            {
-                                                                formError.delhiveryDate && <p className="text-danger float-right mr-1">Delhivery date is required</p>
-                                                            }
-                                                        </div>
-                                                    </div>
-                                                    <div className="col-lg-6">
+                                                        <div className="col-lg-6">
                                                         <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Received By</h3>
                                                         <div className="form-group">
                                                             <label htmlFor="Name">Name<span className="text-danger">*</span></label>
@@ -717,10 +640,16 @@ const CreateRequisition = () => {
                                                             }
                                                         </div>
                                                     </div>
+
+                                                   
+                </div>
+               </div>
+               <div className="border rounded px-4 pt-4 mb-4 neboxshadow">
+                                                        <div className="row">
+                                                             
                                                     <div className='col-lg-12'>
                                                         <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Additional Details</h3>
                                                     </div>
-
                                                     <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="originCity">Origin City<span className="text-danger">*</span></label>
@@ -750,7 +679,7 @@ const CreateRequisition = () => {
                                                             }
                                                         </div>
                                                     </div>
-
+                                                    
                                                     <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="destinationCity">Destination City<span className="text-danger">*</span></label>
@@ -819,7 +748,6 @@ const CreateRequisition = () => {
                                                             }
                                                         </div>
                                                     </div>
-
                                                     <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="totalValue">Total Value<span className="text-danger">*</span></label>
@@ -852,6 +780,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
+                                                    
                                                     <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="liabilityType">Liability Type<span className="text-danger">*</span></label>
@@ -867,6 +796,7 @@ const CreateRequisition = () => {
                                                             }
                                                         </div>
                                                     </div>
+
 
                                                     <div className="col-lg-4">
                                                         <div className="form-group">
@@ -884,6 +814,8 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
+
+                                                    
                                                     <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="grossWeight">Cust Gross Weight (gm)<span className="text-danger">*</span></label>
@@ -899,6 +831,7 @@ const CreateRequisition = () => {
                                                             }
                                                         </div>
                                                     </div>
+
 
                                                     <div className="col-lg-4">
                                                         <div className="form-group">
@@ -933,6 +866,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
+                                                    
                                                     <div className="col-lg-6">
                                                         <div className="form-group">
                                                             <label htmlFor="additionalInfo">Additional Information<span className="text-danger">*</span> (Max: 250 Characters)</label>
@@ -948,15 +882,15 @@ const CreateRequisition = () => {
                                                             }
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <button className="btn btn-primary newbutton" type="submit">Submit</button>
-                                            </fieldset>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                                                    <button className="btn btn-primary newbutton" type="submit">Submit</button>
+                                                        </div>
+                                                        </div>
+
+      </fieldset>
+      </form>
+   </div>
+</div>
+</div>
                 </>
             }
 
