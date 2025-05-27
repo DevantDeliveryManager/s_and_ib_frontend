@@ -44,7 +44,7 @@ export const updateEmployeeApi = async (id: string | null, formData: object) => 
         body: formData,
     };
 
-    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateEmployee/${id}`, options);
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateemployee/${id}`, options);
     return request;
 }
 

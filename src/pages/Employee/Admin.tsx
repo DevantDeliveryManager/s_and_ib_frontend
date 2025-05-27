@@ -140,7 +140,7 @@ const Admin = () => {
                 employeeForm.append('name', formData.name);
                 employeeForm.append('email', formData.email);
                 employeeForm.append('mobile', formData.mobile);
-                employeeForm.append('password', formData.password);
+                 employeeForm.append('password', formData.password);
 
                 employeeForm.append('location', formData.location);
                 employeeForm.append('userType', 'admin');
@@ -149,6 +149,7 @@ const Admin = () => {
                 try {
                     const request: any = await updateEmployeeApi(updateId, employeeForm);
                     const response = await request.json();
+                    console.log("update data is",response)
                     if (request.status === 200) {
                         dispatch(updateEmployee(response.userData));
                         show("success", "Done", response.message);
@@ -228,7 +229,7 @@ const Admin = () => {
             setLoading(true);
             const request: any = await getLocationionApi();
             const response = await request.json();
-            console.log('api response is ', response)
+             
             if (request.status === 200) {
                 dispatch(getLocation(response.getData));
             } else {
@@ -269,6 +270,7 @@ const Admin = () => {
     // }
 
     const handleUpdateClick = (data: any) => {
+        console.log("api response is ",data)
         confirmDialog({
             message: 'Are you sure you want to edit?',
             header: 'Edit Confirmation',
@@ -281,7 +283,9 @@ const Admin = () => {
                 setFormData({
                     name: data.name,
                     email: data.email,
-                    location: data.location,
+                  location: data.location && typeof data.location === 'object' && data.location._id ? data.location._id : '',
+
+
                     userType: data.userType,
                     mobile: data.mobile,
                     password: '',
