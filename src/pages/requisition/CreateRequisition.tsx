@@ -317,7 +317,7 @@ const CreateRequisition = () => {
                                                         <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Primary details</h3>
                                                     </div>
 
-                                                    <div className='col-lg-2'>
+                                                    <div className='col-lg-3'>
                                                         <div className="form-group">
                                                             <label htmlFor="Date">Consignment Date<span className="text-danger">*</span></label>
                                                             <input
@@ -334,7 +334,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-5'>
+                                                    <div className='col-lg-3'>
                                                         <div className="form-group">
                                                             <label htmlFor="Origin Form">Origin Form<span className="text-danger">*</span></label>
 
@@ -353,7 +353,7 @@ const CreateRequisition = () => {
 
                                                             <div className="card flex justify-content-center">
                                                                 <Dropdown value={originForm} onChange={(e) => setOriginForm(e.value)} options={locations} optionLabel="name" placeholder="Select a Country"
-                                                                    filter valueTemplate={selectedCountryTemplate} itemTemplate={countryOptionTemplate} className="w-full md:w-14rem" />
+                                                                    filter valueTemplate={selectedCountryTemplate} itemTemplate={countryOptionTemplate} className="" />
                                                             </div>
 
                                                             {
@@ -362,7 +362,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-5'>
+                                                    <div className='col-lg-3'>
                                                         <div className="form-group">
                                                             <label htmlFor="To be shipped to">Shipped to<span className="text-danger">*</span></label>
                                                             {/* <select id="To be shipped to" className={`form-control form-control-lg ${formError.shippedTo ? 'is-invalid' : ''}`}
@@ -380,7 +380,7 @@ const CreateRequisition = () => {
 
                                                             <div className="card flex justify-content-center">
                                                                 <Dropdown value={shippedTo} onChange={(e) => setShippedTo(e.value)} options={locations} optionLabel="name" placeholder="Select a Country"
-                                                                    filter valueTemplate={selectedCountryTemplate} itemTemplate={countryOptionTemplate} className="w-full md:w-14rem" />
+                                                                    filter valueTemplate={selectedCountryTemplate} itemTemplate={countryOptionTemplate} className="" />
                                                             </div>
 
                                                             {
@@ -389,7 +389,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-4'>
+                                                    <div className='col-lg-3'>
                                                         <div className="form-group">
                                                             <label htmlFor="Product Ref No">Product Ref No<span className="text-danger">*</span></label>
                                                             <input
@@ -407,7 +407,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-4'>
+                                                    <div className='col-lg-3'>
                                                         <div className="form-group">
                                                             <label htmlFor="Value">Value<span className="text-danger">*</span></label>
                                                             <input
@@ -425,7 +425,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-4'>
+                                                    <div className='col-lg-3'>
                                                         <div className="form-group">
                                                             <label htmlFor="Weight">Weight<span className="text-danger">*</span></label>
                                                             <input
@@ -443,7 +443,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className='col-lg-6'>
+                                                    <div className='col-lg-3'>
                                                         <div className="form-group">
                                                             <label htmlFor="Insurance Details">Insurance Details<span className="text-danger">*</span></label>
                                                             <input
@@ -461,7 +461,7 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
-                                                    <div className="col-lg-6">
+                                                    <div className="col-lg-3">
                                                         <div className="form-group">
                                                             <label htmlFor="productDescription">
                                                                 Product Description<span className="text-danger">*</span>
@@ -480,7 +480,7 @@ const CreateRequisition = () => {
                                                             }
                                                         </div>
                                                     </div>
-
+{/* 
                                                     <div className='col-lg-12'>
                                                         <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment (For client use)</h3>
                                                     </div>
@@ -559,8 +559,74 @@ const CreateRequisition = () => {
                                                                 formError.receivedDate && <p className="text-danger float-right mr-1">Receiving date is required</p>
                                                             }
                                                         </div>
-                                                    </div>
+                                                    </div> */}
+                                                    <div className="col-lg-6">
+                                                    <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment (For client use)</h3>
 
+                                                      <div className="form-group">
+                                                            <label htmlFor="Delivery By">Delivery By<span className="text-danger">*</span></label>
+                                                            <input
+                                                                id="Delivery By"
+                                                                className={`form-control ${formError.delhiveryBy ? 'is-invalid' : ''}`}
+                                                                type="text"
+                                                                name="delhiveryBy"
+                                                                placeholder="eg. John Doe"
+                                                                value={formData.delhiveryBy}
+                                                                onChange={(e) => handleChange(e)}
+                                                            />
+                                                            {
+                                                                formError.delhiveryBy && <p className="text-danger float-right mr-1">Delhivery by is required</p>
+                                                            }
+                                                        </div>
+                                                        <div className="form-group">
+                                                            <label htmlFor="Date">Date<span className="text-danger">*</span></label>
+                                                            <input
+                                                                id="Date"
+                                                                className={`form-control ${formError.delhiveryDate ? 'is-invalid' : ''}`}
+                                                                type="date"
+                                                                min={formData.requisitionDate}
+                                                                name="delhiveryDate"
+                                                                value={formData.delhiveryDate}
+                                                                onChange={(e) => handleChange(e)}
+                                                            />
+                                                            {
+                                                                formError.delhiveryDate && <p className="text-danger float-right mr-1">Delhivery date is required</p>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                    <div className="col-lg-6">
+                                                    <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Received By</h3>
+                                                    <div className="form-group">
+                                                            <label htmlFor="Name">Name<span className="text-danger">*</span></label>
+                                                            <input
+                                                                id="Name"
+                                                                className={`form-control ${formError.receiverName ? 'is-invalid' : ''}`}
+                                                                name="receiverName"
+                                                                type="text"
+                                                                placeholder="eg. John Doe"
+                                                                value={formData.receiverName}
+                                                                onChange={(e) => handleChange(e)}
+                                                            />
+                                                            {
+                                                                formError.receiverName && <p className="text-danger float-right mr-1">Receiver name is required</p>
+                                                            }
+                                                        </div>
+                                                        <div className="form-group">
+                                                            <label htmlFor="Date">Date<span className="text-danger">*</span></label>
+                                                            <input
+                                                                id="Date"
+                                                                className={`form-control ${formError.receivedDate ? 'is-invalid' : ''}`}
+                                                                min={formData.delhiveryDate}
+                                                                name="receivedDate"
+                                                                type="date"
+                                                                value={formData.receivedDate}
+                                                                onChange={(e) => handleChange(e)}
+                                                            />
+                                                            {
+                                                                formError.receivedDate && <p className="text-danger float-right mr-1">Receiving date is required</p>
+                                                            }
+                                                        </div>
+                                                    </div>
                                                     <div className='col-lg-12'>
                                                         <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Additional Details</h3>
                                                     </div>
