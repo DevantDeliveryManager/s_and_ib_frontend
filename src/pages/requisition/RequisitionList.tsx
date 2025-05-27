@@ -4,7 +4,7 @@ import { Column } from "primereact/column";
 import { getRequisitionApi, updateRequisitionApproveStatusApi } from "../../apis/requisition";
 import { FaCheck, FaEye, FaXmark } from "react-icons/fa6";
 import useDateFormat from "../../hooks/useDateFormat";
-import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
+import { ConfirmDialog } from "primereact/confirmdialog";
 import { useToast } from "../../hooks/useToast";
 import { Toast } from "primereact/toast";
 import Loading from "../../components/Loading";
@@ -104,7 +104,7 @@ const RequisitionList = () => {
             setLoading(true);
             const request: any = await getLocationionApi();
             const response = await request.json();
-            
+
             if (request.status === 200) {
                 dispatch(getLocation(response.getData));
             } else {

@@ -14,7 +14,7 @@ import { saveRequisition } from "../../redux/slices/RequisitionSlice";
 import { getRouteApi } from "../../apis/route";
 import { getRoute } from "../../redux/slices/RouteSlice";
 import { Dropdown } from "primereact/dropdown";
-import { FaMinus, FaPlus } from "react-icons/fa6";
+import { FaPlus, FaXmark } from "react-icons/fa6";
 
 
 const CreateRequisition = () => {
@@ -22,14 +22,14 @@ const CreateRequisition = () => {
   const [loading, setLoading] = useState(false);
   const [visible, setVisible] = useState(false);
   const [locations, setLocations] = useState<any>([]);
-  const [products, setProducts] = useState([{}]);
+  const [products, setProducts] = useState<any>([{ productType: '', quantity: '', unit: '', totalValue: '' }]);
 
   const [formData, setFormData] = useState({
-    billNo: 'f', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', value: '', weight: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
+    billNo: 'f', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', products: [], routeList: []
   });
   const [routeList, setRouteList] = useState<any>([{ deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
 
-  const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, productRefNo: false, productDescription: false, originFrom: false, originCity: false, originHub: false, shippedTo: false, destinationCity: false, value: false, weight: false, delhiveryRouteNo: false, delhiveryDate: false, delhiveryBy: false, receiverName: false, receivedDate: false, insuranceDetail: false, snibService: false, eWayBill: false, totalValue: false, insuredBy: false, liabilityType: false, netWeight: false, custGrossWeight: false, noOfPackages: false, othersInfo: false, additionalInfo: false });
+  const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, productRefNo: false, productDescription: false, originFrom: false, originCity: false, originHub: false, shippedTo: false, destinationCity: false, delhiveryRouteNo: false, delhiveryDate: false, delhiveryBy: false, receiverName: false, receivedDate: false, insuranceDetail: false, snibService: false, eWayBill: false, totalValue: false, insuredBy: false, liabilityType: false, netWeight: false, custGrossWeight: false, noOfPackages: false, othersInfo: false, additionalInfo: false });
 
   const [originForm, setOriginForm] = useState<any>(null);
   const [shippedTo, setShippedTo] = useState<any>(null);
@@ -85,6 +85,9 @@ const CreateRequisition = () => {
   // =========== FORM VALIDATION ============
   const validateField = (name: String, value: String | any[]): boolean => {
     switch (name) {
+      case "products":
+        return value.length > 0;
+
       case "routeList":
         return value.length > 0;
 
@@ -102,7 +105,11 @@ const CreateRequisition = () => {
 
   // ============ ADD PRODUCT HANDLER ============
   const addProductField = () => {
-    setProducts((pre) => ([...pre, {}]))
+    if (products[products.length - 1].productType === '' || products[products.length - 1].quantity === '' || products[products.length - 1].unit === '' || products[products.length - 1].totalValue === '') {
+      show("warn", "Sorry!", "Please fill current product details before adding a new one");
+      return;
+    }
+    setProducts((pre: any) => ([...pre, { productType: '', quantity: '', unit: '', totalValue: '' }]))
   }
 
   const removeProductField = (index: any) => {
@@ -110,10 +117,21 @@ const CreateRequisition = () => {
       show("warn", "Warning!", "At least one product is required");
       return;
     }
+
+
+
     const updatedProducts = [...products];
     updatedProducts.splice(index, 1);
     setProducts(updatedProducts);
   }
+
+  const handleChangeProduct = (e: any, index: number) => {
+    const { name, value } = e.target;
+    const updatedProducts = [...products];
+    updatedProducts[index][name] = value;
+    setProducts(updatedProducts);
+  }
+
 
   // ============ MULTIPLE DELIVERY HANDLER ============
   const addRoute = () => {
@@ -197,7 +215,7 @@ const CreateRequisition = () => {
             setRouteList([{ deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
             setFormData(
               {
-                billNo: '', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', value: '', weight: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
+                billNo: '', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', products: [], routeList: []
               }
             );
             setVisible(false);
@@ -276,8 +294,13 @@ const CreateRequisition = () => {
   }, [routeList])
 
   useEffect(() => {
-    console.log(formData);
-  }, [formData])
+    setFormData((prevData) => ({
+      ...prevData,
+      products: products,
+      totalValue: products.reduce((acc: number, product: any) => acc + (product.totalValue ? parseFloat(product.totalValue) : 0), 0),
+      netWeight: products.reduce((acc: number, product: any) => acc + (product.quantity ? parseFloat(product.quantity) : 0), 0)
+    }));
+  }, [products])
 
   useEffect(() => {
     const formattedLocation = location.map((item: any) => ({
@@ -306,6 +329,7 @@ const CreateRequisition = () => {
       getRouteionHandle();
     }
   }, []);
+
 
   return (
     <>
@@ -503,102 +527,115 @@ const CreateRequisition = () => {
                             )}
                           </div>
                         </div>
-                        {products.map((product: any, index: number) => (
-                          <>
-                            <div className="col-lg-3">
-                              <div className="form-group">
-                                <label htmlFor="Value">
-                                  Product
-                                  <span className="text-danger">*</span>
-                                </label>
-                                <select
-                                  id="To be shipped to"
-                                  className={`form-control form-control-lg`}
-                                >
-                                  <option value="">
-                                    Select product type
-                                  </option>
-                                  <option value="Gold">Gold</option>
-                                  <option value="White Gold">
-                                    White Gold
-                                  </option>
-                                  <option value="Diamond">Diamond</option>
-                                  <option value="platinum">Platinum</option>
-                                </select>
+                        {
+                          products.map((product: any, index: number) => (
+                            <>
+                              <div className="col-lg-3">
+                                <div className="form-group">
+                                  <label htmlFor="Value">
+                                    Product
+                                    <span className="text-danger">*</span>
+                                  </label>
+                                  <select
+                                    id="To be shipped to"
+                                    className={`form-control form-control-lg`}
+                                    name="productType"
+                                    value={product.productType || ''}
+                                    onChange={(e) => handleChangeProduct(e, index)}
+                                  >
+                                    <option value="">Select product type</option>
+                                    <option value="Gold">Gold</option>
+                                    <option value="White Gold">White Gold</option>
+                                    <option value="Diamond">Diamond</option>
+                                    <option value="Platinum">Platinum</option>
+                                    <option value="Silver">Silver</option>
+                                    <option value="Gemstone">Gemstone</option>
+                                    <option value="Other">Other</option>
+                                  </select>
+                                </div>
                               </div>
-                            </div>
-                            <div className="col-lg-3">
-                              <div className="form-group">
-                                <label htmlFor="Value">
-                                  Value<span className="text-danger">*</span>
-                                </label>
-                                <input
-                                  id="Value"
-                                  className={`form-control`}
-                                  type="number"
-                                  placeholder="eg. 100"
-                                />
-                              </div>
-                            </div>
-                            <div className="col-lg-2">
-                              <div className="form-group">
-                                <label htmlFor="Weight">
-                                  Unit<span className="text-danger">*</span>
-                                </label>
-                                <select
-                                  id="To be shipped to"
-                                  className={`form-control form-control-lg`}
-                                >
-                                  <option value="">
-                                    Select product unit
-                                  </option>
-                                  <option value="Gram">Gram</option>
-                                  <option value="Carat">Carat</option>
-                                </select>
-                              </div>
-                            </div>
-                            <div className="col-lg-2">
-                              <div className="form-group">
-                                <label htmlFor="Weight">
-                                  Total Amount
-                                  <span className="text-danger">*</span>
-                                </label>
-                                <input
-                                  id="Weight"
-                                  className={`form-control`}
-                                  type="number"
-                                  placeholder="eg. 590000"
-                                />
-                              </div>
-                            </div>
-                            {products.length == index + 1 ? (
                               <div className="col-lg-2">
-                                <a
-                                  className="btn btn-info mt-4  widthbutton"
-                                  onClick={addProductField}
-                                >
-                                  <FaPlus />
-                                  Add
-                                </a>
+                                <div className="form-group">
+                                  <label htmlFor="Value">
+                                    Quantity<span className="text-danger">*</span>
+                                  </label>
+                                  <input
+                                    id="Value"
+                                    className={`form-control`}
+                                    type="number"
+                                    placeholder="eg. 100"
+                                    name="quantity"
+                                    value={product.quantity || ''}
+                                    onChange={(e) => handleChangeProduct(e, index)}
+                                  />
+                                </div>
                               </div>
-                            ) : (
                               <div className="col-lg-2">
-                                <a
-                                  className="btn btn-danger mt-4"
-                                  onClick={() => removeProductField(index)}
-                                >
-                                  <FaMinus />
-                                  Remove
-                                </a>
+                                <div className="form-group">
+                                  <label htmlFor="Weight">
+                                    Unit<span className="text-danger">*</span>
+                                  </label>
+                                  <select
+                                    id="To be shipped to"
+                                    className={`form-control form-control-lg`}
+                                    name="unit"
+                                    value={product.unit || ''}
+                                    onChange={(e) => handleChangeProduct(e, index)}
+                                  >
+                                    <option value="">
+                                      Select product unit
+                                    </option>
+                                    <option value="Gram">Gram</option>
+                                    <option value="Carat">Carat</option>
+                                  </select>
+                                </div>
                               </div>
-                            )}
-                          </>
-                        ))}
+                              <div className="col-lg-3">
+                                <div className="form-group">
+                                  <label htmlFor="Weight">
+                                    Total Value
+                                    <span className="text-danger">*</span>
+                                  </label>
+                                  <input
+                                    id="Weight"
+                                    className={`form-control`}
+                                    type="number"
+                                    placeholder="eg. 590000"
+                                    name="totalValue"
+                                    value={product.totalValue || ''}
+                                    onChange={(e) => handleChangeProduct(e, index)}
+                                  />
+                                </div>
+                              </div>
+                              {products.length == index + 1 ? (
+                                <div className="col-lg-2">
+                                  <a
+                                    className="btn btn-info mt-4  widthbutton"
+                                    onClick={addProductField}
+                                  >
+                                    <FaPlus />
+                                    Add
+                                  </a>
+                                </div>
+                              ) : (
+                                <div className="col-lg-2">
+                                  <a
+                                    className="btn btn-danger mt-4"
+                                    onClick={() => removeProductField(index)}
+                                  >
+                                    <FaXmark />
+                                    Remove
+                                  </a>
+                                </div>
+                              )}
+                            </>
+                          ))
+                        }
 
 
 
 
-                        <div className='col-lg-3'>
+                        {/* <div className='col-lg-3'>
                           <div className="form-group">
                             <label htmlFor="Value">Value<span className="text-danger">*</span></label>
                             <input
@@ -615,7 +652,6 @@ const CreateRequisition = () => {
                             }
                           </div>
                         </div>
-
                         <div className='col-lg-3'>
                           <div className="form-group">
                             <label htmlFor="Weight">Weight<span className="text-danger">*</span></label>
@@ -632,7 +668,8 @@ const CreateRequisition = () => {
                               formError.weight && <p className="text-danger float-right mr-1">Weigth is required</p>
                             }
                           </div>
-                        </div>
+                        </div> */}
+
 
 
                       </div>
