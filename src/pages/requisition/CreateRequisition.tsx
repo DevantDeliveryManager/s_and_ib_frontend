@@ -14,6 +14,7 @@ import { saveRequisition } from "../../redux/slices/RequisitionSlice";
 import { getRouteApi } from "../../apis/route";
 import { getRoute } from "../../redux/slices/RouteSlice";
 import { Dropdown } from "primereact/dropdown";
+import { FaMinus, FaPlus } from "react-icons/fa6";
 
 
 const CreateRequisition = () => {
@@ -21,6 +22,7 @@ const CreateRequisition = () => {
     const [loading, setLoading] = useState(false);
     const [visible, setVisible] = useState(false);
     const [locations, setLocations] = useState<any>([]);
+    const [products, setProducts] = useState([{}]);
 
     const [formData, setFormData] = useState({
         billNo: 'f', requisitionDate: '', productRefNo: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', value: '', weight: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', routeList: []
@@ -97,6 +99,21 @@ const CreateRequisition = () => {
                 return value.trim().length > 0;
         }
     };
+
+    // ============ ADD PRODUCT HANDLER ============
+    const addProductField = () => {
+        setProducts((pre) => ([...pre, {}]))
+    }
+
+    const removeProductField = (index: any) => {
+        if (products.length === 1) {
+            show("warn", "Warning!", "At least one product is required");
+            return;
+        }
+        const updatedProducts = [...products];
+        updatedProducts.splice(index, 1);
+        setProducts(updatedProducts);
+    }
 
     // ============ MULTIPLE DELIVERY HANDLER ============
     const addRoute = () => {
@@ -407,6 +424,77 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
 
+
+
+
+                                                    <div className="border rounded px-4 pt-4 mb-4 col-lg-12">
+                                                        {
+                                                            products.map((product: any, index: number) => (
+                                                                <div className="row">
+                                                                    <div className='col-lg-3'>
+                                                                        <div className="form-group">
+                                                                            <label htmlFor="Value">Product<span className="text-danger">*</span></label>
+                                                                            <select id="To be shipped to" className={`form-control form-control-lg`}
+                                                                            >
+                                                                                <option value="">Select product type</option>
+                                                                                <option value="Gold">Gold</option>
+                                                                                <option value="White Gold">White Gold</option>
+                                                                                <option value="Diamond">Diamond</option>
+                                                                                <option value="platinum">Platinum</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div className='col-lg-3'>
+                                                                        <div className="form-group">
+                                                                            <label htmlFor="Value">Value<span className="text-danger">*</span></label>
+                                                                            <input
+                                                                                id="Value"
+                                                                                className={`form-control`}
+                                                                                type="number"
+                                                                                placeholder="eg. 100"
+                                                                            />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div className='col-lg-2'>
+                                                                        <div className="form-group">
+                                                                            <label htmlFor="Weight">Unit<span className="text-danger">*</span></label>
+                                                                            <select id="To be shipped to" className={`form-control form-control-lg`}>
+                                                                                <option value="">Select product unit</option>
+                                                                                <option value="Gram">Gram</option>
+                                                                                <option value="Carat">Carat</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div className='col-lg-2'>
+                                                                        <div className="form-group">
+                                                                            <label htmlFor="Weight">Total Amount<span className="text-danger">*</span></label>
+                                                                            <input
+                                                                                id="Weight"
+                                                                                className={`form-control`}
+                                                                                type="number"
+                                                                                placeholder="eg. 590000"
+                                                                            />
+                                                                        </div>
+                                                                    </div>
+                                                                    {
+                                                                        (products.length == index + 1) ? (
+                                                                            < div className='col-lg-2'>
+                                                                                <a className="btn btn-info mt-4" onClick={addProductField}><FaPlus /> Add</a>
+                                                                            </div>
+                                                                        ) : (
+                                                                            <div className='col-lg-2'>
+                                                                                <a className="btn btn-danger mt-4" onClick={() => removeProductField(index)}><FaMinus /> Remove</a>
+                                                                            </div>
+                                                                        )
+                                                                    }
+                                                                </div>
+                                                            ))}
+                                                    </div>
+                                                    <hr />
+
+
+
+
                                                     <div className='col-lg-3'>
                                                         <div className="form-group">
                                                             <label htmlFor="Value">Value<span className="text-danger">*</span></label>
@@ -480,6 +568,7 @@ const CreateRequisition = () => {
                                                             }
                                                         </div>
                                                     </div>
+
                                                     {/* 
                                                     <div className='col-lg-12'>
                                                         <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment (For client use)</h3>
@@ -560,7 +649,8 @@ const CreateRequisition = () => {
                                                             }
                                                         </div>
                                                     </div> */}
-                                                    <div className="col-lg-6">
+
+                                                    < div className="col-lg-6" >
                                                         <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment (For client use)</h3>
 
                                                         <div className="form-group">
