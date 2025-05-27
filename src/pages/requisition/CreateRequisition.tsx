@@ -352,7 +352,7 @@ const CreateRequisition = () => {
                                                             </select> */}
 
                                                             <div className="card flex justify-content-center">
-                                                                <Dropdown value={originForm} onChange={(e) => setOriginForm(e.value)} options={locations} optionLabel="name" placeholder="Select a Country"
+                                                                <Dropdown value={originForm} onChange={(e) => setOriginForm(e.value)} options={locations} optionLabel="name" placeholder="Select origin from location"
                                                                     filter valueTemplate={selectedCountryTemplate} itemTemplate={countryOptionTemplate} className="" />
                                                             </div>
 
@@ -379,7 +379,7 @@ const CreateRequisition = () => {
                                                             </select> */}
 
                                                             <div className="card flex justify-content-center">
-                                                                <Dropdown value={shippedTo} onChange={(e) => setShippedTo(e.value)} options={locations} optionLabel="name" placeholder="Select a Country"
+                                                                <Dropdown value={shippedTo} onChange={(e) => setShippedTo(e.value)} options={locations} optionLabel="name" placeholder="Select shipped to location"
                                                                     filter valueTemplate={selectedCountryTemplate} itemTemplate={countryOptionTemplate} className="" />
                                                             </div>
 
@@ -480,7 +480,7 @@ const CreateRequisition = () => {
                                                             }
                                                         </div>
                                                     </div>
-{/* 
+                                                    {/* 
                                                     <div className='col-lg-12'>
                                                         <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment (For client use)</h3>
                                                     </div>
@@ -561,9 +561,9 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div> */}
                                                     <div className="col-lg-6">
-                                                    <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment (For client use)</h3>
+                                                        <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Shipping Acknowledgment (For client use)</h3>
 
-                                                      <div className="form-group">
+                                                        <div className="form-group">
                                                             <label htmlFor="Delivery By">Delivery By<span className="text-danger">*</span></label>
                                                             <input
                                                                 id="Delivery By"
@@ -595,8 +595,8 @@ const CreateRequisition = () => {
                                                         </div>
                                                     </div>
                                                     <div className="col-lg-6">
-                                                    <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Received By</h3>
-                                                    <div className="form-group">
+                                                        <h3 className='nameheadnew'><i className="fa-solid fa-cube newflat"></i>Received By</h3>
+                                                        <div className="form-group">
                                                             <label htmlFor="Name">Name<span className="text-danger">*</span></label>
                                                             <input
                                                                 id="Name"
@@ -733,7 +733,7 @@ const CreateRequisition = () => {
                                                     <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="totalValue">Total Value<span className="text-danger">*</span></label>
-                                                            <input id="totalValue" type="text"
+                                                            <input id="totalValue" type="number"
                                                                 className={`form-control ${formError.totalValue ? 'is-invalid' : ''}`}
                                                                 name="totalValue"
                                                                 placeholder="eg. 1500.00"
@@ -781,7 +781,7 @@ const CreateRequisition = () => {
                                                     <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="netWeight">Net Weight (gm)<span className="text-danger">*</span></label>
-                                                            <input id="netWeight" type="text"
+                                                            <input id="netWeight" type="number"
                                                                 className={`form-control ${formError.netWeight ? 'is-invalid' : ''}`}
                                                                 name="netWeight"
                                                                 placeholder="eg. 500  "
@@ -797,7 +797,7 @@ const CreateRequisition = () => {
                                                     <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="grossWeight">Cust Gross Weight (gm)<span className="text-danger">*</span></label>
-                                                            <input id="grossWeight" type="text"
+                                                            <input id="grossWeight" type="number"
                                                                 className={`form-control ${formError.custGrossWeight ? 'is-invalid' : ''}`}
                                                                 name="custGrossWeight"
                                                                 placeholder="eg. 500  "
@@ -813,7 +813,7 @@ const CreateRequisition = () => {
                                                     <div className="col-lg-4">
                                                         <div className="form-group">
                                                             <label htmlFor="packages">No. of Packages<span className="text-danger">*</span></label>
-                                                            <input id="packages" type="text"
+                                                            <input id="packages" type="number"
                                                                 className={`form-control ${formError.noOfPackages ? 'is-invalid' : ''}`}
                                                                 name="noOfPackages"
                                                                 value={formData.noOfPackages}
