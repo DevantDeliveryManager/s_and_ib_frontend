@@ -276,7 +276,7 @@ const BasicUser = () => {
                 setFormData({
                     name: data.name,
                     email: data.email,
-                    location: data.location,
+                    location: data.location && typeof data.location === 'object' && data.location._id ? data.location._id : '',
                     userType: data.userType,
                     mobile: data.mobile,
                     password: '',
