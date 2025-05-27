@@ -15,6 +15,8 @@ import { getRequisition, updateRequisition } from "../../redux/slices/Requisitio
 import { getLocationionApi } from '../../apis/location';
 import { getLocation } from '../../redux/slices/Location';
 import { Dialog } from "primereact/dialog";
+import { getRejectReasonionApi } from "../../apis/RejectReason";
+import { getRejectReason } from "../../redux/slices/RejectReason";
 
 
 const RequisitionList = () => {
@@ -31,6 +33,9 @@ const RequisitionList = () => {
     const [originFilter, setOriginFilter] = useState("");
     const [shippedToFilter, setShippedToFilter] = useState("");
     const [originFromFilter, setOriginFromFilter] = useState("");
+
+    const { rejectreason, isFetchRejectReasonSlice } = useSelector((state: any) => state.RejectReasonSlice);
+
 
     const { requisitions, isFetchRequisition } = useSelector((state: any) => state.RequisitionSlice);
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
@@ -112,12 +117,33 @@ const RequisitionList = () => {
         }
     }
 
+    const getRejectReasonionHandle = async () => {
+        try {
+            setLoading(true);
+            const request: any = await getRejectReasonionApi();
+            const response = await request.json();
+
+            if (request.status === 200) {
+                dispatch(getRejectReason(response.getData));
+            } else {
+                show("info", "Sorry!", response.message);
+            }
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        } finally {
+            setLoading(false);
+        }
+    }
+
     useEffect(() => {
         if (isFetchRequisition === false) {
             getRequisitionHandle();
         }
         if (isFetchLocation === false) {
             getLocationionHandle();
+        }
+        if (isFetchRejectReasonSlice === false) {
+            getRejectReasonionHandle();
         }
     }, []);
 
@@ -294,9 +320,12 @@ const RequisitionList = () => {
                                                 value={reason}
                                                 onChange={(e) => setReason(e.target.value)}
                                             >
-                                                <option value="Select pickup location 33">Select pickup location</option>
-                                                <option value="Select pickup location 22">Select pickup location</option>
-                                                <option value="Select pickup location 11">Select pickup location</option>
+                                                <option value="">Select rejection reason</option>
+                                                {
+                                                    rejectreason.map((reason: any) => (
+                                                        <option key={reason._id} value={reason.name}>{reason.name}</option>
+                                                    ))
+                                                }
                                             </select>
                                         </div>
                                     </div>
