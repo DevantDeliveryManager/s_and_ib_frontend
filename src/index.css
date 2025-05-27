@@ -33,7 +33,7 @@ body{
 
   .tablerexquisitform td {
     border: 1px solid #000;
-    padding: 8px;
+    padding: 9px;
     font-size: 14px;
   }
   .fnwei{
@@ -50,9 +50,12 @@ body{
     line-height: 8px; */
     font-weight: 600;
     font-size: 14px;
-    line-height: 13px;
-    margin-bottom: 9px;
+    /* line-height: 13px; */
+    margin-bottom: 10px;
   }
+  /* .mttopsignature{
+    margin-top: 28px;
+  } */
   .logoimg{
     display:flex;
     margin-left:38%;

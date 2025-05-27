@@ -158,10 +158,10 @@ const ViewRequisition = () => {
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td colSpan={4} > <p className='fnwei1'>Shipping Acknowledgment :</p>
-                                                        <p className='newbold mrtopq'>Name: <span>{requisition?.delhiveryBy}</span></p>
-                                                        <p className='newbold'>Date: <span>{formatDatePlain(requisition?.delhiveryDate)}</span></p>
-                                                        <p className='newbold'>Signature:</p>
+                                                    <td colSpan={4} > <p className='fnwei1'>Delivery By</p>
+                                                        <p className='newbold'>Name: <span>{requisition?.delhiveryBy}</span></p>
+                                                        <p className='newbold mrtopq'>Date: <span>{formatDatePlain(requisition?.delhiveryDate)}</span></p>
+                                                        <p className='newbold mttopsignature'>Stamp & Signature: </p>
                                                         {/* <p className='newbold'>Stamp</p> */}
                                                     </td>
 
@@ -175,17 +175,17 @@ const ViewRequisition = () => {
                                                 </tr> */}
                                                 <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Received By</p>
-                                                        <p className='newbold mrtopq'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
                                                         <p className='newbold'>Name: <span>{requisition?.receiverName}</span></p>
-                                                        <p className='newbold'>Signature</p>
+                                                        <p className='newbold mrtopq'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
+                                                        <p className='newbold mttopsignature'>Stamp & Signature: </p>
 
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Custodian </p>
-                                                        <p className='newbold mrtopq'>Date: <span></span></p>
-                                                        <p className='newbold'>Name: <span></span></p>
-                                                        <p className='newbold'>Signature</p>
+                                                        <p className='newbold'>Date: <span></span></p>
+                                                        <p className='newbold mrtopq'>Name: <span></span></p>
+                                                        <p className='newbold mttopsignature'>Stamp & Signature: </p>
 
                                                     </td>
                                                 </tr>
@@ -322,10 +322,10 @@ const ViewRequisition = () => {
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td colSpan={4} > <p className='fnwei1'>Shipping Acknowledgment :</p>
-                                                        <p className='newbold mrtopq'>Name: <span>{requisition?.delhiveryBy}</span></p>
-                                                        <p className='newbold'>Date: <span>{formatDatePlain(requisition?.delhiveryDate)}</span></p>
-                                                        <p className='newbold'>Signature:</p>
+                                                    <td colSpan={4} > <p className='fnwei1'>Delivery By</p>
+                                                        <p className='newbold'>Name: <span>{requisition?.delhiveryBy}</span></p>
+                                                        <p className='newbold mrtopq'>Date: <span>{formatDatePlain(requisition?.delhiveryDate)}</span></p>
+                                                        <p className='newbold'>Stamp & Signature: </p>
                                                         {/* <p className='newbold'>Stamp</p> */}
                                                     </td>
 
@@ -339,17 +339,17 @@ const ViewRequisition = () => {
                                                 </tr> */}
                                                 <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Received By</p>
-                                                        <p className='newbold mrtopq'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
                                                         <p className='newbold'>Name: <span>{requisition?.receiverName}</span></p>
-                                                        <p className='newbold'>Signature</p>
+                                                        <p className='newbold mrtopq'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
+                                                        <p className='newbold'>Stamp & Signature: </p>
 
                                                     </td>
                                                 </tr>
                                                 <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Custodian </p>
-                                                        <p className='newbold mrtopq'>Date: <span></span></p>
-                                                        <p className='newbold'>Name: <span></span></p>
-                                                        <p className='newbold'>Signature</p>
+                                                        <p className='newbold'>Date: <span></span></p>
+                                                        <p className='newbold mrtopq'>Name: <span></span></p>
+                                                        <p className='newbold'>Stamp & Signature: </p>
 
                                                     </td>
                                                 </tr>

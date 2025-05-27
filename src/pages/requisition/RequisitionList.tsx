@@ -365,7 +365,7 @@ const RequisitionList = () => {
 
                         </div>
 
-                        <button className="btn btn-danger mr-2" onClick={() => setVisible(false)}>Cancel</button>
+                        <button className="btn btn-danger mr-2" onClick={() => { setVisible(false); setId(null); setReason(null); setRemarks(null); setAgreed(null); setStatus(null) }}>Cancel</button>
                         <button className="btn btn-success" onClick={updateRequisitionApproveStatusHandle}>Submit</button>
                     </Dialog>
                 </>

@@ -962,7 +962,7 @@ const CreateRequisition = () => {
 
 
             <Dialog header='Update Delivery partner' visible={visible} onHide={() => { if (!visible) return; setVisible(false); }}
-                style={{ width: '85vw', height: '90vh' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={true}>
+                style={{ width: '80vw', height: 'auto' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={true}>
                 <hr />
                 <div className="container">
                     <div className="flex flex-column gap-3" style={{ height: '50vh' }}>
