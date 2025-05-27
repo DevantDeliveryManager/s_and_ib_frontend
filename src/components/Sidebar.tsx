@@ -98,7 +98,7 @@ const Sidebar = (props: any) => {
                                             ) : null
                                         }
                                         {
-                                            checkPermission('delivery_route') ? (
+                                            checkPermission('reject_reason') ? (
                                                 <li className="nav-item d-none d-lg-block">
                                                     <NavLink
                                                         to={'/rejectreason'}

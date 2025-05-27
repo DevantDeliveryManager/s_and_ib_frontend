@@ -52,10 +52,9 @@ const Layout = () => {
                                         </a>
                                         . All rights reserved.
                                     </span>
-                                    <span className="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">
+                                    {/* <span className="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">
                                         Design & Develop by <a href="https://devantitsolutions.com" target='_blank'><b> Devant </b></a>
-                                        <i className="far fa-heart text-danger" />
-                                    </span>
+                                    </span> */}
                                 </div>
                             </footer>
                         </div>

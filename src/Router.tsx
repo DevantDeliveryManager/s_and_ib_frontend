@@ -55,6 +55,8 @@ const Router = () => {
                     {/* MASTER ENTRY */}
                     <Route path='location' element={checkPermission('location') ? <Location /> : <AccessDenied />} />
                     <Route path='routeEntry' element={checkPermission('delivery_route') ? <RouteEntry /> : <AccessDenied />} />
+                    <Route path='rejectreason' element={checkPermission('reject_reason') ? <RejectReason /> : <AccessDenied />} />
+
 
                     {/* EMPLOYEE OR USER */}
                     <Route path='basicuser' element={checkPermission('besic_user') ? <BasicUser /> : <AccessDenied />} />
@@ -70,7 +72,6 @@ const Router = () => {
                     <Route path='loginLogs' element={checkPermission('login_report') ? <LoginLogs /> : <AccessDenied />} />
                     <Route path='requisitionAuditLog' element={checkPermission('requisition_log_report') ? <RequisitionAuditLog /> : <AccessDenied />} />
                     <Route path='activelog' element={checkPermission('activity_log') ? <AuditLogTable /> : <AccessDenied />} />
-                    <Route path='rejectreason' element={ <RejectReason />} />
                 </Route>
 
 
