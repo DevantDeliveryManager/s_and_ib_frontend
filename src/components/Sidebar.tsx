@@ -312,7 +312,6 @@ const Sidebar = (props: any) => {
                                                 </li>
                                             ) : null
                                         }
-
                                         {
                                             checkPermission('permission') ? (
                                                 <li className="nav-item">
@@ -328,7 +327,6 @@ const Sidebar = (props: any) => {
                             </li>
                         ) : null
                     }
-
                 </ul>
             </nav >
         </>
