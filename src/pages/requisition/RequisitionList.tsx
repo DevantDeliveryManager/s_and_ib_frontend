@@ -80,7 +80,7 @@ const RequisitionList = () => {
             setLoading(true);
             const request: any = await getLocationionApi();
             const response = await request.json();
-            console.log('api response is', response);
+            
             if (request.status === 200) {
                 dispatch(getLocation(response.getData));
             } else {
