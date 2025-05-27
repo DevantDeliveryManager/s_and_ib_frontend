@@ -9,7 +9,7 @@ import PayrollHeadSlice from "./slices/HR/PayrollHeadSlice.ts";
 import LocationSlice from './slices/Location.ts'
 import RouteSlice from './slices/RouteSlice.ts'
 import RequisitionSlice from './slices/RequisitionSlice.ts'
-
+import RejectReasonSlice from "./slices/RejectReason.ts";
 
 const store = configureStore({
     reducer: {
@@ -22,7 +22,9 @@ const store = configureStore({
         PayrollHeadSlice,
         LocationSlice,
         RouteSlice,
-        RequisitionSlice
+        RequisitionSlice,
+        RejectReasonSlice
+
     }
 })
 
