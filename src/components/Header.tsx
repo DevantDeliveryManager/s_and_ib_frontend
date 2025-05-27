@@ -53,6 +53,7 @@ const Header = () => {
                     <NavLink className="navbar-brand brand-logo" to={"/"}>
                         {/* <img src="/assets/images/logo.png" alt="logo" /> */}
                         <img src="./assets/images/sib-logo-2023-min.webp" alt="image" />
+                        <img src="./assets/images/pcchandrajewel.png" alt="image"></img>
                     </NavLink>
                     <a className="navbar-brand brand-logo-mini" href=" ">
                         <img src="./assets/images/sib-logo-2023-min.webp" alt="logo" />
