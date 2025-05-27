@@ -5,6 +5,7 @@ import Loading from "../../components/Loading";
 import { useToast } from "../../hooks/useToast";
 import { getAuditLogApi } from "../../apis/AuditLog";
 import useDateFormat from "../../hooks/useDateFormat";
+import { getActiveLogsReportApi } from "../../apis/report"
 
 const TransactionReport = () => {
   const [loading, setLoading] = useState(false);
@@ -24,7 +25,6 @@ const TransactionReport = () => {
         setLogs(response.getData || []);
       } catch (error) {
         console.error('Error fetching audit logs:', error);
-
       } finally {
         setLoading(false);
       }
@@ -33,17 +33,38 @@ const TransactionReport = () => {
     fetchLogs();
   }, []);
 
-  // Filter logs only if both dates are selected
+  const getOrdersHandle = async () => {
+    try {
+      setLoading(true);
+      const request: any = await getActiveLogsReportApi(startDate, endDate);
+      const response = await request.json();
+      if (request.status === 200) {
+        setLogs(response.getData || []);
+      } else {
+        show("info", "Sorry!", response.message);
+      }
+    } catch (error: any) {
+      show("error", "Sorry!", error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const filteredLogs =
     startDate && endDate
       ? logs.filter(log => {
-        const logDate = new Date(log.createdAt);
-        const start = new Date(startDate);
-        const end = new Date(endDate);
-        // Include logs from start to end date inclusive
-        return logDate >= start && logDate <= end;
-      })
+          const logDate = new Date(log.createdAt);
+          const start = new Date(startDate);
+          const end = new Date(endDate);
+          return logDate >= start && logDate <= end;
+        })
       : [];
+
+  useEffect(() => {
+    if (startDate && endDate) {
+      getOrdersHandle();
+    }
+  }, [startDate, endDate]);
 
   return (
     <>
@@ -54,9 +75,7 @@ const TransactionReport = () => {
       ) : (
         <>
           <div className="page-header">
-            <h3 className="page-title">
-              Activity Log Report
-            </h3>
+            <h3 className="page-title">Activity Log Report</h3>
             <nav aria-label="breadcrumb">
               <ol className="breadcrumb">
                 <li className="breadcrumb-item"><a href="#">Dashboard</a></li>
@@ -71,10 +90,10 @@ const TransactionReport = () => {
                 <div className="card-body">
 
                   {/* Date Filters */}
-                  <div className="row mb-4">
+                  <div className="row">
                     <div className="col-md-6">
                       <div className="form-group">
-                        <label>From Date</label>
+                        <label htmlFor="exampleInputName1">From Date</label>
                         <input
                           type="date"
                           className="form-control"
@@ -85,7 +104,7 @@ const TransactionReport = () => {
                     </div>
                     <div className="col-md-6">
                       <div className="form-group">
-                        <label>To Date</label>
+                        <label htmlFor="exampleInputName1">To Date</label>
                         <input
                           type="date"
                           className="form-control"
