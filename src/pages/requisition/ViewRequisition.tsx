@@ -27,6 +27,7 @@ const ViewRequisition = () => {
     const { toast, show } = useToast();
     const { formatDatePlain } = useDateFormat();
 
+
     const printRequisitionHandle = async () => {
         try {
             setLoading(true);
@@ -89,6 +90,7 @@ const ViewRequisition = () => {
         },
     });
 
+    
     return (
         <>
             <ConfirmDialog />
@@ -164,13 +166,13 @@ const ViewRequisition = () => {
                                                     </td>
 
                                                 </tr>
-                                                <tr>
+                                                {/* <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Delivery By </p>
                                                         <p className='newbold mrtopq'>Date: </p>
                                                         <p className='newbold'>Name:</p>
                                                         <p className='newbold'>Signature</p>
                                                     </td>
-                                                </tr>
+                                                </tr> */}
                                                 <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Received By</p>
                                                         <p className='newbold mrtopq'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
@@ -180,7 +182,7 @@ const ViewRequisition = () => {
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td colSpan={4}><p className='fnwei1'>Cust S&IB </p>
+                                                    <td colSpan={4}><p className='fnwei1'>Custodian </p>
                                                         <p className='newbold mrtopq'>Date: <span></span></p>
                                                         <p className='newbold'>Name: <span></span></p>
                                                         <p className='newbold'>Signature</p>
@@ -275,7 +277,6 @@ const ViewRequisition = () => {
                                             </table>
                                         </div>
                                     </div>
-
                                 </div>
 
                                 <div className='tablerexquisitform nh'>
@@ -329,13 +330,13 @@ const ViewRequisition = () => {
                                                     </td>
 
                                                 </tr>
-                                                <tr>
+                                                {/* <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Delivery By </p>
                                                         <p className='newbold mrtopq'>Date: </p>
                                                         <p className='newbold'>Name:</p>
                                                         <p className='newbold'>Signature</p>
                                                     </td>
-                                                </tr>
+                                                </tr> */}
                                                 <tr>
                                                     <td colSpan={4}><p className='fnwei1'>Received By</p>
                                                         <p className='newbold mrtopq'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
@@ -345,7 +346,7 @@ const ViewRequisition = () => {
                                                     </td>
                                                 </tr>
                                                 <tr>
-                                                    <td colSpan={4}><p className='fnwei1'>Cust S&IB </p>
+                                                    <td colSpan={4}><p className='fnwei1'>Custodian </p>
                                                         <p className='newbold mrtopq'>Date: <span></span></p>
                                                         <p className='newbold'>Name: <span></span></p>
                                                         <p className='newbold'>Signature</p>
