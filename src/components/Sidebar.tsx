@@ -97,6 +97,19 @@ const Sidebar = (props: any) => {
                                                 </li>
                                             ) : null
                                         }
+                                        {
+                                            checkPermission('delivery_route') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink
+                                                        to={'/rejectreason'}
+                                                        className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+                                                    >
+                                                        <i className="fa-solid fa-ban sub-menu-icon" /> Reject Reasons
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+
                                     </ul>
                                 </div>
                             </li>
