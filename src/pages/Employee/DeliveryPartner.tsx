@@ -399,7 +399,7 @@ const DeliveryPartner = () => {
                                                             <label htmlFor="locationSelect">Location <span className="text-danger">*</span></label>
                                                             <select
 
-                                                                className={`form-control ${formError.location ? 'is-invalid' : ''}`}
+                                                                className={`form-control form-control-lg ${formError.location ? 'is-invalid' : ''}`}
                                                                 id="locationSelect"
                                                                 name="location"
                                                                 value={formData?.location || ""}

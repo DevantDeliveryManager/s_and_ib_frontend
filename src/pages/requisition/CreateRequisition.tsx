@@ -83,13 +83,13 @@ const CreateRequisition = () => {
   };
 
   // =========== FORM VALIDATION ============
-  const validateField = (name: String, value: String | any[]): boolean => {
+  const validateField = (name: String, value: any): boolean => {
     switch (name) {
       case "products":
         return value.length > 0;
 
       case "routeList":
-        return value.length > 0;
+        return true;
 
       case "othersInfo":
         return value.length > 0 && value.length < 250;
@@ -97,9 +97,15 @@ const CreateRequisition = () => {
       case "additionalInfo":
         return value.length > 0 && value.length < 250;
 
+      case "totalValue":
+        return value > 0;
+
+      case "netWeight":
+        return value > 0;
+
       default:
         // @ts-ignore
-        return value.trim().length > 0;
+        return value.length > 0;
     }
   };
 
@@ -117,8 +123,6 @@ const CreateRequisition = () => {
       show("warn", "Warning!", "At least one product is required");
       return;
     }
-
-
 
     const updatedProducts = [...products];
     updatedProducts.splice(index, 1);
@@ -294,11 +298,14 @@ const CreateRequisition = () => {
   }, [routeList])
 
   useEffect(() => {
+    const totalValue = products.reduce((acc: number, product: any) => acc + (product.totalValue ? parseFloat(product.totalValue) : 0), 0);
+    const netWeight = products.reduce((acc: number, product: any) => acc + (product.quantity ? parseFloat(product.quantity) : 0), 0)
+
     setFormData((prevData) => ({
       ...prevData,
       products: products,
-      totalValue: products.reduce((acc: number, product: any) => acc + (product.totalValue ? parseFloat(product.totalValue) : 0), 0),
-      netWeight: products.reduce((acc: number, product: any) => acc + (product.quantity ? parseFloat(product.quantity) : 0), 0)
+      totalValue: totalValue,
+      netWeight: netWeight
     }));
   }, [products])
 
@@ -949,6 +956,7 @@ const CreateRequisition = () => {
                               placeholder="eg. 1500.00"
                               value={formData.totalValue}
                               onChange={(e) => handleChange(e)}
+                              readOnly={true}
                             />
                             {formError.totalValue && (
                               <p className="text-danger float-right mr-1">
@@ -1020,6 +1028,7 @@ const CreateRequisition = () => {
                               placeholder="eg. 500  "
                               value={formData.netWeight}
                               onChange={(e) => handleChange(e)}
+                              readOnly={true}
                             />
                             {formError.netWeight && (
                               <p className="text-danger float-right mr-1">
