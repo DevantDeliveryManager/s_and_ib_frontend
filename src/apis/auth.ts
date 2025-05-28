@@ -140,7 +140,7 @@ const getNotificationByUserApi = async () => {
         credentials: 'include',
     };
 
-    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getNotificationByUser`, options);
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getNotification`, options);
     return request;
 }
 

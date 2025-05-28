@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router";
-import { logoutUserApi } from "../apis/auth";
+import { getNotificationByUserApi, logoutUserApi } from "../apis/auth";
 import { useDispatch } from "react-redux";
 import { logOutUser } from "../redux/slices/AuthSlice";
 import { useToast } from "../hooks/useToast";
@@ -33,8 +33,24 @@ const Header = () => {
         }
     }
 
+    const getNotification = async () => {
+        try {
+            const request: any = await getNotificationByUserApi();
+            const response = await request.json();
+            if (request.status === 200) {
+                setNotifications(response.getData);
+            } else {
+                show("info", "Sorry!", response.message);
+            }
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        }
+    }
+
     useEffect(() => {
         setNotifications([]);
+        getNotification();
+
         // socket.on("notifications", (data) => {
         //     setNotifications((pre: any) => ([...data.notifications, ...pre]));
         // });
@@ -137,7 +153,7 @@ const Header = () => {
                             >
                                 <i className="fas fa-bell mx-0" />
                                 {
-                                    notifications.filter((x: any) => x.status == 'unseen').length >= 1 ? (<span className="count">{notifications.filter((x: any) => x.status == 'unseen').length}</span>) : null
+                                    notifications?.filter((x: any) => x.status == 'unseen').length >= 1 ? (<span className="count">{notifications?.filter((x: any) => x.status == 'unseen').length}</span>) : null
                                 }
                             </a>
                             <div
@@ -146,7 +162,7 @@ const Header = () => {
                             >
                                 <a className="dropdown-item">
                                     <p className="mb-0 font-weight-normal float-left">
-                                        You have {notifications.filter((x: any) => x.status == 'unseen').length} Unread notifications
+                                        You have {notifications?.filter((x: any) => x.status == 'unseen').length} Unread notifications
                                     </p>
                                     <button className="badge badge-pill badge-warning float-right">
                                         View all
@@ -155,7 +171,7 @@ const Header = () => {
 
                                 <div style={{ height: '525px', overflowY: 'auto' }}>
                                     {
-                                        notifications.map((x: any) => (
+                                        notifications?.map((x: any) => (
                                             <div key={x._id}>
                                                 <div className="dropdown-divider" />
                                                 <a className={x.status == 'unseen' ? "dropdown-item preview-item bg-secondary" : "dropdown-item preview-item"}>
