@@ -102,9 +102,9 @@ const ViewRequisition = () => {
       ) : (
         <div>
           {checkPermission("print_consignment") &&
-            requisition.approveStatus === "Approved" ? (
+          requisition.approveStatus === "Approved" ? (
             checkPermission("no_limit_print_consignment") ||
-              requisition.printCount < 2 ? (
+            requisition.printCount < 2 ? (
               <div className="d-flex justify-content-end">
                 <button
                   className="btn btn-success mb-4"
@@ -143,7 +143,7 @@ const ViewRequisition = () => {
                         <td colSpan={2} className="fnwei">
                           Bill No: <span>{requisition?.billNo}</span>
                         </td>
-                        <td colSpan={2} className="fnwei">
+                        <td colSpan={3} className="fnwei">
                           Unique No:<span> {requisition?.uniqueNo}</span>
                         </td>
                       </tr>
@@ -153,17 +153,66 @@ const ViewRequisition = () => {
                           <span> {requisition?.originFrom?.name}</span>
                         </td>
                         <td className="fnwei">Product Ref No</td>
-                        <td colSpan={2}>
+                        <td>
                           <span>{requisition?.productRefNo}</span>
+                        </td>
+                        <td className="fnwei">Insurance Details:</td>
+                        <td>
+                          <span>{requisition?.insuranceDetail}</span>
                         </td>
                       </tr>
                       <tr>
                         <td className="fnwei">Product Description</td>
-                        <td colSpan={2}>
+                        <td colSpan={3}>
                           <span>{requisition?.productDescription}</span>
                         </td>
                       </tr>
                       <tr>
+                        <td className="fnwei newheighttd" rowSpan={5} colSpan={2} >
+                          SHIPPED TO:{" "}
+                          <span>{requisition?.shippedTo?.name}</span>
+                        </td>
+                      </tr>
+
+                      <tr>
+                        <td className="fnwei">Product</td>
+                        <td className="fnwei">Unit</td>
+                        <td className="fnwei">Total Value</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <span>Gold</span>
+                        </td>
+                        <td>
+                          <span>1</span>
+                        </td>
+                        <td>
+                          <span>5000</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <span>Gold</span>
+                        </td>
+                        <td>
+                          <span>1</span>
+                        </td>
+                        <td>
+                          <span>5000</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <span>Gold</span>
+                        </td>
+                        <td>
+                          <span>1</span>
+                        </td>
+                        <td>
+                          <span>5000</span>
+                        </td>
+                      </tr>
+                      {/* <tr>
                         <td className="fnwei">
                           SHIPPED TO:{" "}
                           <span>{requisition?.shippedTo?.name}</span>
@@ -180,9 +229,9 @@ const ViewRequisition = () => {
                             <span>{requisition?.insuranceDetail}</span>
                           </p>
                         </td>
-                      </tr>
+                      </tr> */}
                       <tr>
-                        <td colSpan={4}>
+                        <td colSpan={5}>
                           {" "}
                           <p className="fnwei1">Delivery By</p>
                           <p className="newbold">
@@ -201,7 +250,7 @@ const ViewRequisition = () => {
                         </td>
                       </tr>
                       <tr>
-                        <td colSpan={4}>
+                        <td colSpan={5}>
                           <p className="fnwei1">Received By</p>
                           <p className="newbold">
                             Name: <span>{requisition?.receiverName}</span>
@@ -218,7 +267,7 @@ const ViewRequisition = () => {
                         </td>
                       </tr>
                       <tr>
-                        <td colSpan={4}>
+                        <td colSpan={5}>
                           <p className="fnwei1">Custodian </p>
                           <p className="newbold">
                             Date: <span></span>
@@ -331,11 +380,17 @@ const ViewRequisition = () => {
                       </tr>
                       <tr>
                         <td className="fnwei">Others Type</td>
-                        <td> <span> {requisition?.othersInfo} </span></td>
+                        <td>
+                          {" "}
+                          <span> {requisition?.othersInfo} </span>
+                        </td>
                       </tr>
                       <tr>
                         <td className="fnwei">Additional Information</td>
-                        <td> <span>{requisition?.additionalInfo} </span></td>
+                        <td>
+                          {" "}
+                          <span>{requisition?.additionalInfo} </span>
+                        </td>
                       </tr>
                     </table>
                   </div>
