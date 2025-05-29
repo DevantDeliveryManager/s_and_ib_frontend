@@ -27,11 +27,11 @@ const loginApi = async (email: string, password: string) => {
     }
 }
 
- const ForgetPasswordApi = async (email: string,) => {
+const ForgetPasswordApi = async (email: string,) => {
     try {
         const bodydata = {
             email: email,
-             
+
         }
 
         const options: RequestInit = {
@@ -47,7 +47,7 @@ const loginApi = async (email: string, password: string) => {
 
         return request;
     } catch (error) {
-         
+
     }
 }
 
@@ -144,6 +144,19 @@ const getNotificationByUserApi = async () => {
     return request;
 }
 
+const showNotificationApi = async () => {
+    const options: object = {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/showNotification`, options);
+    return request;
+}
+
 const updateNotificationSeenApi = async (formdata: any) => {
     const options: object = {
         method: 'POST',
@@ -158,4 +171,4 @@ const updateNotificationSeenApi = async (formdata: any) => {
     return request;
 }
 
-export { loginApi, logoutUserApi, getLoggedIdUserApi, getCustomerByPhoneApi, getNotificationByUserApi, updateNotificationSeenApi,ForgetPasswordApi,RestPasswordApi}
+export { loginApi, logoutUserApi, getLoggedIdUserApi, getCustomerByPhoneApi, getNotificationByUserApi, updateNotificationSeenApi, ForgetPasswordApi, RestPasswordApi, showNotificationApi }
