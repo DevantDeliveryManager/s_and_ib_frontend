@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router";
-import { getNotificationByUserApi, logoutUserApi } from "../apis/auth";
+import { getNotificationByUserApi, logoutUserApi, showNotificationApi } from "../apis/auth";
 import { useDispatch } from "react-redux";
 import { logOutUser } from "../redux/slices/AuthSlice";
 import { useToast } from "../hooks/useToast";
@@ -47,6 +47,19 @@ const Header = () => {
         }
     }
 
+    const showNotification = async () => {
+        try {
+            const response: any = await showNotificationApi();
+            if (response.status === 200) {
+                window.location.reload();
+            } else {
+                show("error", "Error", response.message);
+            }
+        } catch (error: any) {
+            console.log(error);
+            show("error", "Error", error.message);
+        }
+    }
     useEffect(() => {
         setNotifications([]);
         getNotification();
@@ -164,8 +177,8 @@ const Header = () => {
                                     <p className="mb-0 font-weight-normal float-left">
                                         You have {notifications?.filter((x: any) => x.status == 'unseen').length} Unread notifications
                                     </p>
-                                    <button className="badge badge-pill badge-warning float-right">
-                                        View all
+                                    <button className="badge badge-pill badge-warning float-right" onClick={showNotification}>
+                                        Mark as read
                                     </button>
                                 </a>
 

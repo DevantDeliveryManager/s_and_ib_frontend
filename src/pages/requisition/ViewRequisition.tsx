@@ -15,6 +15,7 @@ import { useReactToPrint } from "react-to-print";
 import { FaPrint } from "react-icons/fa6";
 import usePermissionCheck from "../../hooks/usePermissionCheck";
 
+
 const ViewRequisition = () => {
   const [loading, setLoading] = useState(false);
   const [requisition, setRequisition] = useState<any>({});
@@ -101,9 +102,9 @@ const ViewRequisition = () => {
       ) : (
         <div>
           {checkPermission("print_consignment") &&
-          requisition.approveStatus === "Approved" ? (
+            requisition.approveStatus === "Approved" ? (
             checkPermission("no_limit_print_consignment") ||
-            requisition.printCount < 2 ? (
+              requisition.printCount < 2 ? (
               <div className="d-flex justify-content-end">
                 <button
                   className="btn btn-success mb-4"
@@ -199,13 +200,6 @@ const ViewRequisition = () => {
                           {/* <p className='newbold'>Stamp</p> */}
                         </td>
                       </tr>
-                      {/* <tr>
-                                                    <td colSpan={4}><p className='fnwei1'>Delivery By </p>
-                                                        <p className='newbold mrtopq'>Date: </p>
-                                                        <p className='newbold'>Name:</p>
-                                                        <p className='newbold'>Signature</p>
-                                                    </td>
-                                                </tr> */}
                       <tr>
                         <td colSpan={4}>
                           <p className="fnwei1">Received By</p>
@@ -237,23 +231,6 @@ const ViewRequisition = () => {
                           </p>
                         </td>
                       </tr>
-                      {/* <tr>
-                                                    <td colSpan={2}><p className='fnwei1'>Received By</p>
-                                                        <p className='newbold'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
-                                                        <p className='newbold'>Name: <span>{requisition?.receiverName}</span></p>
-                                                        <p className='newbold signt'>Signature</p>
-
-                                                    </td>
-                                                    <td colSpan={2}><p className='fnwei1'>Delivery By </p>
-                                                        <p className='newbold'>Date: </p>
-                                                        <p className='newbold'>Name: </p>
-                                                        <p className='newbold signt'>Signature</p>
-                                                    </td>
-                                                </tr> */}
-                      {/* <tr>
-                                                    <td colSpan={2}> <p className='newbold stamp1' >Stamp</p></td>
-                                                    <td colSpan={2}><p className='newbold stamp1' >Stamp</p></td>
-                                                </tr> */}
                     </table>
                   </div>
                   <div className="n1">
@@ -441,13 +418,6 @@ const ViewRequisition = () => {
                           {/* <p className='newbold'>Stamp</p> */}
                         </td>
                       </tr>
-                      {/* <tr>
-                                                    <td colSpan={4}><p className='fnwei1'>Delivery By </p>
-                                                        <p className='newbold mrtopq'>Date: </p>
-                                                        <p className='newbold'>Name:</p>
-                                                        <p className='newbold'>Signature</p>
-                                                    </td>
-                                                </tr> */}
                       <tr>
                         <td colSpan={4}>
                           <p className="fnwei1">Received By</p>
@@ -475,23 +445,6 @@ const ViewRequisition = () => {
                           <p className="newbold">Stamp & Signature: </p>
                         </td>
                       </tr>
-                      {/* <tr>
-                                                    <td colSpan={2}><p className='fnwei1'>Received By</p>
-                                                        <p className='newbold'>Date: <span>{formatDatePlain(requisition?.receivedDate)}</span></p>
-                                                        <p className='newbold'>Name: <span>{requisition?.receiverName}</span></p>
-                                                        <p className='newbold signt'>Signature</p>
-
-                                                    </td>
-                                                    <td colSpan={2}><p className='fnwei1'>Delivery By </p>
-                                                        <p className='newbold'>Date: </p>
-                                                        <p className='newbold'>Name: </p>
-                                                        <p className='newbold signt'>Signature</p>
-                                                    </td>
-                                                </tr> */}
-                      {/* <tr>
-                                                    <td colSpan={2}> <p className='newbold stamp1' >Stamp</p></td>
-                                                    <td colSpan={2}><p className='newbold stamp1' >Stamp</p></td>
-                                                </tr> */}
                     </table>
                   </div>
                   <div className="n1">
