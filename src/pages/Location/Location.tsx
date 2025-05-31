@@ -1,4 +1,4 @@
- import { DataTable } from 'primereact/datatable';
+import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 import { useToast } from '../../hooks/useToast';
 import { useEffect, useState } from 'react';
@@ -13,7 +13,7 @@ import { FaPenToSquare } from "react-icons/fa6";
 const Location = () => {
     const [loading, setLoading] = useState(false);
     const [id, setId] = useState(null);
-    const [formData, setFormdata] = useState({ name: "", address: "" ,lat:"",long:""});
+    const [formData, setFormdata] = useState({ name: "", address: "", lat: "", long: "" });
 
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
 
@@ -29,16 +29,15 @@ const Location = () => {
     }
 
     const saveLocationHandle = async () => {
-        const emptyFields:any= [];
+        const emptyFields: any = [];
         if (!formData.name) emptyFields.push("Name");
         if (!formData.address) {
             emptyFields.push("Address");
         }
-      if (emptyFields.length > 0) {
+        if (emptyFields.length > 0) {
             show("error", "Validation Failed", `Please fill in the required fields: ${emptyFields.join(", ")}`);
             return;
         }
-
 
         try {
             setLoading(true);
@@ -58,12 +57,12 @@ const Location = () => {
         }
     }
     const updateLocationHandle = async () => {
-        const emptyFields:any= [];
+        const emptyFields: any = [];
         if (!formData.name) emptyFields.push("Name");
         if (!formData.address) {
             emptyFields.push("Address");
         }
-      if (emptyFields.length > 0) {
+        if (emptyFields.length > 0) {
             show("error", "Validation Failed", `Please fill in the required fields: ${emptyFields.join(", ")}`);
             return;
         }
@@ -89,7 +88,7 @@ const Location = () => {
             setLoading(true);
             const request: any = await getLocationionApi();
             const response = await request.json();
- 
+
             if (request.status === 200) {
                 dispatch(getLocation(response.getData));
             } else {
@@ -104,72 +103,72 @@ const Location = () => {
 
 
 
-// const deleteLocationHandle = async (id: any) => {
-//         confirmDialog({
-//             message: 'Do you want to delete this record?',
-//             header: 'Delete Confirmation',
-//             icon: 'pi pi-info-circle',
-//             defaultFocus: 'reject',
-//             acceptClassName: 'p-button-danger',
-//             accept: async () => {
-//                 setLoading(true);
-//                 try {
-//                     const request: any = await deleteLocationApi(id);
-//                     const response = await request.json();
-//                     if (request.status === 200) {
-//                         dispatch(deleteLocation({ _id: id }));
-//                         show("success", "Done", response.message);
-//                     } else {
-//                         show("info", "Sorry!", response.message);
-//                     }
-//                 } catch (error: any) {
-//                     show("error", "Sorry!", error.message);
-//                 } finally {
-//                     setLoading(false);
-//                 }
-//             },
-//         });
-//     }
+    // const deleteLocationHandle = async (id: any) => {
+    //         confirmDialog({
+    //             message: 'Do you want to delete this record?',
+    //             header: 'Delete Confirmation',
+    //             icon: 'pi pi-info-circle',
+    //             defaultFocus: 'reject',
+    //             acceptClassName: 'p-button-danger',
+    //             accept: async () => {
+    //                 setLoading(true);
+    //                 try {
+    //                     const request: any = await deleteLocationApi(id);
+    //                     const response = await request.json();
+    //                     if (request.status === 200) {
+    //                         dispatch(deleteLocation({ _id: id }));
+    //                         show("success", "Done", response.message);
+    //                     } else {
+    //                         show("info", "Sorry!", response.message);
+    //                     }
+    //                 } catch (error: any) {
+    //                     show("error", "Sorry!", error.message);
+    //                 } finally {
+    //                     setLoading(false);
+    //                 }
+    //             },
+    //         });
+    //     }
 
     const statusUpdateEmployeeHandle = async (id: string, status: String) => {
-            confirmDialog({
-                message: 'Do you want to update staus?',
-                header: 'Delete Confirmation',
-                icon: 'pi pi-info-circle',
-                defaultFocus: 'reject',
-                acceptClassName: 'p-button-danger',
-                draggable: false,
-                accept: async () => {
-                    try {
-                        setLoading(true);
-                        const request: any = await statusUpdateLocationApi(id, status);
-                        const response = await request.json();
-                        if (request.status === 200) {
-                            dispatch(updateLocation(response.locatonData));
-                        } else {
-                            show("info", "Sorry!", response.message);
-                        }
-                    } catch (error: any) {
-                        show("error", "Sorry!", error.message);
-                    } finally {
-                        setLoading(false);
+        confirmDialog({
+            message: 'Do you want to update staus?',
+            header: 'Delete Confirmation',
+            icon: 'pi pi-info-circle',
+            defaultFocus: 'reject',
+            acceptClassName: 'p-button-danger',
+            draggable: false,
+            accept: async () => {
+                try {
+                    setLoading(true);
+                    const request: any = await statusUpdateLocationApi(id, status);
+                    const response = await request.json();
+                    if (request.status === 200) {
+                        dispatch(updateLocation(response.locatonData));
+                    } else {
+                        show("info", "Sorry!", response.message);
                     }
+                } catch (error: any) {
+                    show("error", "Sorry!", error.message);
+                } finally {
+                    setLoading(false);
                 }
-            });
-        }
+            }
+        });
+    }
     const handleEdit = (data: any) => {
         setId(data._id);
         setFormdata({
             name: data.name,
-            address:data.address,
-            lat:data.lat,
-            long:data.long
+            address: data.address,
+            lat: data.lat,
+            long: data.long
         });
     }
     const handleCancle = () => {
         setId(null);
         setFormdata({
-            name: "", address: "",lat:"",long:""
+            name: "", address: "", lat: "", long: ""
         });
     }
 
@@ -178,7 +177,7 @@ const Location = () => {
             getLocationionHandle();
             ;
         }
-       
+
     }, []);
 
 
@@ -217,17 +216,17 @@ const Location = () => {
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Address</label>
-                                            <input
-                                                type="address"
+                                            <label htmlFor="exampleInputUsername1">Full Address</label>
+                                            <textarea
                                                 className="form-control"
                                                 placeholder="Eg. About this Address"
+                                                rows={6}
                                                 name='address'
                                                 value={formData?.address}
                                                 onChange={handleChange}
                                             />
                                         </div>
-                                         <div className="form-group">
+                                        <div className="form-group">
                                             <label htmlFor="exampleInputUsername1">Lat</label>
                                             <input
                                                 type="number"
@@ -238,7 +237,7 @@ const Location = () => {
                                                 onChange={handleChange}
                                             />
                                         </div>
-                                         <div className="form-group">
+                                        <div className="form-group">
                                             <label htmlFor="exampleInputUsername1">Long</label>
                                             <input
                                                 type="number"
@@ -265,27 +264,27 @@ const Location = () => {
 
                                         <Column field="name" header="Name" style={{ width: '20%' }}></Column>
                                         <Column field="address" header="Address" style={{ width: '20%' }}></Column>
-                                         <Column field="lat" header="Lat" style={{ width: '20%' }}></Column>
-                                         <Column field="long" header="Long" style={{ width: '20%' }}></Column>
+                                        <Column field="lat" header="Lat" style={{ width: '20%' }}></Column>
+                                        <Column field="long" header="Long" style={{ width: '20%' }}></Column>
                                         <Column header="Actions" style={{ width: '20%' }} body={(rowData: any) =>
                                             <>
                                                 <FaPenToSquare style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "#392C70" }} onClick={() => handleEdit(rowData)} />
                                                 {/* <FaRegTrashCan style={{ fontSize: 20, cursor: "pointer", marginRight: "10px", color: "red"}}   onClick={() => deleteLocationHandle(rowData._id)}/> */}
                                             </>
                                         }></Column>
-                                         <Column header="Status" style={{ width: '20%' }} body={(row) => (<>
-                                                                    {
-                                                                        <div className="btn-group">
-                                                                            {
-                                                                                row.status == 'active' ? (<button type="button" className="btn btn-success" onClick={() => statusUpdateEmployeeHandle(row._id, 'inactive')}>
-                                                                                    Active
-                                                                                </button>) : row.status == 'inactive' ? (<button type="button" className="btn btn-danger" onClick={() => statusUpdateEmployeeHandle(row._id, 'active')}>
-                                                                                    Inactive
-                                                                                </button>) : 'N/A'
-                                                                            }
-                                                                        </div>
-                                                                    }
-                                         </>)}></Column>
+                                        <Column header="Status" style={{ width: '20%' }} body={(row) => (<>
+                                            {
+                                                <div className="btn-group">
+                                                    {
+                                                        row.status == 'active' ? (<button type="button" className="btn btn-success" onClick={() => statusUpdateEmployeeHandle(row._id, 'inactive')}>
+                                                            Active
+                                                        </button>) : row.status == 'inactive' ? (<button type="button" className="btn btn-danger" onClick={() => statusUpdateEmployeeHandle(row._id, 'active')}>
+                                                            Inactive
+                                                        </button>) : 'N/A'
+                                                    }
+                                                </div>
+                                            }
+                                        </>)}></Column>
                                     </DataTable>
                                 </div>
                             </div>
