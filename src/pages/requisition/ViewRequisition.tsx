@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router";
-import { getRequisitionApi, printRequisitionApi } from "../../apis/requisition";
+import { getRequisitionApi, getRequisitionByIdApi, printRequisitionApi } from "../../apis/requisition";
 import {
   getRequisition,
   updateRequisition,
@@ -20,9 +20,9 @@ const ViewRequisition = () => {
   const [loading, setLoading] = useState(false);
   const [requisition, setRequisition] = useState<any>({});
 
-  const { requisitions, isFetchRequisition } = useSelector(
-    (state: any) => state.RequisitionSlice
-  );
+  // const { requisitions, isFetchRequisition } = useSelector(
+  //   (state: any) => state.RequisitionSlice
+  // );
 
   const printComponentRef = useRef<HTMLDivElement | null>(null);
   const checkPermission = usePermissionCheck();
@@ -67,21 +67,43 @@ const ViewRequisition = () => {
     }
   };
 
+  const getRequisitionByIdHandle = async () => {
+    try {
+      setLoading(true);
+      const request: any = await getRequisitionByIdApi(requisitionId);
+      const response = await request.json();
+
+      if (request.status === 200) {
+        setRequisition(response.getData[0]);
+      } else {
+        show("info", "Sorry!", response.message);
+      }
+    } catch (error: any) {
+      show("error", "Sorry!", error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // useEffect(() => {
+  //   setRequisition(
+  //     requisitions.find((requisition: any) => requisition._id === requisitionId)
+  //   );
+  // }, [requisitionId, requisitions]);
+
   useEffect(() => {
-    setRequisition(
-      requisitions.find((requisition: any) => requisition._id === requisitionId)
-    );
-  }, [requisitionId, requisitions]);
+    getRequisitionByIdHandle();
+  }, [requisitionId]);
 
   useEffect(() => {
     console.log(requisition);
   }, [requisition]);
 
-  useEffect(() => {
-    if (isFetchRequisition === false) {
-      getRequisitionHandle();
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (isFetchRequisition === false) {
+  //     getRequisitionHandle();
+  //   }
+  // }, []);
 
   const handlePrint = useReactToPrint({
     //@ts-ignore
@@ -102,9 +124,9 @@ const ViewRequisition = () => {
       ) : (
         <div>
           {checkPermission("print_consignment") &&
-          requisition.approveStatus === "Approved" ? (
+            requisition.approveStatus === "Approved" ? (
             checkPermission("no_limit_print_consignment") ||
-            requisition.printCount < 2 ? (
+              requisition.printCount < 2 ? (
               <div className="d-flex justify-content-end">
                 <button
                   className="btn btn-success mb-4"
@@ -143,7 +165,7 @@ const ViewRequisition = () => {
                         <td colSpan={2} className="fnwei">
                           Bill No: <span>{requisition?.billNo}</span>
                         </td>
-                        <td colSpan={3} className="fnwei">
+                        <td colSpan={2} className="fnwei">
                           Unique No:<span> {requisition?.uniqueNo}</span>
                         </td>
                       </tr>
@@ -153,85 +175,36 @@ const ViewRequisition = () => {
                           <span> {requisition?.originFrom?.name}</span>
                         </td>
                         <td className="fnwei">Product Ref No</td>
-                        <td>
+                        <td colSpan={2}>
                           <span>{requisition?.productRefNo}</span>
-                        </td>
-                        <td className="fnwei">Insurance Details:</td>
-                        <td>
-                          <span>{requisition?.insuranceDetail}</span>
                         </td>
                       </tr>
                       <tr>
                         <td className="fnwei">Product Description</td>
-                        <td colSpan={3}>
+                        <td colSpan={2}>
                           <span>{requisition?.productDescription}</span>
                         </td>
                       </tr>
                       <tr>
-                        <td className="fnwei newheighttd" rowSpan={5} colSpan={2} >
-                          SHIPPED TO:{" "}
-                          <span>{requisition?.shippedTo?.name}</span>
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td className="fnwei">Product</td>
-                        <td className="fnwei">Unit</td>
-                        <td className="fnwei">Total Value</td>
-                      </tr>
-                      <tr>
-                        <td>
-                          <span>Gold</span>
-                        </td>
-                        <td>
-                          <span>1</span>
-                        </td>
-                        <td>
-                          <span>5000</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          <span>Gold</span>
-                        </td>
-                        <td>
-                          <span>1</span>
-                        </td>
-                        <td>
-                          <span>5000</span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          <span>Gold</span>
-                        </td>
-                        <td>
-                          <span>1</span>
-                        </td>
-                        <td>
-                          <span>5000</span>
-                        </td>
-                      </tr>
-                      {/* <tr>
                         <td className="fnwei">
                           SHIPPED TO:{" "}
                           <span>{requisition?.shippedTo?.name}</span>
                         </td>
                         <td colSpan={3}>
                           <p className="newbold">
-                            Value: <span>{requisition?.value}</span>
+                            Value: <span>{requisition?.products?.map((e: any) => e.productType + ', ')}</span>
                           </p>
                           <p className="newbold">
-                            Weight: <span>{requisition?.weight}</span>{" "}
+                            Weight: <span>{requisition?.products?.map((e: any) => `${e.quantity} (${e.unit}), `)}</span>{" "}
                           </p>
                           <p className="newbold">
                             Insurance Details:
                             <span>{requisition?.insuranceDetail}</span>
                           </p>
                         </td>
-                      </tr> */}
+                      </tr>
                       <tr>
-                        <td colSpan={5}>
+                        <td colSpan={4}>
                           {" "}
                           <p className="fnwei1">Delivery By</p>
                           <p className="newbold">
@@ -250,7 +223,7 @@ const ViewRequisition = () => {
                         </td>
                       </tr>
                       <tr>
-                        <td colSpan={5}>
+                        <td colSpan={4}>
                           <p className="fnwei1">Received By</p>
                           <p className="newbold">
                             Name: <span>{requisition?.receiverName}</span>
@@ -267,7 +240,7 @@ const ViewRequisition = () => {
                         </td>
                       </tr>
                       <tr>
-                        <td colSpan={5}>
+                        <td colSpan={4}>
                           <p className="fnwei1">Custodian </p>
                           <p className="newbold">
                             Date: <span></span>
@@ -380,17 +353,11 @@ const ViewRequisition = () => {
                       </tr>
                       <tr>
                         <td className="fnwei">Others Type</td>
-                        <td>
-                          {" "}
-                          <span> {requisition?.othersInfo} </span>
-                        </td>
+                        <td> <span> {requisition?.othersInfo} </span></td>
                       </tr>
                       <tr>
                         <td className="fnwei">Additional Information</td>
-                        <td>
-                          {" "}
-                          <span>{requisition?.additionalInfo} </span>
-                        </td>
+                        <td> <span>{requisition?.additionalInfo} </span></td>
                       </tr>
                     </table>
                   </div>
@@ -445,10 +412,10 @@ const ViewRequisition = () => {
                         </td>
                         <td colSpan={3}>
                           <p className="newbold">
-                            Value: <span>{requisition?.value}</span>
+                            Value: <span>{requisition?.products?.map((e: any) => e.productType + ', ')}</span>
                           </p>
                           <p className="newbold">
-                            Weight: <span>{requisition?.weight}</span>{" "}
+                            Weight: <span>{requisition?.products?.map((e: any) => `${e.quantity} (${e.unit}), `)}</span>{" "}
                           </p>
                           <p className="newbold">
                             Insurance Details:

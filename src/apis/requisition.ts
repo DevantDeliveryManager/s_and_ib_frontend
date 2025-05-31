@@ -42,7 +42,7 @@ export const getRequisitionApi = async () => {
     return request;
 }
 
-export const getRequisitionByIdApi = async (id: String) => {
+export const getRequisitionByIdApi = async (id: any) => {
     const options: object = {
         method: 'GET',
         headers: {
