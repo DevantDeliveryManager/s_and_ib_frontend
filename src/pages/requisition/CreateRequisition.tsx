@@ -28,11 +28,11 @@ const CreateRequisition = () => {
   const [products, setProducts] = useState<any>([{ productType: '', grossWeigth: '', unit: '', totalValue: '' }]);
 
   const [formData, setFormData] = useState({
-    billNo: 'f', requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', delhiveryRouteNo: '', insuranceDetail: 'S&IB', snibService: '', eWayBill: '', totalValue: '', insuredBy: 'S&IB', liabilityType: '', netWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', products: [], routeList: []
+    billNo: 'f', requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', delhiveryRouteNo: '', insuranceDetail: 'Covered by S&IB Services Private Limited', snibService: '', eWayBill: '', totalValue: 0, liabilityType: '', netWeight: 0, noOfPackages: '', othersInfo: '', additionalInfo: '', products: [], routeList: []
   });
   const [routeList, setRouteList] = useState<any>([{ deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
 
-  const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, pickupTime: false, voucherNumber: false, productDescription: false, originFrom: false, shippedTo: false, delhiveryRouteNo: false, insuranceDetail: false, snibService: false, eWayBill: false, totalValue: false, insuredBy: false, liabilityType: false, netWeight: false, noOfPackages: false, othersInfo: false, additionalInfo: false });
+  const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, pickupTime: false, voucherNumber: false, productDescription: false, originFrom: false, shippedTo: false, delhiveryRouteNo: false, insuranceDetail: false, snibService: false, eWayBill: false, totalValue: false, liabilityType: false, netWeight: false, noOfPackages: false, othersInfo: false, additionalInfo: false });
 
   const [originForm, setOriginForm] = useState<any>(null);
   const [shippedTo, setShippedTo] = useState<any>(null);
@@ -222,7 +222,7 @@ const CreateRequisition = () => {
             setRouteList([{ deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
             setFormData(
               {
-                billNo: 'f', requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', delhiveryRouteNo: '', insuranceDetail: 'S&IB', snibService: '', eWayBill: '', totalValue: '', insuredBy: 'S&IB', liabilityType: '', netWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', products: [], routeList: []
+                billNo: 'f', requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', delhiveryRouteNo: '', insuranceDetail: 'Covered by S&IB Services Private Limited', snibService: '', eWayBill: '', totalValue: 0, liabilityType: '', netWeight: 0, noOfPackages: '', othersInfo: '', additionalInfo: '', products: [], routeList: []
               }
             );
             setVisible(false);
@@ -302,7 +302,9 @@ const CreateRequisition = () => {
 
   useEffect(() => {
     const totalValue = products.reduce((acc: number, product: any) => acc + (product.totalValue ? parseFloat(product.totalValue) : 0), 0);
-    const netWeight = products.reduce((acc: number, product: any) => acc + (product.grossWeigth ? parseFloat(product.grossWeigth) : 0), 0)
+    const netWeight = products.reduce((acc: number, product: any) => {
+      return acc + (product.grossWeigth && product.unit ? (product.unit === 'Carat' ? parseInt(product.grossWeigth) / 5 : parseInt(product.grossWeigth)) : 0)
+    }, 0)
 
     setFormData((prevData) => ({
       ...prevData,
@@ -433,7 +435,7 @@ const CreateRequisition = () => {
                           </div>
                         </div>
 
-                        <div className="col-lg-3">
+                        <div className="col-lg-4">
                           <div className="form-group">
                             <label htmlFor="Product Ref No">
                               Voucher number
@@ -456,7 +458,7 @@ const CreateRequisition = () => {
                             )}
                           </div>
                         </div>
-                        <div className="col-lg-5">
+                        <div className="col-lg-4">
                           <div className="form-group">
                             <label htmlFor="Insurance Details">
                               Insurance Details
@@ -471,6 +473,7 @@ const CreateRequisition = () => {
                               placeholder="eg. Policy No: INS-12345678"
                               value={formData.insuranceDetail}
                               onChange={(e) => handleChange(e)}
+                              readOnly={true}
                             />
                             {formError.insuranceDetail && (
                               <p className="text-danger float-right mr-1">
@@ -540,9 +543,9 @@ const CreateRequisition = () => {
                                     id="Value"
                                     className={`form-control`}
                                     type="number"
-                                    placeholder="eg. 100"
+                                    placeholder="eg. 500"
                                     name="grossWeigth"
-                                    value={product.grossWeigth || ''}
+                                    value={product.grossWeigth}
                                     onChange={(e) => handleChangeProduct(e, index)}
                                   />
                                 </div>
@@ -773,48 +776,6 @@ const CreateRequisition = () => {
                               </ul>
                             </>)
                           }
-
-                          {/* <div className="form-group">
-                            <label htmlFor="Delivery By">
-                              Delivery By
-                              <span className="text-danger">*</span>
-                            </label>
-                            <input
-                              id="Delivery By"
-                              className={`form-control ${formError.delhiveryBy ? "is-invalid" : ""
-                                }`}
-                              type="text"
-                              name="delhiveryBy"
-                              placeholder="eg. John Doe"
-                              value={formData.delhiveryBy}
-                              onChange={(e) => handleChange(e)}
-                            />
-                            {formError.delhiveryBy && (
-                              <p className="text-danger float-right mr-1">
-                                Delhivery by is required
-                              </p>
-                            )}
-                          </div>
-                          <div className="form-group">
-                            <label htmlFor="Date">
-                              Date<span className="text-danger">*</span>
-                            </label>
-                            <input
-                              id="Date"
-                              className={`form-control ${formError.delhiveryDate ? "is-invalid" : ""
-                                }`}
-                              type="date"
-                              min={formData.requisitionDate}
-                              name="delhiveryDate"
-                              value={formData.delhiveryDate}
-                              onChange={(e) => handleChange(e)}
-                            />
-                            {formError.delhiveryDate && (
-                              <p className="text-danger float-right mr-1">
-                                Delhivery date is required
-                              </p>
-                            )}
-                          </div> */}
                         </div>
 
                         <div className="col-lg-6">
@@ -860,46 +821,6 @@ const CreateRequisition = () => {
                               </ul>
                             </>)
                           }
-                          {/* <div className="form-group">
-                            <label htmlFor="Name">
-                              Name<span className="text-danger">*</span>
-                            </label>
-                            <input
-                              id="Name"
-                              className={`form-control ${formError.receiverName ? "is-invalid" : ""
-                                }`}
-                              name="receiverName"
-                              type="text"
-                              placeholder="eg. John Doe"
-                              value={formData.receiverName}
-                              onChange={(e) => handleChange(e)}
-                            />
-                            {formError.receiverName && (
-                              <p className="text-danger float-right mr-1">
-                                Receiver name is required
-                              </p>
-                            )}
-                          </div>
-                          <div className="form-group">
-                            <label htmlFor="Date">
-                              Date<span className="text-danger">*</span>
-                            </label>
-                            <input
-                              id="Date"
-                              className={`form-control ${formError.receivedDate ? "is-invalid" : ""
-                                }`}
-                              min={formData.delhiveryDate}
-                              name="receivedDate"
-                              type="date"
-                              value={formData.receivedDate}
-                              onChange={(e) => handleChange(e)}
-                            />
-                            {formError.receivedDate && (
-                              <p className="text-danger float-right mr-1">
-                                Receiving date is required
-                              </p>
-                            )}
-                          </div> */}
                         </div>
                       </div>
                     </div>
@@ -911,75 +832,6 @@ const CreateRequisition = () => {
                             Additional Details
                           </h3>
                         </div>
-
-                        {/* <div className="col-lg-4">
-                          <div className="form-group">
-                            <label htmlFor="originCity">
-                              Origin City
-                              <span className="text-danger">*</span>
-                            </label>
-                            <input
-                              id="originCity"
-                              className={`form-control ${formError.originCity ? "is-invalid" : ""
-                                }`}
-                              name="originCity"
-                              type="text"
-                              placeholder="eg. Kolkata"
-                              value={formData.originCity}
-                              onChange={(e) => handleChange(e)}
-                            />
-                            {formError.originCity && (
-                              <p className="text-danger float-right mr-1">
-                                Origin city is required
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                        <div className="col-lg-4">
-                          <div className="form-group">
-                            <label htmlFor="originHub">
-                              Origin Hub<span className="text-danger">*</span>
-                            </label>
-                            <input
-                              id="originHub"
-                              className={`form-control ${formError.originHub ? "is-invalid" : ""
-                                }`}
-                              name="originHub"
-                              type="text"
-                              value={formData.originHub}
-                              placeholder="eg. Kolkata"
-                              onChange={(e) => handleChange(e)}
-                            />
-                            {formError.originHub && (
-                              <p className="text-danger float-right mr-1">
-                                Origin hub is required
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                        <div className="col-lg-4">
-                          <div className="form-group">
-                            <label htmlFor="destinationCity">
-                              Destination City
-                              <span className="text-danger">*</span>
-                            </label>
-                            <input
-                              id="destinationCity"
-                              type="text"
-                              className={`form-control ${formError.destinationCity ? "is-invalid" : ""
-                                }`}
-                              name="destinationCity"
-                              placeholder="eg. Kolkata"
-                              value={formData.destinationCity}
-                              onChange={(e) => handleChange(e)}
-                            />
-                            {formError.destinationCity && (
-                              <p className="text-danger float-right mr-1">
-                                Destination city is required
-                              </p>
-                            )}
-                          </div>
-                        </div> */}
 
                         <div className="col-lg-4">
                           <div className="form-group">
@@ -1057,31 +909,6 @@ const CreateRequisition = () => {
                           </div>
                         </div>
 
-
-                        <div className="col-lg-4">
-                          <div className="form-group">
-                            <label htmlFor="insuredBy">
-                              Insured by<span className="text-danger">*</span>
-                            </label>
-                            <input
-                              id="insuredBy"
-                              type="text"
-                              className={`form-control ${formError.insuredBy ? "is-invalid" : ""
-                                }`}
-                              name="insuredBy"
-                              placeholder="eg. ABC Insurance Co."
-                              value={formData.insuredBy}
-                              onChange={(e) => handleChange(e)}
-                              readOnly
-                            />
-                            {formError.insuredBy && (
-                              <p className="text-danger float-right mr-1">
-                                Insured by is required
-                              </p>
-                            )}
-                          </div>
-                        </div>
-
                         <div className="col-lg-4">
                           <div className="form-group">
                             <label htmlFor="liabilityType">
@@ -1105,33 +932,6 @@ const CreateRequisition = () => {
                             )}
                           </div>
                         </div>
-
-
-
-                        {/* <div className="col-lg-4">
-                          <div className="form-group">
-                            <label htmlFor="grossWeight">
-                              Cust Gross Weight (gm)
-                              <span className="text-danger">*</span>
-                            </label>
-                            <input
-                              id="grossWeight"
-                              type="number"
-                              className={`form-control ${formError.custGrossWeight ? "is-invalid" : ""
-                                }`}
-                              name="custGrossWeight"
-                              placeholder="eg. 500  "
-                              value={formData.custGrossWeight}
-                              onChange={(e) => handleChange(e)}
-                            />
-                            {formError.custGrossWeight && (
-                              <p className="text-danger float-right mr-1">
-                                Cust gross weight is required
-                              </p>
-                            )}
-                          </div>
-                        </div> */}
-
 
                         <div className="col-lg-6">
                           <div className="form-group">
@@ -1241,9 +1041,6 @@ const CreateRequisition = () => {
                           <option value={item._id}>{item.name}</option>
                         ))}
                     </select>
-                    {/* {
-                                            formError.delhiveryRouteNo && <p className="text-danger float-right mr-1">Delhivery route no. is required</p>
-                                        } */}
                   </div>
                 </div>
 
@@ -1308,9 +1105,6 @@ const CreateRequisition = () => {
                       value={item.pickupDate}
                       onChange={(e) => handleChangeRoute(e, index)}
                     />
-                    {/* {
-                                            formError.custGrossWeight && <p className="text-danger float-right mr-1">Cust gross weight is required</p>
-                                        } */}
                   </div>
                 </div>
 
@@ -1325,15 +1119,11 @@ const CreateRequisition = () => {
                       className={`form-control ${item.dropOutDate ? "is-invalid" : ""
                         }`}
                       min={item.pickupDate}
-                      max={formData.receivedDate}
                       name="dropOutDate"
                       value={item.dropOutDate}
                       onChange={(e) => handleChangeRoute(e, index)}
                       readOnly={!item.pickupDate || item.pickupDate === ""}
                     />
-                    {/* {
-                                            formError.custGrossWeight && <p className="text-danger float-right mr-1">Cust gross weight is required</p>
-                                        } */}
                   </div>
                 </div>
                 <div className="col-lg-3 mt-4">
