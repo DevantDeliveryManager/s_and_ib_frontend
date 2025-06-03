@@ -22,14 +22,17 @@ const CreateRequisition = () => {
   const [loading, setLoading] = useState(false);
   const [visible, setVisible] = useState(false);
   const [locations, setLocations] = useState<any>([]);
+  const [timeSlots, setTimeSlots] = useState<any>([]);
+  const [selectedSender, setSelectedSender] = useState<any>(null);
+  const [selectedReceiver, setSelectedReceiver] = useState<any>(null);
   const [products, setProducts] = useState<any>([{ productType: '', grossWeigth: '', unit: '', totalValue: '' }]);
 
   const [formData, setFormData] = useState({
-    billNo: 'f', requisitionDate: '', voucherNumber: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: 'S&IB', snibService: '', eWayBill: '', totalValue: '', insuredBy: 'S&IB', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', products: [], routeList: []
+    billNo: 'f', requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', delhiveryRouteNo: '', insuranceDetail: 'S&IB', snibService: '', eWayBill: '', totalValue: '', insuredBy: 'S&IB', liabilityType: '', netWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', products: [], routeList: []
   });
   const [routeList, setRouteList] = useState<any>([{ deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
 
-  const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, voucherNumber: false, productDescription: false, originFrom: false, originCity: false, originHub: false, shippedTo: false, destinationCity: false, delhiveryRouteNo: false, delhiveryDate: false, delhiveryBy: false, receiverName: false, receivedDate: false, insuranceDetail: false, snibService: false, eWayBill: false, totalValue: false, insuredBy: false, liabilityType: false, netWeight: false, custGrossWeight: false, noOfPackages: false, othersInfo: false, additionalInfo: false });
+  const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, pickupTime: false, voucherNumber: false, productDescription: false, originFrom: false, shippedTo: false, delhiveryRouteNo: false, insuranceDetail: false, snibService: false, eWayBill: false, totalValue: false, insuredBy: false, liabilityType: false, netWeight: false, noOfPackages: false, othersInfo: false, additionalInfo: false });
 
   const [originForm, setOriginForm] = useState<any>(null);
   const [shippedTo, setShippedTo] = useState<any>(null);
@@ -70,8 +73,8 @@ const CreateRequisition = () => {
     setFormData((prevData) => {
       const updatedData = { ...prevData, [name]: value };
 
-      if (name === 'requisitionDate') { updatedData.delhiveryDate = ''; updatedData.receivedDate = ''; }
-      if (name === 'delhiveryDate') updatedData.receivedDate = '';
+      // if (name === 'requisitionDate') { updatedData.delhiveryDate = ''; updatedData.receivedDate = ''; }
+      // if (name === 'delhiveryDate') updatedData.receivedDate = '';
 
       return updatedData;
     });
@@ -219,7 +222,7 @@ const CreateRequisition = () => {
             setRouteList([{ deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
             setFormData(
               {
-                billNo: '', requisitionDate: '', voucherNumber: '', productDescription: '', originFrom: '', originCity: '', originHub: '', shippedTo: '', destinationCity: '', delhiveryRouteNo: '', delhiveryDate: '', delhiveryBy: '', receiverName: '', receivedDate: '', insuranceDetail: '', snibService: '', eWayBill: '', totalValue: '', insuredBy: '', liabilityType: '', netWeight: '', custGrossWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', products: [], routeList: []
+                billNo: 'f', requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', delhiveryRouteNo: '', insuranceDetail: 'S&IB', snibService: '', eWayBill: '', totalValue: '', insuredBy: 'S&IB', liabilityType: '', netWeight: '', noOfPackages: '', othersInfo: '', additionalInfo: '', products: [], routeList: []
               }
             );
             setVisible(false);
@@ -326,6 +329,11 @@ const CreateRequisition = () => {
   }, [originForm, shippedTo])
 
   useEffect(() => {
+    console.log(formError);
+  }, [formError])
+
+
+  useEffect(() => {
     if (isFetchLocation === false) {
       getLocationionHandle();
     }
@@ -335,6 +343,15 @@ const CreateRequisition = () => {
     if (isFetchRoute === false) {
       getRouteionHandle();
     }
+
+    const slots = [];
+    for (let hour = 0; hour < 24; hour++) {
+      const start = String(hour).padStart(2, '0') + ':00';
+      const endHour = (hour + 1) % 24; // Wrap around to 00 for 23:00–00:00
+      const end = String(endHour).padStart(2, '0') + ':00';
+      slots.push(`${start} – ${end}`);
+    }
+    setTimeSlots(slots);
   }, []);
 
 
@@ -366,7 +383,7 @@ const CreateRequisition = () => {
                             Primary details
                           </h3>
                         </div>
-                        <div className="col-lg-4">
+                        <div className="col-lg-2">
                           <div className="form-group">
                             <label htmlFor="Date">
                               Consignment Date
@@ -388,82 +405,35 @@ const CreateRequisition = () => {
                             )}
                           </div>
                         </div>
-                        <div className="col-lg-4">
+                        <div className="col-lg-2">
                           <div className="form-group">
-                            <label htmlFor="Origin Form">
-                              Origin Form
+                            <label htmlFor="Date">
+                              Pickup Time
                               <span className="text-danger">*</span>
                             </label>
-                            {/* <select id="Origin Form" className={`form-control form-control-lg ${formError.originFrom ? 'is-invalid' : ''}`}
-                           name="originFrom"
-                           value={formData.originFrom}
-                           onChange={(e: any) => handleChange(e)}
-                           >
-                           <option value="">Select an origin</option>
-                           {
-                           location.map((item: any, index: number) => (
-                           <option key={index} value={item._id}>{item.name}</option>
-                           ))
-                           }
-                           </select> */}
-                            <div className="card flex justify-content-center">
-                              <Dropdown
-                                value={originForm}
-                                onChange={(e) => setOriginForm(e.value)}
-                                options={locations}
-                                optionLabel="name"
-                                placeholder="Select origin from location"
-                                filter
-                                valueTemplate={selectedCountryTemplate}
-                                itemTemplate={countryOptionTemplate}
-                                className=""
-                              />
-                            </div>
-                            {formError.originFrom && (
+                            <select
+                              id="Date"
+                              className={`form-control form-control-lg ${formError.pickupTime ? "is-invalid" : ""
+                                }`}
+                              name="pickupTime"
+                              value={formData.pickupTime}
+                              onChange={(e) => handleChange(e)}>
+                              <option value="">Select time slot</option>
+                              {timeSlots.map((slot: any, index: any) => (
+                                <option key={index} value={slot}>
+                                  {slot}
+                                </option>
+                              ))}
+                            </select>
+                            {formError.pickupTime && (
                               <p className="text-danger float-right mr-1">
-                                Origin from location is required
+                                please enter pickup time
                               </p>
                             )}
                           </div>
                         </div>
-                        <div className="col-lg-4">
-                          <div className="form-group">
-                            <label htmlFor="To be shipped to">
-                              Shipped to<span className="text-danger">*</span>
-                            </label>
-                            {/* <select id="To be shipped to" className={`form-control form-control-lg ${formError.shippedTo ? 'is-invalid' : ''}`}
-                           name="shippedTo"
-                           value={formData.shippedTo}
-                           onChange={(e: any) => handleChange(e)}
-                           >
-                           <option value="">Select shipped to</option>
-                           {
-                           location.map((item: any, index: number) => (
-                           <option key={index} value={item._id}>{item.name}</option>
-                           ))
-                           }
-                           </select> */}
-                            <div className="card flex justify-content-center">
-                              <Dropdown
-                                value={shippedTo}
-                                onChange={(e) => setShippedTo(e.value)}
-                                options={locations}
-                                optionLabel="name"
-                                placeholder="Select shipped to location"
-                                filter
-                                valueTemplate={selectedCountryTemplate}
-                                itemTemplate={countryOptionTemplate}
-                                className=""
-                              />
-                            </div>
-                            {formError.shippedTo && (
-                              <p className="text-danger float-right mr-1">
-                                Shipped to location is required
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                        <div className="col-lg-4">
+
+                        <div className="col-lg-3">
                           <div className="form-group">
                             <label htmlFor="Product Ref No">
                               Voucher number
@@ -486,7 +456,7 @@ const CreateRequisition = () => {
                             )}
                           </div>
                         </div>
-                        <div className="col-lg-4">
+                        <div className="col-lg-5">
                           <div className="form-group">
                             <label htmlFor="Insurance Details">
                               Insurance Details
@@ -509,7 +479,7 @@ const CreateRequisition = () => {
                             )}
                           </div>
                         </div>
-                        <div className="col-lg-4">
+                        <div className="col-lg-12">
                           <div className="form-group">
                             <label htmlFor="productDescription">
                               Product Description
@@ -639,8 +609,77 @@ const CreateRequisition = () => {
                           ))
                         }
 
-
-
+                        <div className="col-lg-4">
+                          <div className="form-group">
+                            <label htmlFor="totalValue">
+                              Total Value
+                              <span className="text-danger">*</span>
+                            </label>
+                            <input
+                              id="totalValue"
+                              type="number"
+                              className={`form-control ${formError.totalValue ? "is-invalid" : ""
+                                }`}
+                              name="totalValue"
+                              placeholder="eg. 1500.00"
+                              value={formData.totalValue}
+                              onChange={(e) => handleChange(e)}
+                              readOnly={true}
+                            />
+                            {formError.totalValue && (
+                              <p className="text-danger float-right mr-1">
+                                Total value is required
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        <div className="col-lg-4">
+                          <div className="form-group">
+                            <label htmlFor="netWeight">
+                              Net Weight (gm)
+                              <span className="text-danger">*</span>
+                            </label>
+                            <input
+                              id="netWeight"
+                              type="number"
+                              className={`form-control ${formError.netWeight ? "is-invalid" : ""
+                                }`}
+                              name="netWeight"
+                              placeholder="eg. 500  "
+                              value={formData.netWeight}
+                              onChange={(e) => handleChange(e)}
+                              readOnly={true}
+                            />
+                            {formError.netWeight && (
+                              <p className="text-danger float-right mr-1">
+                                Net weight is required
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        <div className="col-lg-4">
+                          <div className="form-group">
+                            <label htmlFor="packages">
+                              No. of Packages
+                              <span className="text-danger">*</span>
+                            </label>
+                            <input
+                              id="packages"
+                              type="number"
+                              className={`form-control ${formError.noOfPackages ? "is-invalid" : ""
+                                }`}
+                              name="noOfPackages"
+                              value={formData.noOfPackages}
+                              placeholder="eg. 3"
+                              onChange={(e) => handleChange(e)}
+                            />
+                            {formError.noOfPackages && (
+                              <p className="text-danger float-right mr-1">
+                                Number of packages is required
+                              </p>
+                            )}
+                          </div>
+                        </div>
 
                         {/* <div className='col-lg-3'>
                           <div className="form-group">
@@ -687,16 +726,55 @@ const CreateRequisition = () => {
                         <div className="col-lg-12">
                           <h3 className="nameheadnew">
                             <i className="fa-solid fa-cube newflat"></i>
-                            Shipping Acknowledgment (For client use)
+                            Shipping Acknowledgment
                           </h3>
                         </div>
 
                         <div className="col-lg-6">
                           <h3 className="nameheadnew">
                             <i className="fa-solid fa-cube newflat"></i>
-                            Delivery By
+                            Sender Details
                           </h3>
+
                           <div className="form-group">
+                            <label htmlFor="Origin Form">
+                              Origin Form
+                              <span className="text-danger">*</span>
+                            </label>
+                            <div className="card flex justify-content-center">
+                              <Dropdown
+                                value={originForm}
+                                onChange={(e) => {
+                                  setOriginForm(e.value);
+                                  const selectedSender = location.find((x: any) => x._id === e.value.code);
+                                  setSelectedSender(selectedSender);
+                                }}
+                                options={locations}
+                                optionLabel="name"
+                                placeholder="Select origin from location"
+                                filter
+                                valueTemplate={selectedCountryTemplate}
+                                itemTemplate={countryOptionTemplate}
+                                className=""
+                              />
+                            </div>
+                            {formError.originFrom && (
+                              <p className="text-danger float-right mr-1">
+                                Origin from location is required
+                              </p>
+                            )}
+                          </div>
+                          {
+                            selectedSender && (<>
+                              <p className="mb-2">{selectedSender?.address}<br />KOLKATA-700054</p>
+                              <ul className="list-group list-group-flush small mb-3">
+                                <li className="list-group-item p-1">1. {selectedSender?.ap1Name}, <strong>Mobile-{selectedSender?.ap1Phone}</strong></li>
+                                <li className="list-group-item p-1">2. {selectedSender?.ap2Name}, <strong>Mobile-{selectedSender?.ap2Phone}</strong></li>
+                              </ul>
+                            </>)
+                          }
+
+                          {/* <div className="form-group">
                             <label htmlFor="Delivery By">
                               Delivery By
                               <span className="text-danger">*</span>
@@ -736,15 +814,53 @@ const CreateRequisition = () => {
                                 Delhivery date is required
                               </p>
                             )}
-                          </div>
+                          </div> */}
                         </div>
 
                         <div className="col-lg-6">
                           <h3 className="nameheadnew">
                             <i className="fa-solid fa-cube newflat"></i>
-                            Received By
+                            Receiver Details
                           </h3>
+
                           <div className="form-group">
+                            <label htmlFor="To be shipped to">
+                              Shipped to<span className="text-danger">*</span>
+                            </label>
+                            <div className="card flex justify-content-center">
+                              <Dropdown
+                                value={shippedTo}
+                                onChange={(e) => {
+                                  setShippedTo(e.value);
+                                  const selectedReceiver = location.find((x: any) => x._id === e.value.code);
+                                  setSelectedReceiver(selectedReceiver);
+                                }}
+                                options={locations}
+                                optionLabel="name"
+                                placeholder="Select shipped to location"
+                                filter
+                                valueTemplate={selectedCountryTemplate}
+                                itemTemplate={countryOptionTemplate}
+                                className=""
+                              />
+                            </div>
+                            {formError.shippedTo && (
+                              <p className="text-danger float-right mr-1">
+                                Shipped to location is required
+                              </p>
+                            )}
+                          </div>
+
+                          {
+                            selectedReceiver && (<>
+                              <p className="mb-2">{selectedReceiver?.address}<br />KOLKATA-700054</p>
+                              <ul className="list-group list-group-flush small mb-3">
+                                <li className="list-group-item p-1">1. {selectedReceiver?.ap1Name}, <strong>Mobile-{selectedReceiver?.ap1Phone}</strong></li>
+                                <li className="list-group-item p-1">2. {selectedReceiver?.ap2Name}, <strong>Mobile-{selectedReceiver?.ap2Phone}</strong></li>
+                              </ul>
+                            </>)
+                          }
+                          {/* <div className="form-group">
                             <label htmlFor="Name">
                               Name<span className="text-danger">*</span>
                             </label>
@@ -783,7 +899,7 @@ const CreateRequisition = () => {
                                 Receiving date is required
                               </p>
                             )}
-                          </div>
+                          </div> */}
                         </div>
                       </div>
                     </div>
@@ -795,7 +911,8 @@ const CreateRequisition = () => {
                             Additional Details
                           </h3>
                         </div>
-                        <div className="col-lg-4">
+
+                        {/* <div className="col-lg-4">
                           <div className="form-group">
                             <label htmlFor="originCity">
                               Origin City
@@ -818,7 +935,6 @@ const CreateRequisition = () => {
                             )}
                           </div>
                         </div>
-
                         <div className="col-lg-4">
                           <div className="form-group">
                             <label htmlFor="originHub">
@@ -841,7 +957,6 @@ const CreateRequisition = () => {
                             )}
                           </div>
                         </div>
-
                         <div className="col-lg-4">
                           <div className="form-group">
                             <label htmlFor="destinationCity">
@@ -864,7 +979,7 @@ const CreateRequisition = () => {
                               </p>
                             )}
                           </div>
-                        </div>
+                        </div> */}
 
                         <div className="col-lg-4">
                           <div className="form-group">
@@ -941,30 +1056,7 @@ const CreateRequisition = () => {
                             )}
                           </div>
                         </div>
-                        <div className="col-lg-4">
-                          <div className="form-group">
-                            <label htmlFor="totalValue">
-                              Total Value
-                              <span className="text-danger">*</span>
-                            </label>
-                            <input
-                              id="totalValue"
-                              type="number"
-                              className={`form-control ${formError.totalValue ? "is-invalid" : ""
-                                }`}
-                              name="totalValue"
-                              placeholder="eg. 1500.00"
-                              value={formData.totalValue}
-                              onChange={(e) => handleChange(e)}
-                              readOnly={true}
-                            />
-                            {formError.totalValue && (
-                              <p className="text-danger float-right mr-1">
-                                Total value is required
-                              </p>
-                            )}
-                          </div>
-                        </div>
+
 
                         <div className="col-lg-4">
                           <div className="form-group">
@@ -980,6 +1072,7 @@ const CreateRequisition = () => {
                               placeholder="eg. ABC Insurance Co."
                               value={formData.insuredBy}
                               onChange={(e) => handleChange(e)}
+                              readOnly
                             />
                             {formError.insuredBy && (
                               <p className="text-danger float-right mr-1">
@@ -1013,32 +1106,9 @@ const CreateRequisition = () => {
                           </div>
                         </div>
 
-                        <div className="col-lg-4">
-                          <div className="form-group">
-                            <label htmlFor="netWeight">
-                              Net Weight (gm)
-                              <span className="text-danger">*</span>
-                            </label>
-                            <input
-                              id="netWeight"
-                              type="number"
-                              className={`form-control ${formError.netWeight ? "is-invalid" : ""
-                                }`}
-                              name="netWeight"
-                              placeholder="eg. 500  "
-                              value={formData.netWeight}
-                              onChange={(e) => handleChange(e)}
-                              readOnly={true}
-                            />
-                            {formError.netWeight && (
-                              <p className="text-danger float-right mr-1">
-                                Net weight is required
-                              </p>
-                            )}
-                          </div>
-                        </div>
 
-                        <div className="col-lg-4">
+
+                        {/* <div className="col-lg-4">
                           <div className="form-group">
                             <label htmlFor="grossWeight">
                               Cust Gross Weight (gm)
@@ -1060,31 +1130,8 @@ const CreateRequisition = () => {
                               </p>
                             )}
                           </div>
-                        </div>
+                        </div> */}
 
-                        <div className="col-lg-4">
-                          <div className="form-group">
-                            <label htmlFor="packages">
-                              No. of Packages
-                              <span className="text-danger">*</span>
-                            </label>
-                            <input
-                              id="packages"
-                              type="number"
-                              className={`form-control ${formError.noOfPackages ? "is-invalid" : ""
-                                }`}
-                              name="noOfPackages"
-                              value={formData.noOfPackages}
-                              placeholder="eg. 3"
-                              onChange={(e) => handleChange(e)}
-                            />
-                            {formError.noOfPackages && (
-                              <p className="text-danger float-right mr-1">
-                                Number of packages is required
-                              </p>
-                            )}
-                          </div>
-                        </div>
 
                         <div className="col-lg-6">
                           <div className="form-group">
@@ -1149,7 +1196,8 @@ const CreateRequisition = () => {
             </div>
           </div>
         </>
-      )}
+      )
+      }
 
       <Dialog
         header="Update Delivery partner"

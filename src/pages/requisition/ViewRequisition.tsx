@@ -392,7 +392,13 @@ const ViewRequisition = () => {
                       <tr>
                         <td className="fnwei" rowSpan={2}>
                           Origin Form:
-                          <span> {requisition?.originFrom?.name}</span>
+                          <span>
+                            <p className="mb-2">{requisition?.originFrom?.address}</p>
+                            <ul className="list-group list-group-flush small mb-3">
+                              <li className="list-group-item p-1"><strong>1. {requisition?.originFrom?.ap1Name}, Mobile-{requisition?.originFrom?.ap1Phone}</strong></li>
+                              <li className="list-group-item p-1"><strong>2. {requisition?.originFrom?.ap2Name}, Mobile-{requisition?.originFrom?.ap2Phone}</strong></li>
+                            </ul>
+                          </span>
                         </td>
                         <td className="fnwei">Product Ref No</td>
                         <td colSpan={2}>

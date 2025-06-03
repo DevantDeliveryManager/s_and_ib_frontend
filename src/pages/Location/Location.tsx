@@ -13,7 +13,7 @@ import { FaPenToSquare } from "react-icons/fa6";
 const Location = () => {
     const [loading, setLoading] = useState(false);
     const [id, setId] = useState(null);
-    const [formData, setFormdata] = useState({ name: "", address: "", lat: "", long: "" });
+    const [formData, setFormdata] = useState({ name: "", city: "", pincode: "", address: "", ap1Name: "", ap1Phone: "", ap2Name: "", ap2Phone: "", lat: "", long: "" });
 
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
 
@@ -56,6 +56,7 @@ const Location = () => {
             setLoading(false);
         }
     }
+
     const updateLocationHandle = async () => {
         const emptyFields: any = [];
         if (!formData.name) emptyFields.push("Name");
@@ -83,6 +84,7 @@ const Location = () => {
             setLoading(false);
         }
     }
+
     const getLocationionHandle = async () => {
         try {
             setLoading(true);
@@ -100,7 +102,6 @@ const Location = () => {
             setLoading(false);
         }
     }
-
 
 
     // const deleteLocationHandle = async (id: any) => {
@@ -160,16 +161,20 @@ const Location = () => {
         setId(data._id);
         setFormdata({
             name: data.name,
+            city: data.city,
+            pincode: data.pincode,
             address: data.address,
             lat: data.lat,
-            long: data.long
+            long: data.long,
+            ap1Name: data.ap1Name,
+            ap1Phone: data.ap1Phone,
+            ap2Name: data.ap2Name,
+            ap2Phone: data.ap2Phone,
         });
     }
     const handleCancle = () => {
         setId(null);
-        setFormdata({
-            name: "", address: "", lat: "", long: ""
-        });
+        setFormdata({ name: "", city: "", pincode: "", address: "", ap1Name: "", ap1Phone: "", ap2Name: "", ap2Phone: "", lat: "", long: "" });
     }
 
     useEffect(() => {
@@ -216,6 +221,28 @@ const Location = () => {
                                             />
                                         </div>
                                         <div className="form-group">
+                                            <label htmlFor="exampleInputUsername1">City</label>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Eg. Kolkata"
+                                                name='city'
+                                                value={formData?.city}
+                                                onChange={handleChange}
+                                            />
+                                        </div>
+                                        <div className="form-group">
+                                            <label htmlFor="exampleInputUsername1">Pincode</label>
+                                            <input
+                                                type="number"
+                                                className="form-control"
+                                                placeholder="Eg. 700001"
+                                                name='pincode'
+                                                value={formData?.pincode}
+                                                onChange={handleChange}
+                                            />
+                                        </div>
+                                        <div className="form-group">
                                             <label htmlFor="exampleInputUsername1">Full Address</label>
                                             <textarea
                                                 className="form-control"
@@ -226,6 +253,54 @@ const Location = () => {
                                                 onChange={handleChange}
                                             />
                                         </div>
+                                        <h5>Conatct Person 1</h5>
+                                        <div className="form-group">
+                                            <label htmlFor="exampleInputUsername1">Name</label>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Eg. John Doe"
+                                                name='ap1Name'
+                                                value={formData?.ap1Name}
+                                                onChange={handleChange}
+                                            />
+                                        </div>
+                                        <div className="form-group">
+                                            <label htmlFor="exampleInputUsername1">Phone</label>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Eg. +91xxxxxxxxxx"
+                                                name='ap1Phone'
+                                                value={formData?.ap1Phone}
+                                                onChange={handleChange}
+                                            />
+                                        </div>
+
+                                        <h5>Conatct Person 2</h5>
+                                        <div className="form-group">
+                                            <label htmlFor="exampleInputUsername1">Name</label>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Eg. John Doe"
+                                                name='ap2Name'
+                                                value={formData?.ap2Name}
+                                                onChange={handleChange}
+                                            />
+                                        </div>
+                                        <div className="form-group">
+                                            <label htmlFor="exampleInputUsername1">Phone</label>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Eg. +91xxxxxxxxxx"
+                                                name='ap2Phone'
+                                                value={formData?.ap2Phone}
+                                                onChange={handleChange}
+                                            />
+                                        </div>
+
                                         <div className="form-group">
                                             <label htmlFor="exampleInputUsername1">Lat</label>
                                             <input
