@@ -22,6 +22,7 @@ import LoginLogs from './pages/reports/LoginLogs'
 import AuditLogTable from './pages/reports/AuditLog'
 import RequisitionAuditLog from './pages/reports/RequisitionAuditLog'
 import RejectReason from './pages/main/RejectReason'
+import AssignPartnerForRequisition from './pages/requisition/AssignPartnerForRequisition'
 
 const Router = () => {
     const checkPermission = usePermissionCheck();
@@ -67,6 +68,7 @@ const Router = () => {
                     <Route path="createRequisition" element={checkPermission('create_requisition') ? <CreateRequisition /> : <AccessDenied />} />
                     <Route path='requisitionlist' element={checkPermission('requisition_list') ? <RequisitionList /> : <AccessDenied />} />
                     <Route path='viewRequisition/:requisitionId' element={checkPermission('requisition_list') ? <ViewRequisition /> : <AccessDenied />} />
+                    <Route path='AssignPartnerForRequisition/:requisitionId' element={checkPermission('requisition_list') ? <AssignPartnerForRequisition /> : <AccessDenied />} />
 
                     {/* AUDIT REPORT */}
                     <Route path='loginLogs' element={checkPermission('login_report') ? <LoginLogs /> : <AccessDenied />} />
