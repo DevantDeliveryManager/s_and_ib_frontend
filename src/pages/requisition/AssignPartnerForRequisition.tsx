@@ -12,6 +12,7 @@ import { getRouteApi } from "../../apis/route";
 import { getRoute } from "../../redux/slices/RouteSlice";
 import { getEmployeeApi } from "../../apis/employee";
 import { getEmployee } from "../../redux/slices/EmployeeSlice";
+import useDateFormat from "../../hooks/useDateFormat";
 
 
 const AssignPartnerForRequisition = () => {
@@ -31,6 +32,7 @@ const AssignPartnerForRequisition = () => {
     // ============== HOOKS ==============
     const { requisitionId } = useParams();
     const { toast, show } = useToast();
+    const { formatDateForDateField } = useDateFormat();
     const dispatch = useDispatch();
 
 
@@ -217,7 +219,7 @@ const AssignPartnerForRequisition = () => {
             eWayBill: modalData?.eWayBill,
             othersInfo: modalData?.othersInfo,
         }))
-        setRouteList(modalData?.routeList?.length > 0 ? modalData?.routeList : [{ id: '', deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }])
+        setRouteList(modalData?.routeList?.length > 0 ? modalData?.routeList : [{ id: '', deliveryPartner: '', pickupFrom: modalData?.originFrom?._id, pickupDate: formatDateForDateField(modalData?.requisitionDate || null), dropOutAt: modalData?.shippedTo?._id, dropOutDate: '' }])
     }, [modalData])
 
     useEffect(() => {
