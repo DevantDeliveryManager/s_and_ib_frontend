@@ -49,24 +49,6 @@ const ViewRequisition = () => {
     }
   };
 
-  const getRequisitionHandle = async () => {
-    try {
-      setLoading(true);
-      const request: any = await getRequisitionApi();
-      const response = await request.json();
-
-      if (request.status === 200) {
-        dispatch(getRequisition(response.getData));
-      } else {
-        show("info", "Sorry!", response.message);
-      }
-    } catch (error: any) {
-      show("error", "Sorry!", error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const getRequisitionByIdHandle = async () => {
     try {
       setLoading(true);

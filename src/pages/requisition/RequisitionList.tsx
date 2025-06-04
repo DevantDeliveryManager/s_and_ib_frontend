@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
-import { assignPartnerForRequisitionApi, getRequisitionApi, updateRequisitionApproveStatusApi } from "../../apis/requisition";
+import { assignPartnerForRequisitionApi, getRequisitionApi, getRequisitionByIdApi, updateRequisitionApproveStatusApi } from "../../apis/requisition";
 import { FaCheck, FaEye, FaXmark } from "react-icons/fa6";
 import useDateFormat from "../../hooks/useDateFormat";
 import { confirmDialog, ConfirmDialog } from "primereact/confirmdialog";
@@ -30,12 +30,12 @@ const RequisitionList = () => {
     const [visible, setVisible] = useState(false);
     const [visibleUpdateModal, setVisibleUpdateModal] = useState(false);
     const [status, setStatus] = useState<any>(null);
-    const [id, setId] = useState<any>(null);
+    const [modalData, setModalData] = useState<any>(null);
     const [remarks, setRemarks] = useState<any>(null);
     const [reason, setReason] = useState<any>(null);
     const [agreed, setAgreed] = useState<any>(null);
 
-    const [routeList, setRouteList] = useState<any>([{ deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]);
+    const [routeList, setRouteList] = useState<any>([]);
     const [formData, setFormData] = useState({ delhiveryRouteNo: '', snibService: '', eWayBill: '', othersInfo: '', routeList: [] });
     const [formError, setFormError] = useState({ delhiveryRouteNo: false, snibService: false, eWayBill: false, othersInfo: false });
 
@@ -53,7 +53,7 @@ const RequisitionList = () => {
 
     // ============== HOOKS ==============
     const checkPermission = usePermissionCheck();
-    const { formatDate } = useDateFormat();
+    const { formatDate, formatDateForDateField } = useDateFormat();
     const { toast, show } = useToast();
     const navigate = useNavigate();
     const dispatch = useDispatch();
@@ -78,6 +78,12 @@ const RequisitionList = () => {
                 return value.length > 0;
         }
     };
+
+    useEffect(() => {
+        console.log(modalData);
+        setRouteList([{ deliveryPartner: '', pickupFrom: '', pickupDate: formatDateForDateField(modalData?.requisitionDate || null), dropOutAt: '', dropOutDate: '' }])
+    }, [modalData])
+
 
     // ============ MULTIPLE DELIVERY HANDLER ============
     const addRoute = () => {
@@ -156,11 +162,6 @@ const RequisitionList = () => {
         })
     }
 
-    useEffect(() => {
-        console.log(formError);
-    }, [formError])
-    
-
     const updateRequisitionApproveStatusHandle = async () => {
         if (!remarks || remarks.trim() === "") {
             show("warn", "Warning!", "Remarks is required!");
@@ -175,10 +176,9 @@ const RequisitionList = () => {
             return;
         }
 
-
         try {
             setLoading(true);
-            const request: any = await updateRequisitionApproveStatusApi({ id, status, remarks, reason });
+            const request: any = await updateRequisitionApproveStatusApi({ id: modalData?.id, status, remarks, reason });
             const response = await request.json();
             if (request.status === 200) {
                 dispatch(updateRequisition(response.requisitionData));
@@ -284,6 +284,24 @@ const RequisitionList = () => {
             setLoading(false);
         }
     }
+
+    const getRequisitionByIdHandle = async (id: String) => {
+        try {
+            setLoading(true);
+            const request: any = await getRequisitionByIdApi(id);
+            const response = await request.json();
+
+            if (request.status === 200) {
+                setModalData(response.getData[0]);
+            } else {
+                show("info", "Sorry!", response.message);
+            }
+        } catch (error: any) {
+            show("error", "Sorry!", error.message);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     useEffect(() => {
         setFormData((prevData) => ({
@@ -440,14 +458,14 @@ const RequisitionList = () => {
                                                 >
                                                     <a className='dropdown-item btn' onClick={() => {
                                                         setStatus('Approved');
-                                                        setId(row._id);
+                                                        setModalData(row);
                                                         setVisible(true);
                                                     }} >
                                                         <FaCheck /> Approve
                                                     </a>
                                                     <a className='dropdown-item btn' onClick={() => {
                                                         setStatus('Rejected');
-                                                        setId(row._id);
+                                                        setModalData(row);
                                                         setVisible(true);
                                                     }} >
                                                         <FaXmark /> Reject
@@ -463,7 +481,7 @@ const RequisitionList = () => {
                                         body={(rowData: any) => (
                                             <>
                                                 <FaEye onClick={() => navigate(`/viewRequisition/${rowData._id}`)} />
-                                                <FaEye onClick={() => setVisibleUpdateModal(true)} />
+                                                <FaEye onClick={() => { getRequisitionByIdHandle(rowData._id); setVisibleUpdateModal(true); }} />
                                             </>
                                         )}
                                     />
@@ -788,7 +806,7 @@ const RequisitionList = () => {
                             </div>
                         </div>
 
-                        <button className="btn btn-danger mr-2" onClick={() => { setVisible(false); setId(null); setReason(null); setRemarks(null); setAgreed(null); setStatus(null) }}>Cancel</button>
+                        <button className="btn btn-danger mr-2" onClick={() => { setVisible(false); setModalData(null); setReason(null); setRemarks(null); setAgreed(null); setStatus(null) }}>Cancel</button>
                         <button className="btn btn-success" onClick={updateRequisitionApproveStatusHandle}>Submit</button>
                     </Dialog>
                 </>
