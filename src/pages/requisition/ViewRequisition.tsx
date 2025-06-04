@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router";
-import { getRequisitionApi, getRequisitionByIdApi, printRequisitionApi } from "../../apis/requisition";
+import {
+  getRequisitionApi,
+  getRequisitionByIdApi,
+  printRequisitionApi,
+} from "../../apis/requisition";
 import {
   getRequisition,
   updateRequisition,
@@ -14,7 +18,6 @@ import useDateFormat from "../../hooks/useDateFormat";
 import { useReactToPrint } from "react-to-print";
 import { FaPrint } from "react-icons/fa6";
 import usePermissionCheck from "../../hooks/usePermissionCheck";
-
 
 const ViewRequisition = () => {
   const [loading, setLoading] = useState(false);
@@ -106,9 +109,9 @@ const ViewRequisition = () => {
       ) : (
         <div>
           {checkPermission("print_consignment") &&
-            requisition.approveStatus === "Approved" ? (
+          requisition.approveStatus === "Approved" ? (
             checkPermission("no_limit_print_consignment") ||
-              requisition.printCount < 2 ? (
+            requisition.printCount < 2 ? (
               <div className="d-flex justify-content-end">
                 <button
                   className="btn btn-success mb-4"
@@ -139,7 +142,7 @@ const ViewRequisition = () => {
                 ></img>
               </div>
               <h1 className="requisheader">Consignment Copy</h1>
-              <div className="tablerexquisitform">
+              {/* <div className="tablerexquisitform">
                 <div className="nn">
                   <div className="n">
                     <table>
@@ -201,7 +204,7 @@ const ViewRequisition = () => {
                           <p className="newbold mttopsignature">
                             Stamp & Signature:{" "}
                           </p>
-                          {/* <p className='newbold'>Stamp</p> */}
+                       
                         </td>
                       </tr>
                       <tr>
@@ -344,8 +347,267 @@ const ViewRequisition = () => {
                     </table>
                   </div>
                 </div>
-              </div>
+              </div> */}
+              <div className="tablerexquisitform">
+                <div className="nn">
+                  <div className="n">
+                    <table>
+                      <tr>
+                        <td>
+                          <b>SEQUEL ID/BR.NO.:</b>
+                          <br></br>
+                          <span>S92267611</span>
+                        </td>
+                        <td>
+                          <b>REQ. FOR PICKUP:</b>
+                          <br></br>
+                          <span>22-05-2015 (16:30)</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <b>ORIGIN CITY:</b>
+                          <br></br>
+                          <span>KOLKATA</span>
+                        </td>
+                        <td>
+                          <b>DESTINATION CITY:</b>
+                          <br></br>
+                          <span>NOIDA</span>
+                        </td>
+                      </tr>
 
+                      <tr>
+                        <td>
+                          <b>DESTINATION HUB:</b>
+                          <br></br>
+                          <span>NDA1</span>
+                          <br></br>
+                          <span>NDA1-NOIDA-BO</span>
+                        </td>
+                        <td>
+                          <b>CATAGORY:</b>
+                          <br></br>
+                          <span>SECURE</span>
+                          <br></br>
+                          <b>PRODUCT:</b>
+                          <br></br>
+                          <span>VUN</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colSpan={2}>
+                          <b className="underline">
+                            RECEIVER'S DETAILS (NOIPCC){" "}
+                          </b>
+                          <br></br>
+                          <span>P.C CHANDRA GEMS PVT. LTD</span>
+                          <br></br>
+                          <span>G-1, SEC-18, NOIDA,</span>
+                          <br></br>
+                          <span>G.B.NAGAR NOIDA-201301</span>
+                          <br></br> <b>GSTIN:</b> <span>09AAHCG1724F1ZS</span>
+                          <br></br>
+                          <b>AUTHORIZED PERSON:</b> <span>MR. ANANDA</span>
+                          <br></br>
+                          <b> BAGCHI PHONE:</b> <span>8860365613</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colSpan={2}>
+                          <b className="underline">SENDER'S DETAILS (CCUPCG)</b>{" "}
+                          <br></br>
+                          <span>PC CHANDRA (GEMS) PRIVATE LIMITED</span>{" "}
+                          <br></br>{" "}
+                          <span>P-154A & P-157/1,NAZRUL ISLAM AVENUE, </span>
+                          <br></br> <span>KOLKATA,</span> <br></br>{" "}
+                          <span>WEST BENGAL KOLKATA - 700054</span> <br></br>
+                          <b>GSTIN:</b>
+                          <span>19AAHCG1724F1ZR</span> <br></br>
+                          <b>AUTHORIZED PERSON:</b>
+                          <span>MRS PARAMITA DASGUPTA.</span> <br></br>{" "}
+                          <b>PHONE: </b>
+                          <span>9830297440</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <b>
+                            COLLECTED BY:<span></span>
+                          </b>
+                          <br></br>
+                          <b>
+                            EMPLOYEE ID:<span></span>
+                          </b>
+                          <br></br>
+                          <b>
+                            PICK UP DATE:<span></span>
+                          </b>
+                        </td>
+                        <td>
+                          <b>
+                            EMPLOYEE STAMP AND SIGNATURE: <span></span>
+                          </b>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colSpan={2} className="heightaddnew">
+                          <b>SPECIAL INSTRUCTION</b>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>New</td>
+                        <td>123445</td>
+                      </tr>
+                      <tr>
+                        <td>New</td>
+                        <td>123445</td>
+                      </tr>
+                      <tr>
+                        <td>New</td>
+                        <td>123445</td>
+                      </tr>
+                      <tr>
+                        <td>New</td>
+                        <td>123445</td>
+                      </tr>
+                    </table>
+                  </div>
+                  <div className="n1">
+                    <tr>
+                      <td>
+                        <b>
+                          INVOICE NO: <span>66,892.00</span>
+                        </b>
+                      </td>
+                      <td>
+                        <b>
+                          NUMBER OF PIECES:<span>01</span>
+                        </b>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b className="underline mrtopunder">
+                          GOODS DESCRIPTION
+                        </b>
+                        <br></br>
+                        <tr>
+                          <td className="insideboxsize">BOX NO</td>
+                          <td className="insideboxsize">SEAL NO</td>
+                          <td className="insideboxsize">GROSS WT. (KG)</td>
+                          <td className="insideboxsize" colSpan={3}>
+                            DIMENSIONS (IN CMS)
+                          </td>
+                        </tr>
+                        <tr>
+                          <td colSpan={3}></td>
+
+                          <td className="insideboxsize">L </td>
+                          <td className="insideboxsize">B</td>
+                          <td className="insideboxsize">H</td>
+                        </tr>
+                        <tr>
+                          <td className="insideboxsize"></td>
+                          <td className="insideboxsize"></td>
+                          <td className="insideboxsize"></td>
+                          <td className="insideboxsize"></td>
+                          <td className="insideboxsize"></td>
+                          <td className="insideboxsize"></td>
+                        </tr>
+                        <br></br>
+
+                        <b>
+                          GR. WT :NET WT: <span>670.88</span>
+                        </b>
+                        <br></br>
+                        <b>
+                          VOL WT: <span>670.88</span>
+                        </b>
+                        <br></br>
+                        <br></br>
+                        <br></br>
+                        <b>CHARBEALABEL WEIGHT</b>
+                        <br></br>
+                        <br></br>
+                        <br></br>
+                        <br></br>
+                        <br></br>
+                      </td>
+                      <td>
+                        <b className="underline mrtopunder">INVOICE NUMBER</b>
+                        <br></br>
+                        <b>NOB/31</b>
+
+                        <p className="mrtoparanew"></p>
+                        <b className="boldnewborder">GROSS WT (IN G)</b>
+                        <br></br>
+                        <b>VERIFIED AT HUB</b>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>
+                          COD TO COLLECT (IN INR) :<span>0.00</span>
+                        </b>
+                        <br></br>
+                        <b>FREIGHT TO COLLECT (IN INR): *</b>
+                        <br></br>
+                        <br></br>
+                        <br></br>
+                        <b>
+                          TRANSIT ENSURANCE COVERED BY: <span>SEQUEL</span>
+                        </b>
+                      </td>
+                      <td>
+                        <b>
+                          Note: The higher of gross weight & volumetric weight,
+                          as verified by Sequel at its logistic hub, shall be
+                          considered as the final Chargeable weight for
+                          commercial and invoicing purposes.
+                        </b>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>VEHICLE No:</b>
+                      </td>
+                      <td>
+                        <b>
+                          Terms & Conditions: This consignment is subjected to
+                          the terms & conditions as agreed in the specific
+                          contract signed between the Client and Sequel
+                          Logistics. In the absence of a specific contract, this
+                          consignment shall be subjected to the latest terms &
+                          conditions as published on the website. <br></br>
+                          SENDER'S COPY 2/4
+                        </b>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <b>SENDERS NAME:</b>
+                        <br></br>
+                        <b>MOBILE NO</b>
+                      </td>
+                      <td className="newheighkklk">
+                        <b>SENDER'S STAMP & SIGNATURE</b>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td colSpan={2}>
+                        <b>
+                          FEEDBACK<span></span>
+                        </b>
+                        <br></br>
+                        <b>
+                          COMMENTS<span></span>
+                        </b>
+                      </td>
+                    </tr>
+                  </div>
+                </div>
+              </div>
               <div className="tablerexquisitform nh">
                 <div className="logoimg">
                   <img
@@ -375,10 +637,22 @@ const ViewRequisition = () => {
                         <td className="fnwei" rowSpan={2}>
                           Origin Form:
                           <span>
-                            <p className="mb-2">{requisition?.originFrom?.address}</p>
+                            <p className="mb-2">
+                              {requisition?.originFrom?.address}
+                            </p>
                             <ul className="list-group list-group-flush small mb-3">
-                              <li className="list-group-item p-1"><strong>1. {requisition?.originFrom?.ap1Name}, Mobile-{requisition?.originFrom?.ap1Phone}</strong></li>
-                              <li className="list-group-item p-1"><strong>2. {requisition?.originFrom?.ap2Name}, Mobile-{requisition?.originFrom?.ap2Phone}</strong></li>
+                              <li className="list-group-item p-1">
+                                <strong>
+                                  1. {requisition?.originFrom?.ap1Name}, Mobile-
+                                  {requisition?.originFrom?.ap1Phone}
+                                </strong>
+                              </li>
+                              <li className="list-group-item p-1">
+                                <strong>
+                                  2. {requisition?.originFrom?.ap2Name}, Mobile-
+                                  {requisition?.originFrom?.ap2Phone}
+                                </strong>
+                              </li>
                             </ul>
                           </span>
                         </td>
@@ -400,10 +674,20 @@ const ViewRequisition = () => {
                         </td>
                         <td colSpan={3}>
                           <p className="newbold">
-                            Value: <span>{requisition?.products?.map((e: any) => e.productType + ', ')}</span>
+                            Value:{" "}
+                            <span>
+                              {requisition?.products?.map(
+                                (e: any) => e.productType + ", "
+                              )}
+                            </span>
                           </p>
                           <p className="newbold">
-                            Weight: <span>{requisition?.products?.map((e: any) => `${e.quantity} (${e.unit}), `)}</span>{" "}
+                            Weight:{" "}
+                            <span>
+                              {requisition?.products?.map(
+                                (e: any) => `${e.quantity} (${e.unit}), `
+                              )}
+                            </span>{" "}
                           </p>
                           <p className="newbold">
                             Insurance Details:

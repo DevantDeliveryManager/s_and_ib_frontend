@@ -12,18 +12,13 @@ body{
     
 }
 .nn {
-    display: flex;
-    /* gap: 20px; */
-    align-items: flex-start;
-  }
+  display: flex;
+  align-items: flex-start;
+}
 
-  .n {
-    flex: 2; /* Takes up 3 parts */
-  }
-  
-  .n1 {
-    flex: 1; /* Takes up 1 part */
-  }
+.n, .n1 {
+  flex: 2; /* Both take up equal space */
+}
   .neboxshadow{
     box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
 
@@ -45,9 +40,15 @@ body{
   }
 
   .tablerexquisitform td {
-    border: 1px solid #000;
+    /* border: 1px solid #000;
     padding: 9px;
-    font-size: 14px;
+    font-size: 14px; */
+    border: 1px solid #000;
+    padding: 4px;
+    font-size: 12px;
+  }
+  .tablerexquisitform b{
+    font-weight: 500;
   }
   .fnwei{
     font-weight: 600;
@@ -77,9 +78,8 @@ body{
     margin-top: -11px;
   }
   .tablerexquisitform span{
-    font-weight: 500;
-    color:#0000008a;
-  
+    font-weight: 600;
+    color: #0000009e;
   }
   .fnwei2{
     font-weight: 600;
@@ -131,4 +131,25 @@ body{
 }
 .newheighttd{
   height: 100px;
+}
+.underline{
+  text-decoration: underline;
+}
+.heightaddnew{
+  height: 90px;
+}
+.insideboxsize{
+  font-size: 11px !important;
+}
+.mrtopunder{
+  margin-top: 20px;
+}
+.mrtoparanew{
+  margin-top: 170px;
+}
+.boldnewborder{
+  border-top: 2px solid #000;
+}
+.newheighkklk{
+  height: 77px !important;
 }
