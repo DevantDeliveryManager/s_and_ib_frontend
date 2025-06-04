@@ -14,6 +14,20 @@ export const saveRequisitionApi = async (formData: object) => {
     return request;
 }
 
+export const assignPartnerForRequisitionApi = async (id: String, formData: object) => {
+    const options: object = {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify(formData),
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/assignPartnerForRequisition/${id}`, options);
+    return request;
+}
+
 export const updateRequisitionApproveStatusApi = async (formData: object) => {
     const options: object = {
         method: 'POST',
@@ -42,7 +56,7 @@ export const getRequisitionApi = async () => {
     return request;
 }
 
-export const getRequisitionByIdApi = async (id: String) => {
+export const getRequisitionByIdApi = async (id: any) => {
     const options: object = {
         method: 'GET',
         headers: {
