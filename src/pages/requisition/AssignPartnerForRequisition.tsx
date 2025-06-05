@@ -19,6 +19,7 @@ const AssignPartnerForRequisition = () => {
     // ============== LOCAL STATES ==============
     const [loading, setLoading] = useState(false);
     const [modalData, setModalData] = useState<any>(null);
+    const [readOnly, setReadOnly] = useState(false);
 
     const [routeList, setRouteList] = useState<any>([]);
     const [formData, setFormData] = useState({ delhiveryRouteNo: '', snibService: '', eWayBill: '', othersInfo: '', routeList: [] });
@@ -113,6 +114,7 @@ const AssignPartnerForRequisition = () => {
                     const request: any = await assignPartnerForRequisitionApi(modalData?._id, formData);
                     const response = await request.json();
                     if (request.status === 200) {
+                        setModalData(response.requisition[0])
                         show("success", "Done", response.message);
                     } else {
                         show("info", "Sorry!", response.message);
@@ -211,7 +213,8 @@ const AssignPartnerForRequisition = () => {
     }, [routeList])
 
     useEffect(() => {
-        console.log(modalData);
+        setReadOnly(modalData?.routeList?.length > 0);
+        // console.log(modalData);
         setFormData((pre: any) => ({
             ...pre,
             delhiveryRouteNo: modalData?.delhiveryRouteNo?._id,
@@ -280,6 +283,7 @@ const AssignPartnerForRequisition = () => {
                                                         name="deliveryPartner"
                                                         value={item.deliveryPartner}
                                                         onChange={(e: any) => handleChangeRoute(e, index)}
+                                                        disabled={readOnly}
                                                     >
                                                         <option value="">Select delivery partner</option>
                                                         {employees
@@ -304,6 +308,7 @@ const AssignPartnerForRequisition = () => {
                                                         name="pickupFrom"
                                                         value={item.pickupFrom}
                                                         onChange={(e) => handleChangeRoute(e, index)}
+                                                        disabled={readOnly}
                                                     >
                                                         <option value="">Select pickup location</option>
                                                         {location.map((item: any, index: number) => (
@@ -326,6 +331,7 @@ const AssignPartnerForRequisition = () => {
                                                         name="dropOutAt"
                                                         value={item.dropOutAt}
                                                         onChange={(e) => handleChangeRoute(e, index)}
+                                                        disabled={readOnly}
                                                     >
                                                         <option value="">Select pickup location</option>
                                                         {location.map((item: any, index: number) => (
@@ -350,6 +356,7 @@ const AssignPartnerForRequisition = () => {
                                                         // min={formData.requisitionDate}
                                                         value={item.pickupDate}
                                                         onChange={(e) => handleChangeRoute(e, index)}
+                                                        readOnly={readOnly}
                                                     />
                                                 </div>
                                             </div>
@@ -367,29 +374,33 @@ const AssignPartnerForRequisition = () => {
                                                         name="dropOutDate"
                                                         value={item.dropOutDate}
                                                         onChange={(e) => handleChangeRoute(e, index)}
-                                                        readOnly={!item.pickupDate || item.pickupDate === ""}
+                                                        readOnly={readOnly ? readOnly : !item.pickupDate || item.pickupDate === ""}
                                                     />
                                                 </div>
                                             </div>
                                             <div className="col-lg-3 mt-4">
                                                 <div className="form-group">
                                                     {
-                                                        routeList.length == index + 1 ? (<>
-                                                            <button className="btn btn-info mx-2" onClick={addRoute}>
-                                                                Add
-                                                            </button>
+                                                        !readOnly && <>
                                                             {
-                                                                index != 0 && <button
+                                                                routeList.length == index + 1 ? (<>
+                                                                    <button className="btn btn-info mx-2" onClick={addRoute}>
+                                                                        Add
+                                                                    </button>
+                                                                    {
+                                                                        index != 0 && <button
+                                                                            className="btn btn-danger"
+                                                                            onClick={() => removeRoute(index)}>
+                                                                            Remove
+                                                                        </button>
+                                                                    }
+                                                                </>) : (<button
                                                                     className="btn btn-danger"
                                                                     onClick={() => removeRoute(index)}>
                                                                     Remove
-                                                                </button>
+                                                                </button>)
                                                             }
-                                                        </>) : (<button
-                                                            className="btn btn-danger"
-                                                            onClick={() => removeRoute(index)}>
-                                                            Remove
-                                                        </button>)
+                                                        </>
                                                     }
                                                 </div>
                                             </div>
@@ -417,6 +428,7 @@ const AssignPartnerForRequisition = () => {
                                                     name="delhiveryRouteNo"
                                                     value={formData.delhiveryRouteNo}
                                                     onChange={(e: any) => handleChange(e)}
+                                                    disabled={readOnly}
                                                 >
                                                     <option value="">Select delivery route</option>
                                                     {route.map((item: any, index: number) => (
@@ -447,6 +459,7 @@ const AssignPartnerForRequisition = () => {
                                                     placeholder="eg. S&IB-air-service"
                                                     value={formData.snibService}
                                                     onChange={(e) => handleChange(e)}
+                                                    readOnly={readOnly}
                                                 />
                                                 {formError.snibService && (
                                                     <p className="text-danger float-right mr-1">
@@ -469,6 +482,7 @@ const AssignPartnerForRequisition = () => {
                                                     value={formData.eWayBill}
                                                     placeholder="eg. AB1234567890123"
                                                     onChange={(e) => handleChange(e)}
+                                                    readOnly={readOnly}
                                                 />
                                                 {formError.eWayBill && (
                                                     <p className="text-danger float-right mr-1">
@@ -493,6 +507,7 @@ const AssignPartnerForRequisition = () => {
                                                     placeholder="eg. other information "
                                                     value={formData.othersInfo}
                                                     onChange={(e) => handleChange(e)}
+                                                    readOnly={readOnly}
                                                 />
                                                 {formError.othersInfo && (
                                                     <p className="text-danger float-right mr-1">
@@ -500,14 +515,14 @@ const AssignPartnerForRequisition = () => {
                                                     </p>
                                                 )}
                                             </div>
-                                            <div className="float-right pb-4">
+                                            {!readOnly && <div className="float-right pb-4">
                                                 <button
                                                     className="btn btn-success mx-2"
                                                     onClick={updateRequisitionHandle}
                                                 >
                                                     Save
                                                 </button>
-                                            </div>
+                                            </div>}
                                         </div>
                                     </div>
                                 </div>
