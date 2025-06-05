@@ -305,11 +305,14 @@ const RequisitionList = () => {
                                                     style={{ cursor: 'pointer', margin: '5px', fontSize: 20 }}
                                                 />
 
-                                                <FaUserPlus
-                                                    onClick={() => navigate(`/AssignPartnerForRequisition/${rowData._id}`)}
-                                                    title="Assign Partner"
-                                                    style={{ cursor: 'pointer', margin: '5px', fontSize: 22 }}
-                                                />
+                                                {
+                                                    checkPermission('assign_delivery_partner') && <FaUserPlus
+                                                        onClick={() => navigate(`/AssignPartnerForRequisition/${rowData._id}`)}
+                                                        title="Assign Partner"
+                                                        style={{ cursor: 'pointer', margin: '5px', fontSize: 22 }}
+                                                    />
+                                                }
+
                                             </>
                                         )}
                                     />

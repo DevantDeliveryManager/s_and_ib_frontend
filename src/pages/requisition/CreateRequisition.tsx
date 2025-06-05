@@ -1,5 +1,5 @@
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
-import { useEffect, useState } from "react"
+import { useEffect, useState } from "react";
 import { saveRequisitionApi } from "../../apis/requisition";
 import { useToast } from "../../hooks/useToast";
 import { Toast } from "primereact/toast";
@@ -7,11 +7,7 @@ import Loading from "../../components/Loading";
 import { useDispatch, useSelector } from "react-redux";
 import { getLocationionApi } from "../../apis/location";
 import { getLocation } from "../../redux/slices/Location";
-import { getEmployeeApi } from "../../apis/employee";
-import { getEmployee } from "../../redux/slices/EmployeeSlice";
 import { saveRequisition } from "../../redux/slices/RequisitionSlice";
-import { getRouteApi } from "../../apis/route";
-import { getRoute } from "../../redux/slices/RouteSlice";
 import { Dropdown } from "primereact/dropdown";
 import { FaPlus, FaXmark } from "react-icons/fa6";
 
@@ -155,6 +151,7 @@ const CreateRequisition = () => {
       if (!fieldIsValid) isValid = false;
     }
     setFormError(errors);
+    if (!isValid) return;
 
     confirmDialog({
       message: 'Are you sure you want to save?',
@@ -323,7 +320,7 @@ const CreateRequisition = () => {
                                 }`}
                               name="pickupTime"
                               value={formData.pickupTime}
-                              onChange={(e) => handleChange(e)}>
+                              onChange={(e: any) => handleChange(e)}>
                               <option value="">Select time slot</option>
                               {timeSlots.map((slot: any, index: any) => (
                                 <option key={index} value={slot}>
