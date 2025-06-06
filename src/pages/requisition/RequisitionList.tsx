@@ -35,10 +35,9 @@ const RequisitionList = () => {
     const [originFromFilter, setOriginFromFilter] = useState("");
 
     const { rejectreason, isFetchRejectReasonSlice } = useSelector((state: any) => state.RejectReasonSlice);
-
-
     const { requisitions, isFetchRequisition } = useSelector((state: any) => state.RequisitionSlice);
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
+    
     const checkPermission = usePermissionCheck();
     const { formatDate } = useDateFormat();
     const { toast, show } = useToast();

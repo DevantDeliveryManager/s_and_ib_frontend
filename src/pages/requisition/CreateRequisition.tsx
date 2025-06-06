@@ -22,11 +22,11 @@ const CreateRequisition = () => {
   const [products, setProducts] = useState<any>([{ productType: '', grossWeigth: '', unit: '', totalValue: '' }]);
 
   const [formData, setFormData] = useState({
-    billNo: '', requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', insuranceDetail: 'Covered by S&IB Services Private Limited', totalValue: 0, netWeight: 0, noOfPackages: '', additionalInfo: '', products: []
+    requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', insuranceDetail: 'Covered by S&IB Services Private Limited', totalValue: 0, netWeight: 0, noOfPackages: '', additionalInfo: 'N/A', products: []
   });
 
 
-  const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, pickupTime: false, voucherNumber: false, productDescription: false, originFrom: false, shippedTo: false, insuranceDetail: false, totalValue: false, netWeight: false, noOfPackages: false, additionalInfo: false });
+  const [formError, setFormError] = useState({ requisitionDate: false, pickupTime: false, voucherNumber: false, productDescription: false, originFrom: false, shippedTo: false, insuranceDetail: false, totalValue: false, netWeight: false, noOfPackages: false, additionalInfo: false });
 
   const [originForm, setOriginForm] = useState<any>(null);
   const [shippedTo, setShippedTo] = useState<any>(null);
@@ -675,6 +675,7 @@ const CreateRequisition = () => {
                             )}
                           </div>
 
+
                           {
                             selectedReceiver && (<>
                               <p className="mb-2">{selectedReceiver?.address}<br />KOLKATA-700054</p>
@@ -684,6 +685,30 @@ const CreateRequisition = () => {
                               </ul>
                             </>)
                           }
+                        </div>
+
+                        <div className="col-lg-12">
+                          <div className="form-group">
+                            <label htmlFor="packages">
+                              Aadditional Info
+                              <span className="text-danger">*</span>
+                            </label>
+                            <input
+                              id="packages"
+                              type="text"
+                              className={`form-control ${formError.additionalInfo ? "is-invalid" : ""
+                                }`}
+                              name="additionalInfo"
+                              value={formData.additionalInfo}
+                              placeholder="If needed any additional details otherwise N/A"
+                              onChange={(e) => handleChange(e)}
+                            />
+                            {formError.additionalInfo && (
+                              <p className="text-danger float-right mr-1">
+                                Additional Info is required
+                              </p>
+                            )}
+                          </div>
                         </div>
                       </div>
 
