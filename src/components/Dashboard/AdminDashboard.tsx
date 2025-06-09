@@ -6,11 +6,15 @@ import { getRequisition } from "../../redux/slices/RequisitionSlice";
 import { Toast } from "primereact/toast";
 import { useToast } from "../../hooks/useToast";
 import useDateFormat from "../../hooks/useDateFormat";
+import { Chart } from "primereact/chart";
 
 const AdminDashboard = () => {
   const [visible, setVisible] = useState(false);
   const [requisitionId, setRequisitionId] = useState<any>(null);
   const [requisition, setRequisition] = useState<any>([]);
+
+  const [chartData, setChartData] = useState({});
+  const [chartOptions, setChartOptions] = useState({});
 
   const { requisitions, isFetchRequisition } = useSelector((state: any) => state.RequisitionSlice);
 
@@ -59,48 +63,109 @@ const AdminDashboard = () => {
     }
   }, []);
 
+  useEffect(() => {
+    const pending = requisitions.filter((x: any) => x.status === 'none').length;
+    const inTransit = requisitions.filter((x: any) => x.status === 'shipped').length;
+    const complete = requisitions.filter((x: any) => x.status === 'delivered').length;
+
+    const documentStyle = getComputedStyle(document.documentElement);
+    const data = {
+      labels: ['Pending', 'In Transit', 'Complete'],
+      datasets: [
+        {
+          data: [pending, inTransit, complete],
+          backgroundColor: [
+            documentStyle.getPropertyValue('--yellow-500'),
+            documentStyle.getPropertyValue('--blue-500'),
+            documentStyle.getPropertyValue('--green-500')
+          ],
+          hoverBackgroundColor: [
+            documentStyle.getPropertyValue('--yellow-400'),
+            documentStyle.getPropertyValue('--blue-400'),
+            documentStyle.getPropertyValue('--green-400')
+          ]
+        }
+      ]
+    }
+    const options = {
+      plugins: {
+        legend: {
+          labels: {
+            usePointStyle: true
+          }
+        }
+      }
+    };
+
+    setChartData(data);
+    setChartOptions(options);
+  }, [requisitions]);
+
+
   return (
     <>
       <Toast ref={toast} />
       <div className="row">
+
+        <div className="col-md-4 grid-margin stretch-card">
+          <div className="card flex justify-content-center">
+            <Chart type="pie" data={chartData} options={chartOptions} className="w-full md:w-30rem" />
+          </div>
+        </div>
+
         <div className="col-md-8 grid-margin stretch-card">
           <div className="card">
             <div className="card-body">
-              <h4 className="card-title">
+              {/* <h4 className="card-title">
                 <i className="fas fa-table" />
-                Sales Data
-              </h4>
-              <div className="table-responsive">
-                <table className="table">
-                  <thead>
+                Consignments Update
+              </h4> */}
+              <div className="table-responsive" style={{ maxHeight: '40vh', overflow: 'auto' }}>
+                <table className="table table-hover align-middle table-striped">
+                  <thead className="table-light">
                     <tr>
-                      <th>Customer</th>
-                      <th>Item code</th>
-                      <th>Orders</th>
-                      <th>Status</th>
+                      <th scope="col">Bill No.</th>
+                      <th scope="col">Origin From</th>
+                      <th scope="col">Shipped To</th>
+                      <th scope="col">Status</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {
-                      requisitions.map((item: any) => (
-                        <tr onClick={() => { setRequisitionId(item._id); setVisible(true) }} key={item._id}>
-                          <td className="font-weight-bold">{item.billNo}</td>
-                          <td className="text-muted">{item.originFrom.name}</td>
-                          <td className="text-muted">{item.shippedTo.name}</td>
-                          <td>
-                            <label className="badge badge-success badge-pill">
-                              {item.status}
-                            </label>
-                          </td>
-                        </tr>
-                      ))
-                    }
+                    {requisitions.slice(0, 20).map((item: any) => (
+                      <tr
+                        key={item._id}
+                        onClick={() => {
+                          setRequisitionId(item._id);
+                          setVisible(true);
+                        }}
+                        style={{ cursor: 'pointer', transition: 'background-color 0.2s' }}
+                        className="table-row"
+                      >
+                        <td className="fw-semibold">{item.billNo}</td>
+                        <td className="text-muted">{item.originFrom?.name || '-'}</td>
+                        <td className="text-muted">{item.shippedTo?.name || '-'}</td>
+                        <td>
+                          <span
+                            className={`badge rounded-pill px-3 py-2 text-uppercase ${item.status === 'delivered'
+                              ? 'bg-success text-white'
+                              : item.status === 'shipped'
+                                ? 'bg-info text-white'
+                                : 'bg-warning text-white'
+                              }`}
+                          >
+                            {item.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
+
             </div>
           </div>
         </div>
+
       </div>
 
       <Dialog header={`Delivery Update of ${requisition[0]?.requisition?.billNo}`} visible={visible} onHide={() => { if (!visible) return; setVisible(false); }}

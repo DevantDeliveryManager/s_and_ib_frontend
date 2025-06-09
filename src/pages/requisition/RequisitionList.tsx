@@ -222,9 +222,10 @@ const RequisitionList = () => {
                                 <DataTable
                                     value={filteredRequisitions}
                                     paginator
-                                    rows={5}
+                                    rows={10}
                                     rowsPerPageOptions={[5, 10, 25, 50]}
                                     tableStyle={{ minWidth: '50rem' }}
+                                    stripedRows={true}
                                 >
                                     <Column field="billNo" header="Bill No" style={{ width: '15%' }} />
                                     <Column field="uniqueNo" header="Unique No" style={{ width: '15%' }} />

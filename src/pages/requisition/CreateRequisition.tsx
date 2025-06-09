@@ -170,7 +170,7 @@ const CreateRequisition = () => {
             show("success", "Done", response.message);
             setFormData(
               {
-                billNo: '', requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', insuranceDetail: 'Covered by S&IB Services Private Limited', totalValue: 0, netWeight: 0, noOfPackages: '', additionalInfo: '', products: []
+                requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', insuranceDetail: 'Covered by S&IB Services Private Limited', totalValue: 0, netWeight: 0, noOfPackages: '', additionalInfo: '', products: []
               }
             );
           } else {
