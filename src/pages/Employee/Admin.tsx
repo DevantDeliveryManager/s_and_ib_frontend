@@ -56,6 +56,18 @@ const Admin = () => {
         switch (name) {
             case "photo":
                 return true;
+            case "name":
+                return /^[A-Za-z\s]{3,}$/.test(value.trim());
+            case "email":
+                return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value.trim());
+            case "mobile":
+                return /^\+?\d{10,15}$/.test(value.trim());
+            case "password":
+                if (!updateId) {
+                    return value.trim().length >= 6;
+                } else {
+                    return true;
+                }
 
             default:
                 return value.trim().length > 0;
@@ -72,10 +84,8 @@ const Admin = () => {
             if (!fieldIsValid) isValid = false;
         }
         setFormError(errors);
-        console.log(isValid, errors);
-
         if (!isValid) return;
-        console.log(formData);
+
         confirmDialog({
             message: 'Are you sure you want to save?',
             header: 'Save Confirmation',
@@ -127,6 +137,18 @@ const Admin = () => {
     }
 
     const handleUpdate = async () => {
+
+        const errors: any = {};
+        let isValid = true;
+        for (const [key, value] of Object.entries(formData)) {
+            const fieldIsValid = validateField(key, value);
+            errors[key] = !fieldIsValid;
+            if (!fieldIsValid) isValid = false;
+        }
+        setFormError(errors);
+        if (!isValid) return;
+
+
         confirmDialog({
             message: 'Are you sure you want to update?',
             header: 'Update Confirmation',
@@ -140,7 +162,7 @@ const Admin = () => {
                 employeeForm.append('name', formData.name);
                 employeeForm.append('email', formData.email);
                 employeeForm.append('mobile', formData.mobile);
-                 employeeForm.append('password', formData.password);
+                employeeForm.append('password', formData.password);
 
                 employeeForm.append('location', formData.location);
                 employeeForm.append('userType', 'admin');
@@ -149,7 +171,7 @@ const Admin = () => {
                 try {
                     const request: any = await updateEmployeeApi(updateId, employeeForm);
                     const response = await request.json();
-                    console.log("update data is",response)
+                    console.log("update data is", response)
                     if (request.status === 200) {
                         dispatch(updateEmployee(response.userData));
                         show("success", "Done", response.message);
@@ -229,7 +251,7 @@ const Admin = () => {
             setLoading(true);
             const request: any = await getLocationionApi();
             const response = await request.json();
-             
+
             if (request.status === 200) {
                 dispatch(getLocation(response.getData));
             } else {
@@ -270,7 +292,7 @@ const Admin = () => {
     // }
 
     const handleUpdateClick = (data: any) => {
-        console.log("api response is ",data)
+        console.log("api response is ", data)
         confirmDialog({
             message: 'Are you sure you want to edit?',
             header: 'Edit Confirmation',
@@ -283,7 +305,7 @@ const Admin = () => {
                 setFormData({
                     name: data.name,
                     email: data.email,
-                  location: data.location && typeof data.location === 'object' && data.location._id ? data.location._id : '',
+                    location: data.location && typeof data.location === 'object' && data.location._id ? data.location._id : '',
 
 
                     userType: data.userType,

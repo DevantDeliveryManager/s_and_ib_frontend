@@ -50,15 +50,29 @@ const BasicUser = () => {
             [name]: !validateField(name, value)
         }));
     }
+
     const validateField = (name: string, value: string): boolean => {
         switch (name) {
             case "photo":
                 return true;
+            case "name":
+                return /^[A-Za-z\s]{3,}$/.test(value.trim());
+            case "email":
+                return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value.trim());
+            case "mobile":
+                return /^\+?\d{10,15}$/.test(value.trim());
+            case "password":
+                if (!updateId) {
+                    return value.trim().length >= 6;
+                } else {
+                    return true;
+                }
 
             default:
                 return value.trim().length > 0;
         }
     };
+
     const handleSave = async (e: React.FormEvent) => {
         e.preventDefault();
         const errors: any = {};
@@ -69,10 +83,8 @@ const BasicUser = () => {
             if (!fieldIsValid) isValid = false;
         }
         setFormError(errors);
-        console.log(isValid, errors);
-
         if (!isValid) return;
-        console.log(formData);
+
         confirmDialog({
             message: 'Are you sure you want to save?',
             header: 'Save Confirmation',
@@ -125,6 +137,16 @@ const BasicUser = () => {
     }
 
     const handleUpdate = async () => {
+        const errors: any = {};
+        let isValid = true;
+        for (const [key, value] of Object.entries(formData)) {
+            const fieldIsValid = validateField(key, value);
+            errors[key] = !fieldIsValid;
+            if (!fieldIsValid) isValid = false;
+        }
+        setFormError(errors);
+        if (!isValid) return;
+
         confirmDialog({
             message: 'Are you sure you want to update?',
             header: 'Update Confirmation',
@@ -225,7 +247,7 @@ const BasicUser = () => {
             setLoading(true);
             const request: any = await getLocationionApi();
             const response = await request.json();
-            
+
             if (request.status === 200) {
                 dispatch(getLocation(response.getData));
             } else {
