@@ -145,11 +145,15 @@ body{
   margin-top: 20px;
 }
 .mrtoparanew{
-  margin-top: 170px;
+  margin-top: 101px;
 }
 .boldnewborder{
   border-top: 2px solid #000;
 }
 .newheighkklk{
-  height: 77px !important;
+  height: 75px !important;
+}
+.newtop{
+  position: relative;
+  top: -30px;
 }
