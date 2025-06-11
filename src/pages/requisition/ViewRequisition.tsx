@@ -108,9 +108,9 @@ const ViewRequisition = () => {
       ) : (
         <div>
           {checkPermission("print_consignment") &&
-            requisition.approveStatus === "Approved" ? (
+          requisition.approveStatus === "Approved" ? (
             checkPermission("no_limit_print_consignment") ||
-              requisition.printCount < 2 ? (
+            requisition.printCount < 2 ? (
               <div className="d-flex justify-content-end">
                 <button
                   className="btn btn-success mb-4"
@@ -154,7 +154,10 @@ const ViewRequisition = () => {
                         <td>
                           <b>PICKUP AT: </b>
                           <br></br>
-                          <span>{formatDatePlain(requisition?.requisitionDate)} ({requisition?.pickupTime})</span>
+                          <span>
+                            {formatDatePlain(requisition?.requisitionDate)} (
+                            {requisition?.pickupTime})
+                          </span>
                         </td>
                       </tr>
                       <tr>
@@ -188,34 +191,46 @@ const ViewRequisition = () => {
                       </tr>
                       <tr>
                         <td colSpan={2}>
-                          <b className="underline">
-                            RECEIVER'S DETAILS
-                          </b>
+                          <b className="underline">RECEIVER'S DETAILS</b>
                           <br></br>
-                          <b>ADDRESS: </b><span>{requisition?.shippedTo?.address}</span>
+                          <b>ADDRESS: </b>
+                          <span>{requisition?.shippedTo?.address}</span>
                           <br></br>
-                          <b>CITY: </b>{requisition?.shippedTo?.city}<b>, PIN:</b> {requisition?.shippedTo?.pincode}
+                          <b>CITY: </b>
+                          {requisition?.shippedTo?.city}
+                          <b>, PIN:</b> {requisition?.shippedTo?.pincode}
                           <br></br>
-                          <b>AUTHORIZED PERSON: </b><span>{requisition?.shippedTo?.ap1Name}</span>
-                          <b>, PHONE: </b><span>{requisition?.shippedTo?.ap1Phone}</span>
+                          <b>AUTHORIZED PERSON: </b>
+                          <span>{requisition?.shippedTo?.ap1Name}</span>
+                          <b>, PHONE: </b>
+                          <span>{requisition?.shippedTo?.ap1Phone}</span>
                           <br></br>
-                          <b>AUTHORIZED PERSON: </b><span>{requisition?.shippedTo?.ap2Name}</span>
-                          <b>, PHONE: </b><span>{requisition?.shippedTo?.ap2Phone}</span>
+                          <b>AUTHORIZED PERSON: </b>
+                          <span>{requisition?.shippedTo?.ap2Name}</span>
+                          <b>, PHONE: </b>
+                          <span>{requisition?.shippedTo?.ap2Phone}</span>
                         </td>
                       </tr>
                       <tr>
                         <td colSpan={2}>
                           <b className="underline">SENDER'S DETAILS</b>
                           <br></br>
-                          <b>ADDRESS: </b><span>{requisition?.originFrom?.address}</span>
+                          <b>ADDRESS: </b>
+                          <span>{requisition?.originFrom?.address}</span>
                           <br></br>
-                          <b>CITY: </b>{requisition?.originFrom?.city}<b>, PIN:</b> {requisition?.originFrom?.pincode}
+                          <b>CITY: </b>
+                          {requisition?.originFrom?.city}
+                          <b>, PIN:</b> {requisition?.originFrom?.pincode}
                           <br></br>
-                          <b>AUTHORIZED PERSON: </b><span>{requisition?.originFrom?.ap1Name}</span>
-                          <b>, PHONE: </b><span>{requisition?.originFrom?.ap1Phone}</span>
+                          <b>AUTHORIZED PERSON: </b>
+                          <span>{requisition?.originFrom?.ap1Name}</span>
+                          <b>, PHONE: </b>
+                          <span>{requisition?.originFrom?.ap1Phone}</span>
                           <br></br>
-                          <b>AUTHORIZED PERSON: </b><span>{requisition?.originFrom?.ap2Name}</span>
-                          <b>, PHONE: </b><span>{requisition?.originFrom?.ap2Phone}</span>
+                          <b>AUTHORIZED PERSON: </b>
+                          <span>{requisition?.originFrom?.ap2Name}</span>
+                          <b>, PHONE: </b>
+                          <span>{requisition?.originFrom?.ap2Phone}</span>
                         </td>
                       </tr>
                       <tr>
@@ -229,21 +244,34 @@ const ViewRequisition = () => {
                             COLLECTED BY:<span></span>
                           </b>
                           <br></br>
+                          <p></p>
                           <b>
                             EMPLOYEE ID:<span></span>
                           </b>
                           <br></br>
+                          <p></p>
                           <b>
                             PICK UP DATE:<span></span>
                           </b>
                         </td>
                         <td>
-                          <b>
+                          <b className="newtop">
                             EMPLOYEE STAMP AND SIGNATURE: <span></span>
                           </b>
                         </td>
                       </tr>
-
+                      <tr>
+                        <td colSpan={2}>
+                          <b>
+                            FEEDBACK<span></span>
+                          </b>
+                          <br></br>
+                          <p></p>
+                          <b>
+                            COMMENTS<span></span>
+                          </b>
+                        </td>
+                      </tr>
                       {/* <tr>
                         <td>New</td>
                         <td>123445</td>
@@ -271,7 +299,8 @@ const ViewRequisition = () => {
                       </td>
                       <td>
                         <b>
-                          NUMBER OF PIECES:<span>{requisition?.noOfPackages}</span>
+                          NUMBER OF PIECES:
+                          <span>{requisition?.noOfPackages}</span>
                         </b>
                       </td>
                     </tr>
@@ -281,33 +310,10 @@ const ViewRequisition = () => {
                           GOODS DESCRIPTION
                         </b>
                         <br></br>
-                        <tr>
-                          <td className="insideboxsize">BOX NO</td>
-                          <td className="insideboxsize">SEAL NO</td>
-                          <td className="insideboxsize">GROSS WT. (KG)</td>
-                          <td className="insideboxsize" colSpan={3}>
-                            DIMENSIONS (IN CMS)
-                          </td>
-                        </tr>
-                        <tr>
-                          <td colSpan={3}></td>
-
-                          <td className="insideboxsize">L </td>
-                          <td className="insideboxsize">B</td>
-                          <td className="insideboxsize">H</td>
-                        </tr>
-                        <tr>
-                          <td className="insideboxsize"></td>
-                          <td className="insideboxsize"></td>
-                          <td className="insideboxsize"></td>
-                          <td className="insideboxsize"></td>
-                          <td className="insideboxsize"></td>
-                          <td className="insideboxsize"></td>
-                        </tr>
-                        <br></br>
-
+                        <p></p>
                         <b>
-                          NET WEIGHT: <span>{requisition?.netWeight} Grams</span>
+                          NET WEIGHT:{" "}
+                          <span>{requisition?.netWeight} Grams</span>
                         </b>
                         <br></br>
                         <b>
@@ -317,9 +323,6 @@ const ViewRequisition = () => {
                         <br></br>
                         <br></br>
                         <b>CHARBEALABEL WEIGHT</b>
-                        <br></br>
-                        <br></br>
-                        <br></br>
                         <br></br>
                         <br></br>
                       </td>
@@ -345,7 +348,8 @@ const ViewRequisition = () => {
                         <br></br>
                         <br></br>
                         <b>
-                          TRANSIT ENSURANCE COVERED BY: <span>{requisition?.insuranceDetail}</span>
+                          TRANSIT ENSURANCE COVERED BY:{" "}
+                          <span>{requisition?.insuranceDetail}</span>
                         </b>
                       </td>
                       <td>
@@ -381,17 +385,6 @@ const ViewRequisition = () => {
                       </td>
                       <td className="newheighkklk">
                         <b>SENDER'S STAMP & SIGNATURE</b>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td colSpan={2}>
-                        <b>
-                          FEEDBACK<span></span>
-                        </b>
-                        <br></br>
-                        <b>
-                          COMMENTS<span></span>
-                        </b>
                       </td>
                     </tr>
                   </div>
@@ -424,7 +417,10 @@ const ViewRequisition = () => {
                         <td>
                           <b>PICKUP AT: </b>
                           <br></br>
-                          <span>{formatDatePlain(requisition?.requisitionDate)} ({requisition?.pickupTime})</span>
+                          <span>
+                            {formatDatePlain(requisition?.requisitionDate)} (
+                            {requisition?.pickupTime})
+                          </span>
                         </td>
                       </tr>
                       <tr>
@@ -458,34 +454,46 @@ const ViewRequisition = () => {
                       </tr>
                       <tr>
                         <td colSpan={2}>
-                          <b className="underline">
-                            RECEIVER'S DETAILS
-                          </b>
+                          <b className="underline">RECEIVER'S DETAILS</b>
                           <br></br>
-                          <b>ADDRESS: </b><span>{requisition?.shippedTo?.address}</span>
+                          <b>ADDRESS: </b>
+                          <span>{requisition?.shippedTo?.address}</span>
                           <br></br>
-                          <b>CITY: </b>{requisition?.shippedTo?.city}<b>, PIN:</b> {requisition?.shippedTo?.pincode}
+                          <b>CITY: </b>
+                          {requisition?.shippedTo?.city}
+                          <b>, PIN:</b> {requisition?.shippedTo?.pincode}
                           <br></br>
-                          <b>AUTHORIZED PERSON: </b><span>{requisition?.shippedTo?.ap1Name}</span>
-                          <b>, PHONE: </b><span>{requisition?.shippedTo?.ap1Phone}</span>
+                          <b>AUTHORIZED PERSON: </b>
+                          <span>{requisition?.shippedTo?.ap1Name}</span>
+                          <b>, PHONE: </b>
+                          <span>{requisition?.shippedTo?.ap1Phone}</span>
                           <br></br>
-                          <b>AUTHORIZED PERSON: </b><span>{requisition?.shippedTo?.ap2Name}</span>
-                          <b>, PHONE: </b><span>{requisition?.shippedTo?.ap2Phone}</span>
+                          <b>AUTHORIZED PERSON: </b>
+                          <span>{requisition?.shippedTo?.ap2Name}</span>
+                          <b>, PHONE: </b>
+                          <span>{requisition?.shippedTo?.ap2Phone}</span>
                         </td>
                       </tr>
                       <tr>
                         <td colSpan={2}>
                           <b className="underline">SENDER'S DETAILS</b>
                           <br></br>
-                          <b>ADDRESS: </b><span>{requisition?.originFrom?.address}</span>
+                          <b>ADDRESS: </b>
+                          <span>{requisition?.originFrom?.address}</span>
                           <br></br>
-                          <b>CITY: </b>{requisition?.originFrom?.city}<b>, PIN:</b> {requisition?.originFrom?.pincode}
+                          <b>CITY: </b>
+                          {requisition?.originFrom?.city}
+                          <b>, PIN:</b> {requisition?.originFrom?.pincode}
                           <br></br>
-                          <b>AUTHORIZED PERSON: </b><span>{requisition?.originFrom?.ap1Name}</span>
-                          <b>, PHONE: </b><span>{requisition?.originFrom?.ap1Phone}</span>
+                          <b>AUTHORIZED PERSON: </b>
+                          <span>{requisition?.originFrom?.ap1Name}</span>
+                          <b>, PHONE: </b>
+                          <span>{requisition?.originFrom?.ap1Phone}</span>
                           <br></br>
-                          <b>AUTHORIZED PERSON: </b><span>{requisition?.originFrom?.ap2Name}</span>
-                          <b>, PHONE: </b><span>{requisition?.originFrom?.ap2Phone}</span>
+                          <b>AUTHORIZED PERSON: </b>
+                          <span>{requisition?.originFrom?.ap2Name}</span>
+                          <b>, PHONE: </b>
+                          <span>{requisition?.originFrom?.ap2Phone}</span>
                         </td>
                       </tr>
                       <tr>
@@ -499,21 +507,32 @@ const ViewRequisition = () => {
                             COLLECTED BY:<span></span>
                           </b>
                           <br></br>
+                          <p></p>
                           <b>
                             EMPLOYEE ID:<span></span>
                           </b>
                           <br></br>
+                          <p></p>
                           <b>
                             PICK UP DATE:<span></span>
                           </b>
                         </td>
                         <td>
-                          <b>
+                          <b className="newtop">
                             EMPLOYEE STAMP AND SIGNATURE: <span></span>
                           </b>
                         </td>
                       </tr>
-
+                      <td colSpan={2}>
+                        <b>
+                          FEEDBACK<span></span>
+                        </b>
+                        <br></br>
+                        <p></p>
+                        <b>
+                          COMMENTS<span></span>
+                        </b>
+                      </td>
                       {/* <tr>
                         <td>New</td>
                         <td>123445</td>
@@ -541,7 +560,8 @@ const ViewRequisition = () => {
                       </td>
                       <td>
                         <b>
-                          NUMBER OF PIECES:<span>{requisition?.noOfPackages}</span>
+                          NUMBER OF PIECES:
+                          <span>{requisition?.noOfPackages}</span>
                         </b>
                       </td>
                     </tr>
@@ -551,33 +571,11 @@ const ViewRequisition = () => {
                           GOODS DESCRIPTION
                         </b>
                         <br></br>
-                        <tr>
-                          <td className="insideboxsize">BOX NO</td>
-                          <td className="insideboxsize">SEAL NO</td>
-                          <td className="insideboxsize">GROSS WT. (KG)</td>
-                          <td className="insideboxsize" colSpan={3}>
-                            DIMENSIONS (IN CMS)
-                          </td>
-                        </tr>
-                        <tr>
-                          <td colSpan={3}></td>
-
-                          <td className="insideboxsize">L </td>
-                          <td className="insideboxsize">B</td>
-                          <td className="insideboxsize">H</td>
-                        </tr>
-                        <tr>
-                          <td className="insideboxsize"></td>
-                          <td className="insideboxsize"></td>
-                          <td className="insideboxsize"></td>
-                          <td className="insideboxsize"></td>
-                          <td className="insideboxsize"></td>
-                          <td className="insideboxsize"></td>
-                        </tr>
-                        <br></br>
+                        <p></p>
 
                         <b>
-                          NET WEIGHT: <span>{requisition?.netWeight} Grams</span>
+                          NET WEIGHT:{" "}
+                          <span>{requisition?.netWeight} Grams</span>
                         </b>
                         <br></br>
                         <b>
@@ -615,7 +613,8 @@ const ViewRequisition = () => {
                         <br></br>
                         <br></br>
                         <b>
-                          TRANSIT ENSURANCE COVERED BY: <span>{requisition?.insuranceDetail}</span>
+                          TRANSIT ENSURANCE COVERED BY:{" "}
+                          <span>{requisition?.insuranceDetail}</span>
                         </b>
                       </td>
                       <td>
@@ -653,17 +652,7 @@ const ViewRequisition = () => {
                         <b>SENDER'S STAMP & SIGNATURE</b>
                       </td>
                     </tr>
-                    <tr>
-                      <td colSpan={2}>
-                        <b>
-                          FEEDBACK<span></span>
-                        </b>
-                        <br></br>
-                        <b>
-                          COMMENTS<span></span>
-                        </b>
-                      </td>
-                    </tr>
+                    <tr></tr>
                   </div>
                 </div>
               </div>
