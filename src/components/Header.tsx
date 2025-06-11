@@ -10,7 +10,9 @@ import { useEffect, useState } from "react";
 // const socket = io(`${import.meta.env.VITE_SOCKET_URL}`);
 
 
-const Header = () => {
+const Header = (props: any) => {
+
+    const { user } = props;
 
     const { toast, show } = useToast();
     const navigate = useNavigate();
@@ -214,7 +216,7 @@ const Header = () => {
                                 data-toggle="dropdown"
                                 id="profileDropdown"
                             >
-                                <img src="./assets/images/user.png" alt="profile" />
+                                <img src={user?.photo ? user?.photo : './assets/images/user.png'} alt="profile" />
                             </a>
                             <div
                                 className="dropdown-menu dropdown-menu-right navbar-dropdown"

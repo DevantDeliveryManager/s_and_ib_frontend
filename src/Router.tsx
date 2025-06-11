@@ -68,7 +68,7 @@ const Router = () => {
                     <Route path="createRequisition" element={checkPermission('create_requisition') ? <CreateRequisition /> : <AccessDenied />} />
                     <Route path='requisitionlist' element={checkPermission('requisition_list') ? <RequisitionList /> : <AccessDenied />} />
                     <Route path='viewRequisition/:requisitionId' element={checkPermission('requisition_list') ? <ViewRequisition /> : <AccessDenied />} />
-                    <Route path='AssignPartnerForRequisition/:requisitionId' element={checkPermission('requisition_list') ? <AssignPartnerForRequisition /> : <AccessDenied />} />
+                    <Route path='AssignPartnerForRequisition/:requisitionId' element={checkPermission('assign_delivery_partner') ? <AssignPartnerForRequisition /> : <AccessDenied />} />
 
                     {/* AUDIT REPORT */}
                     <Route path='loginLogs' element={checkPermission('login_report') ? <LoginLogs /> : <AccessDenied />} />

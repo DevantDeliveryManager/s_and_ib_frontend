@@ -30,12 +30,27 @@ const Location = () => {
 
     const saveLocationHandle = async () => {
         const emptyFields: any = [];
-        if (!formData.name) emptyFields.push("Name");
-        if (!formData.address) {
-            emptyFields.push("Address");
+        if (!formData.name.trim()) emptyFields.push("Name");
+        if (!formData.city.trim()) emptyFields.push("City");
+        if (!formData.pincode.trim()) emptyFields.push("Pincode");
+        if (!formData.address.trim()) emptyFields.push("Address");
+        if (!formData.ap1Name.trim()) emptyFields.push("Contact Person 1 Name");
+        if (!formData.ap1Phone.trim()) emptyFields.push("Contact Person 1 Phone");
+        if (!formData.ap2Name.trim()) emptyFields.push("Contact Person 2 Name");
+        if (!formData.ap2Phone.trim()) emptyFields.push("Contact Person 2 Phone");
+
+        if (formData.pincode && !/^\d{6}$/.test(formData.pincode.trim())) {
+            emptyFields.push("Valid Pincode (6 digits)");
+        }
+        const phonePattern = /^(\+?\d{10,15})$/;
+        if (formData.ap1Phone && !phonePattern.test(formData.ap1Phone.trim())) {
+            emptyFields.push("Valid Contact Person 1 Phone");
+        }
+        if (formData.ap2Phone && !phonePattern.test(formData.ap2Phone.trim())) {
+            emptyFields.push("Valid Contact Person 2 Phone");
         }
         if (emptyFields.length > 0) {
-            show("error", "Validation Failed", `Please fill in the required fields: ${emptyFields.join(", ")}`);
+            show("error", "Validation Failed", `Please fill in/enter valid: ${emptyFields.join(", ")}`);
             return;
         }
 
@@ -59,14 +74,31 @@ const Location = () => {
 
     const updateLocationHandle = async () => {
         const emptyFields: any = [];
-        if (!formData.name) emptyFields.push("Name");
-        if (!formData.address) {
-            emptyFields.push("Address");
+        if (!formData.name.trim()) emptyFields.push("Name");
+        if (!formData.city.trim()) emptyFields.push("City");
+        if (!formData.pincode.trim()) emptyFields.push("Pincode");
+        if (!formData.address.trim()) emptyFields.push("Address");
+        if (!formData.ap1Name.trim()) emptyFields.push("Contact Person 1 Name");
+        if (!formData.ap1Phone.trim()) emptyFields.push("Contact Person 1 Phone");
+        if (!formData.ap2Name.trim()) emptyFields.push("Contact Person 2 Name");
+        if (!formData.ap2Phone.trim()) emptyFields.push("Contact Person 2 Phone");
+
+        if (formData.pincode && !/^\d{6}$/.test(formData.pincode.trim())) {
+            emptyFields.push("Valid Pincode (6 digits)");
+        }
+        const phonePattern = /^(\+?\d{10,15})$/;
+        if (formData.ap1Phone && !phonePattern.test(formData.ap1Phone.trim())) {
+            emptyFields.push("Valid Contact Person 1 Phone");
+        }
+        if (formData.ap2Phone && !phonePattern.test(formData.ap2Phone.trim())) {
+            emptyFields.push("Valid Contact Person 2 Phone");
         }
         if (emptyFields.length > 0) {
-            show("error", "Validation Failed", `Please fill in the required fields: ${emptyFields.join(", ")}`);
+            show("error", "Validation Failed", `Please fill in/enter valid: ${emptyFields.join(", ")}`);
             return;
         }
+
+
         try {
             setLoading(true);
             const request: any = await updateLocationApi(id, formData);
@@ -103,7 +135,6 @@ const Location = () => {
         }
     }
 
-
     // const deleteLocationHandle = async (id: any) => {
     //         confirmDialog({
     //             message: 'Do you want to delete this record?',
@@ -133,7 +164,7 @@ const Location = () => {
 
     const statusUpdateEmployeeHandle = async (id: string, status: String) => {
         confirmDialog({
-            message: 'Do you want to update staus?',
+            message: 'Do you want to update status?',
             header: 'Delete Confirmation',
             icon: 'pi pi-info-circle',
             defaultFocus: 'reject',
@@ -158,18 +189,28 @@ const Location = () => {
         });
     }
     const handleEdit = (data: any) => {
-        setId(data._id);
-        setFormdata({
-            name: data.name,
-            city: data.city,
-            pincode: data.pincode,
-            address: data.address,
-            lat: data.lat,
-            long: data.long,
-            ap1Name: data.ap1Name,
-            ap1Phone: data.ap1Phone,
-            ap2Name: data.ap2Name,
-            ap2Phone: data.ap2Phone,
+        confirmDialog({
+            message: 'Do you want to edit?',
+            header: 'Delete Confirmation',
+            icon: 'pi pi-info-circle',
+            defaultFocus: 'reject',
+            acceptClassName: 'p-button-info',
+            draggable: false,
+            accept: async () => {
+                setId(data._id);
+                setFormdata({
+                    name: data.name || '',
+                    city: data.city || '',
+                    pincode: data.pincode || '',
+                    address: data.address || '',
+                    lat: data.lat || '',
+                    long: data.long || '',
+                    ap1Name: data.ap1Name || '',
+                    ap1Phone: data.ap1Phone || '',
+                    ap2Name: data.ap2Name || '',
+                    ap2Phone: data.ap2Phone || '',
+                });
+            }
         });
     }
     const handleCancle = () => {
@@ -210,7 +251,7 @@ const Location = () => {
                                     <h4 className="card-title">Save or Update Location</h4>
                                     <div className="forms-sample">
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Location Name</label>
+                                            <label htmlFor="exampleInputUsername1">Location Name<span className="text-danger">*</span></label>
                                             <input
                                                 type="text"
                                                 className="form-control"
@@ -221,7 +262,7 @@ const Location = () => {
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">City</label>
+                                            <label htmlFor="exampleInputUsername1">City<span className="text-danger">*</span></label>
                                             <input
                                                 type="text"
                                                 className="form-control"
@@ -232,7 +273,7 @@ const Location = () => {
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Pincode</label>
+                                            <label htmlFor="exampleInputUsername1">Pincode<span className="text-danger">*</span></label>
                                             <input
                                                 type="number"
                                                 className="form-control"
@@ -243,7 +284,7 @@ const Location = () => {
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Full Address</label>
+                                            <label htmlFor="exampleInputUsername1">Full Address<span className="text-danger">*</span></label>
                                             <textarea
                                                 className="form-control"
                                                 placeholder="Eg. About this Address"
@@ -255,7 +296,7 @@ const Location = () => {
                                         </div>
                                         <h5>Conatct Person 1</h5>
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Name</label>
+                                            <label htmlFor="exampleInputUsername1">Name<span className="text-danger">*</span></label>
                                             <input
                                                 type="text"
                                                 className="form-control"
@@ -266,7 +307,7 @@ const Location = () => {
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Phone</label>
+                                            <label htmlFor="exampleInputUsername1">Phone<span className="text-danger">*</span></label>
                                             <input
                                                 type="text"
                                                 className="form-control"
@@ -279,7 +320,7 @@ const Location = () => {
 
                                         <h5>Conatct Person 2</h5>
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Name</label>
+                                            <label htmlFor="exampleInputUsername1">Name<span className="text-danger">*</span></label>
                                             <input
                                                 type="text"
                                                 className="form-control"
@@ -290,7 +331,7 @@ const Location = () => {
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Phone</label>
+                                            <label htmlFor="exampleInputUsername1">Phone<span className="text-danger">*</span></label>
                                             <input
                                                 type="text"
                                                 className="form-control"
@@ -302,7 +343,7 @@ const Location = () => {
                                         </div>
 
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Lat</label>
+                                            <label htmlFor="exampleInputUsername1">Latitude</label>
                                             <input
                                                 type="number"
                                                 className="form-control"
@@ -313,7 +354,7 @@ const Location = () => {
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <label htmlFor="exampleInputUsername1">Long</label>
+                                            <label htmlFor="exampleInputUsername1">Longitude</label>
                                             <input
                                                 type="number"
                                                 className="form-control"

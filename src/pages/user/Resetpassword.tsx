@@ -40,6 +40,9 @@ const Resetpassword = () => {
             const response = await request.json();
             setLoading(false);
             if (request.status === 200) {
+                setConfirmPassword("");
+                setEmail("");
+                setPassword("");
                 show("success", "Success", response.message);
             } else {
                 show("error", "Error", response.message);

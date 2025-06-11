@@ -69,6 +69,19 @@ export const getRequisitionByIdApi = async (id: any) => {
     return request;
 }
 
+export const getRequisitionLogApi = async (id: any) => {
+    const options: object = {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getRequisitionLog/${id}`, options);
+    return request;
+}
+
 export const printRequisitionApi = async (id: any) => {
     const options: object = {
         method: 'GET',

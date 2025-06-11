@@ -35,7 +35,7 @@ const Layout = () => {
     return (
         <>
             <div className="container-scroller">
-                <Header />
+                <Header user={user}/>
                 <div className="container-fluid page-body-wrapper">
                     <Sidebar user={user} />
                     <div className="main-panel">

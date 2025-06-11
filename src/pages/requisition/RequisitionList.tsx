@@ -35,10 +35,9 @@ const RequisitionList = () => {
     const [originFromFilter, setOriginFromFilter] = useState("");
 
     const { rejectreason, isFetchRejectReasonSlice } = useSelector((state: any) => state.RejectReasonSlice);
-
-
     const { requisitions, isFetchRequisition } = useSelector((state: any) => state.RequisitionSlice);
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
+    
     const checkPermission = usePermissionCheck();
     const { formatDate } = useDateFormat();
     const { toast, show } = useToast();
@@ -223,9 +222,10 @@ const RequisitionList = () => {
                                 <DataTable
                                     value={filteredRequisitions}
                                     paginator
-                                    rows={5}
+                                    rows={10}
                                     rowsPerPageOptions={[5, 10, 25, 50]}
                                     tableStyle={{ minWidth: '50rem' }}
+                                    stripedRows={true}
                                 >
                                     <Column field="billNo" header="Bill No" style={{ width: '15%' }} />
                                     <Column field="uniqueNo" header="Unique No" style={{ width: '15%' }} />
@@ -305,11 +305,14 @@ const RequisitionList = () => {
                                                     style={{ cursor: 'pointer', margin: '5px', fontSize: 20 }}
                                                 />
 
-                                                <FaUserPlus
-                                                    onClick={() => navigate(`/AssignPartnerForRequisition/${rowData._id}`)}
-                                                    title="Assign Partner"
-                                                    style={{ cursor: 'pointer', margin: '5px', fontSize: 22 }}
-                                                />
+                                                {
+                                                    checkPermission('assign_delivery_partner') && <FaUserPlus
+                                                        onClick={() => navigate(`/AssignPartnerForRequisition/${rowData._id}`)}
+                                                        title="Assign Partner"
+                                                        style={{ cursor: 'pointer', margin: '5px', fontSize: 22 }}
+                                                    />
+                                                }
+
                                             </>
                                         )}
                                     />

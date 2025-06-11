@@ -1,5 +1,5 @@
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
-import { useEffect, useState } from "react"
+import { useEffect, useState } from "react";
 import { saveRequisitionApi } from "../../apis/requisition";
 import { useToast } from "../../hooks/useToast";
 import { Toast } from "primereact/toast";
@@ -7,11 +7,7 @@ import Loading from "../../components/Loading";
 import { useDispatch, useSelector } from "react-redux";
 import { getLocationionApi } from "../../apis/location";
 import { getLocation } from "../../redux/slices/Location";
-import { getEmployeeApi } from "../../apis/employee";
-import { getEmployee } from "../../redux/slices/EmployeeSlice";
 import { saveRequisition } from "../../redux/slices/RequisitionSlice";
-import { getRouteApi } from "../../apis/route";
-import { getRoute } from "../../redux/slices/RouteSlice";
 import { Dropdown } from "primereact/dropdown";
 import { FaPlus, FaXmark } from "react-icons/fa6";
 
@@ -26,11 +22,10 @@ const CreateRequisition = () => {
   const [products, setProducts] = useState<any>([{ productType: '', grossWeigth: '', unit: '', totalValue: '' }]);
 
   const [formData, setFormData] = useState({
-    billNo: '', requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', insuranceDetail: 'Covered by S&IB Services Private Limited', totalValue: 0, netWeight: 0, noOfPackages: '', additionalInfo: '', products: []
+    requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', insuranceDetail: 'Covered by S&IB Services Private Limited', totalValue: 0, netWeight: 0, noOfPackages: '', additionalInfo: 'N/A', products: []
   });
 
-
-  const [formError, setFormError] = useState({ billNo: false, requisitionDate: false, pickupTime: false, voucherNumber: false, productDescription: false, originFrom: false, shippedTo: false, insuranceDetail: false, totalValue: false, netWeight: false, noOfPackages: false, additionalInfo: false });
+  const [formError, setFormError] = useState({ requisitionDate: false, pickupTime: false, voucherNumber: false, productDescription: false, originFrom: false, shippedTo: false, insuranceDetail: false, totalValue: false, netWeight: false, noOfPackages: false, additionalInfo: false });
 
   const [originForm, setOriginForm] = useState<any>(null);
   const [shippedTo, setShippedTo] = useState<any>(null);
@@ -41,7 +36,6 @@ const CreateRequisition = () => {
   // =========== HOOKS ===========
   const { toast, show } = useToast();
   const dispatch = useDispatch();
-
 
 
   // =========== FOR SEARCHABLE DROPDOWN ============
@@ -116,9 +110,19 @@ const CreateRequisition = () => {
       return;
     }
 
-    const updatedProducts = [...products];
-    updatedProducts.splice(index, 1);
-    setProducts(updatedProducts);
+    confirmDialog({
+      message: 'Are you sure you want to remove?',
+      header: 'Save Confirmation',
+      icon: 'pi pi-info-circle',
+      defaultFocus: 'reject',
+      acceptClassName: 'p-button-danger',
+      draggable: false,
+      accept: async () => {
+        const updatedProducts = [...products];
+        updatedProducts.splice(index, 1);
+        setProducts(updatedProducts);
+      }
+    })
   }
 
   const handleChangeProduct = (e: any, index: number) => {
@@ -155,6 +159,12 @@ const CreateRequisition = () => {
       if (!fieldIsValid) isValid = false;
     }
     setFormError(errors);
+    if (!isValid) return;
+
+    if (products[products.length - 1].productType === '' || products[products.length - 1].grossWeigth === '' || products[products.length - 1].unit === '' || products[products.length - 1].totalValue === '') {
+      show("warn", "Sorry!", "Please fill last product details or remove it");
+      return;
+    }
 
     confirmDialog({
       message: 'Are you sure you want to save?',
@@ -171,9 +181,12 @@ const CreateRequisition = () => {
           if (request.status === 200) {
             dispatch(saveRequisition(response.requisition));
             show("success", "Done", response.message);
+            setProducts([]);
+            setSelectedReceiver(null);
+            setSelectedSender(null)
             setFormData(
               {
-                billNo: '', requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', insuranceDetail: 'Covered by S&IB Services Private Limited', totalValue: 0, netWeight: 0, noOfPackages: '', additionalInfo: '', products: []
+                requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', insuranceDetail: 'Covered by S&IB Services Private Limited', totalValue: 0, netWeight: 0, noOfPackages: '', additionalInfo: '', products: []
               }
             );
           } else {
@@ -239,11 +252,6 @@ const CreateRequisition = () => {
       shippedTo: shippedTo ? shippedTo.code : ''
     }));
   }, [originForm, shippedTo])
-
-  useEffect(() => {
-    console.log(formError);
-  }, [formError])
-
 
   useEffect(() => {
     if (isFetchLocation === false) {
@@ -323,7 +331,7 @@ const CreateRequisition = () => {
                                 }`}
                               name="pickupTime"
                               value={formData.pickupTime}
-                              onChange={(e) => handleChange(e)}>
+                              onChange={(e: any) => handleChange(e)}>
                               <option value="">Select time slot</option>
                               {timeSlots.map((slot: any, index: any) => (
                                 <option key={index} value={slot}>
@@ -474,7 +482,7 @@ const CreateRequisition = () => {
                                   </select>
                                 </div>
                               </div>
-                              <div className="col-lg-3">
+                              <div className="col-lg-2">
                                 <div className="form-group">
                                   <label htmlFor="Weight">
                                     Total Value
@@ -492,9 +500,16 @@ const CreateRequisition = () => {
                                 </div>
                               </div>
                               {products.length == index + 1 ? (
-                                <div className="col-lg-2">
+                                <div className="col-lg-2 d-flex mb-5">
                                   <a
-                                    className="btn btn-info mt-4  widthbutton"
+                                    className="btn btn-danger mt-4 mr-4"
+                                    onClick={() => removeProductField(index)}
+                                  >
+                                    <FaXmark />
+                                    Remove
+                                  </a>
+                                  <a
+                                    className="btn btn-info mt-4"
                                     onClick={addProductField}
                                   >
                                     <FaPlus />
@@ -614,9 +629,14 @@ const CreateRequisition = () => {
                               <Dropdown
                                 value={originForm}
                                 onChange={(e) => {
-                                  setOriginForm(e.value);
-                                  const selectedSender = location.find((x: any) => x._id === e.value.code);
-                                  setSelectedSender(selectedSender);
+                                  if ((e.value.code && shippedTo) && e.value.code === shippedTo.code) {
+                                    show("warn", "Warning!", "Sender Details & Receiver Details can not be same");
+                                    return;
+                                  } else {
+                                    setOriginForm(e.value);
+                                    const selectedSender = location.find((x: any) => x._id === e.value.code);
+                                    setSelectedSender(selectedSender);
+                                  }
                                 }}
                                 options={locations}
                                 optionLabel="name"
@@ -658,9 +678,14 @@ const CreateRequisition = () => {
                               <Dropdown
                                 value={shippedTo}
                                 onChange={(e) => {
-                                  setShippedTo(e.value);
-                                  const selectedReceiver = location.find((x: any) => x._id === e.value.code);
-                                  setSelectedReceiver(selectedReceiver);
+                                  if ((originForm && e.value.code) && originForm.code === e.value.code) {
+                                    show("warn", "Warning!", "Sender Details & Receiver Details can not be same");
+                                    return;
+                                  } else {
+                                    setShippedTo(e.value);
+                                    const selectedReceiver = location.find((x: any) => x._id === e.value.code);
+                                    setSelectedReceiver(selectedReceiver);
+                                  }
                                 }}
                                 options={locations}
                                 optionLabel="name"
@@ -678,6 +703,7 @@ const CreateRequisition = () => {
                             )}
                           </div>
 
+
                           {
                             selectedReceiver && (<>
                               <p className="mb-2">{selectedReceiver?.address}<br />KOLKATA-700054</p>
@@ -687,6 +713,30 @@ const CreateRequisition = () => {
                               </ul>
                             </>)
                           }
+                        </div>
+
+                        <div className="col-lg-12">
+                          <div className="form-group">
+                            <label htmlFor="packages">
+                              Aadditional Info
+                              <span className="text-danger">*</span>
+                            </label>
+                            <input
+                              id="packages"
+                              type="text"
+                              className={`form-control ${formError.additionalInfo ? "is-invalid" : ""
+                                }`}
+                              name="additionalInfo"
+                              value={formData.additionalInfo}
+                              placeholder="If needed any additional details otherwise N/A"
+                              onChange={(e) => handleChange(e)}
+                            />
+                            {formError.additionalInfo && (
+                              <p className="text-danger float-right mr-1">
+                                Additional Info is required
+                              </p>
+                            )}
+                          </div>
                         </div>
                       </div>
 
