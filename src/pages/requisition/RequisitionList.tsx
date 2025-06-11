@@ -37,7 +37,7 @@ const RequisitionList = () => {
     const { rejectreason, isFetchRejectReasonSlice } = useSelector((state: any) => state.RejectReasonSlice);
     const { requisitions, isFetchRequisition } = useSelector((state: any) => state.RequisitionSlice);
     const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
-    
+
     const checkPermission = usePermissionCheck();
     const { formatDate } = useDateFormat();
     const { toast, show } = useToast();
@@ -237,7 +237,7 @@ const RequisitionList = () => {
                                     <Column field="shippedTo.name" header="Shipped To " style={{ width: '20%' }} />
                                     <Column field="originFrom.name" header="Origin From  " style={{ width: '20%' }} />
 
-                                    <Column header="Status" style={{ width: '10%' }} body={(row) => (<>
+                                    {/* <Column header="Approve Status" style={{ width: '10%' }} body={(row) => (<>
                                         {
                                             <div className="btn-group">
                                                 {
@@ -290,6 +290,28 @@ const RequisitionList = () => {
                                                         <FaXmark /> Reject
                                                     </a>
                                                 </div>
+                                            </div>
+                                        }
+                                    </>)} /> */}
+
+                                    <Column header="Status" style={{ width: '10%' }} body={(row) => (<>
+                                        {
+                                            <div className="btn-group">
+                                                {row.status === "none" && (
+                                                    <button type="button" className="btn btn-warning">Created</button>
+                                                )}
+                                                {row.status === "shipped" && (
+                                                    <button type="button" className="btn btn-info">Shipped</button>
+                                                )}
+                                                {row.status === "inTransit" && (
+                                                    <button type="button" className="btn btn-warning">In Transit</button>
+                                                )}
+                                                {row.status === "delivered" && (
+                                                    <button type="button" className="btn btn-success">Delivered</button>
+                                                )}
+                                                {row.status === "completed" && (
+                                                    <button type="button" className="btn btn-success">Completed</button>
+                                                )}
                                             </div>
                                         }
                                     </>)} />
