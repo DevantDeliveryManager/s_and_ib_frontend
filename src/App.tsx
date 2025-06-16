@@ -1,4 +1,5 @@
 import AdminDashboard from "./components/Dashboard/AdminDashboard"
+import MapView from "./components/MapView"
 
 function App() {
 
@@ -9,7 +10,7 @@ function App() {
       </div>
 
       <AdminDashboard />
-
+      
       {/* <div className="row">
                 <div className="col-md-6 grid-margin stretch-card">
                   <div className="card">

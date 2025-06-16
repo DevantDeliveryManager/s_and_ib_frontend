@@ -7,9 +7,11 @@ import { Toast } from "primereact/toast";
 import { useToast } from "../../hooks/useToast";
 import useDateFormat from "../../hooks/useDateFormat";
 import { Chart } from "primereact/chart";
+import MapView from "../MapView";
 
 const AdminDashboard = () => {
   const [visible, setVisible] = useState(false);
+  const [visibleMap, setVisibleMap] = useState(false);
   const [requisitionId, setRequisitionId] = useState<any>(null);
   const [requisition, setRequisition] = useState<any>([]);
 
@@ -128,6 +130,7 @@ const AdminDashboard = () => {
                       <th scope="col">Origin From</th>
                       <th scope="col">Shipped To</th>
                       <th scope="col">Status</th>
+                      <th scope="col">Location</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -156,6 +159,7 @@ const AdminDashboard = () => {
                             {item.status}
                           </span>
                         </td>
+                        <td className="text-muted"></td>
                       </tr>
                     ))}
                   </tbody>
@@ -172,6 +176,8 @@ const AdminDashboard = () => {
         style={{ width: '35vw', height: 'auto' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={false}>
         <div className="row">
           <div className="timeline">
+
+            <button className="btn btn-success" onClick={() => { setVisible(false); setVisibleMap(true) }}>view in map</button>
 
             {requisition.map((item: any, index: any) => {
               return (
@@ -204,6 +210,13 @@ const AdminDashboard = () => {
             })}
 
           </div>
+        </div>
+      </Dialog>
+
+      <Dialog header={`Delivery Update of ${requisition[0]?.requisition?.billNo}`} visible={visibleMap} onHide={() => { if (!visibleMap) return; setVisibleMap(false); }}
+        style={{ width: '35vw', height: 'auto' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={false}>
+        <div className="row">
+          <MapView lat={22.6081} lng={88.3961} />
         </div>
       </Dialog>
     </>
