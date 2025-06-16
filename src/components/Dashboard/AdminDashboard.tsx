@@ -1,7 +1,7 @@
 import { Dialog } from "primereact/dialog";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getRequisitionApi, getRequisitionLogApi } from "../../apis/requisition";
+import { getLiveLocationApi, getRequisitionApi, getRequisitionLogApi } from "../../apis/requisition";
 import { getRequisition } from "../../redux/slices/RequisitionSlice";
 import { Toast } from "primereact/toast";
 import { useToast } from "../../hooks/useToast";
@@ -14,6 +14,7 @@ const AdminDashboard = () => {
   const [visibleMap, setVisibleMap] = useState(false);
   const [requisitionId, setRequisitionId] = useState<any>(null);
   const [requisition, setRequisition] = useState<any>([]);
+  const [currentLocation, setCurrentLocation] = useState<any>(null)
 
   const [chartData, setChartData] = useState({});
   const [chartOptions, setChartOptions] = useState({});
@@ -32,6 +33,25 @@ const AdminDashboard = () => {
 
       if (request.status === 200) {
         setRequisition(response.getData);
+      } else {
+        show("info", "Sorry!", response.message);
+      }
+    } catch (error: any) {
+      show("error", "Sorry!", error.message);
+    }
+  };
+
+  const getLiveLocationHandle = async () => {
+    try {
+      const request: any = await getLiveLocationApi(requisitionId);
+      const response = await request.json();
+
+      if (request.status === 200) {
+        console.log(response);
+        setCurrentLocation({ longitude: response.liveLocation.longitude, latitude: response.liveLocation.latitude })
+        setVisible(false);
+        setVisibleMap(true);
+        // setRequisition(response.getData);
       } else {
         show("info", "Sorry!", response.message);
       }
@@ -177,7 +197,7 @@ const AdminDashboard = () => {
         <div className="row">
           <div className="timeline">
 
-            <button className="btn btn-success" onClick={() => { setVisible(false); setVisibleMap(true) }}>view in map</button>
+            <button className="btn btn-success" onClick={getLiveLocationHandle}>view in map</button>
 
             {requisition.map((item: any, index: any) => {
               return (
@@ -216,7 +236,10 @@ const AdminDashboard = () => {
       <Dialog header={`Delivery Update of ${requisition[0]?.requisition?.billNo}`} visible={visibleMap} onHide={() => { if (!visibleMap) return; setVisibleMap(false); }}
         style={{ width: '35vw', height: 'auto' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={false}>
         <div className="row">
-          <MapView lat={22.6081} lng={88.3961} />
+          {
+            currentLocation ? (<MapView lat={currentLocation.latitude} lng={currentLocation.longitude} />) : <p>No data found</p>
+          }
+
         </div>
       </Dialog>
     </>

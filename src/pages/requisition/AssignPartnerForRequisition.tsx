@@ -63,7 +63,7 @@ const AssignPartnerForRequisition = () => {
             show("warn", "Warning!", "Please fill all the fields");
             return;
         }
-        setRouteList((prevData: any) => ([...prevData, { id: '', deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]));
+        setRouteList((prevData: any) => ([...prevData, { id: '', deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '', vehicleNo: '' }]));
     }
 
     const removeRoute = (index: number) => {
@@ -222,7 +222,7 @@ const AssignPartnerForRequisition = () => {
             eWayBill: modalData?.eWayBill,
             othersInfo: modalData?.othersInfo,
         }))
-        setRouteList(modalData?.routeList?.length > 0 ? modalData?.routeList : [{ id: '', deliveryPartner: '', pickupFrom: modalData?.originFrom?._id, pickupDate: formatDateForDateField(modalData?.requisitionDate || null), dropOutAt: modalData?.shippedTo?._id, dropOutDate: '' }])
+        setRouteList(modalData?.routeList?.length > 0 ? modalData?.routeList : [{ id: '', deliveryPartner: '', pickupFrom: modalData?.originFrom?._id, pickupDate: formatDateForDateField(modalData?.requisitionDate || null), dropOutAt: modalData?.shippedTo?._id, dropOutDate: '', vehicleNo: '' }])
     }, [modalData])
 
     useEffect(() => {
@@ -375,6 +375,23 @@ const AssignPartnerForRequisition = () => {
                                                         value={item.dropOutDate}
                                                         onChange={(e) => handleChangeRoute(e, index)}
                                                         readOnly={readOnly ? readOnly : !item.pickupDate || item.pickupDate === ""}
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div className="col-lg-3">
+                                                <div className="form-group">
+                                                    <label htmlFor="grossWeight">
+                                                        Vehicle Number<span className="text-danger">*</span>
+                                                    </label>
+                                                    <input
+                                                        id="grossWeight"
+                                                        type="text"
+                                                        className={`form-control ${item.vehicleNo ? "is-invalid" : ""
+                                                            }`}
+                                                        name="vehicleNo"
+                                                        value={item.vehicleNo}
+                                                        onChange={(e) => handleChangeRoute(e, index)}
+                                                        readOnly={readOnly}
                                                     />
                                                 </div>
                                             </div>
