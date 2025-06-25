@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api'
 
 
-function MapView(props) {
+function MapView(props: any) {
   const [center, setCenter] = useState({
     lat: 22.6081,
     lng: 88.3961,
@@ -25,7 +25,7 @@ function MapView(props) {
 
   const [map, setMap] = React.useState(null)
 
-  const onLoad = React.useCallback(map => {
+  const onLoad = React.useCallback((map: any) => {
     map.setOptions({
       mapTypeControlOptions: {
         position: window.google.maps.ControlPosition.TOP_LEFT,

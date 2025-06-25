@@ -1,5 +1,4 @@
 import AdminDashboard from "./components/Dashboard/AdminDashboard"
-import MapView from "./components/MapView"
 
 function App() {
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { getRequisitionApi, updateRequisitionApproveStatusApi } from "../../apis/requisition";
-import { FaCheck, FaPrint, FaUserPlus, FaXmark } from "react-icons/fa6";
+import { FaPrint, FaUserPlus } from "react-icons/fa6";
 import useDateFormat from "../../hooks/useDateFormat";
 import { ConfirmDialog } from "primereact/confirmdialog";
 import { useToast } from "../../hooks/useToast";
