@@ -10,7 +10,6 @@ import { getLocation } from "../../redux/slices/Location";
 import { saveRequisition } from "../../redux/slices/RequisitionSlice";
 import { Dropdown } from "primereact/dropdown";
 import { FaPlus, FaXmark } from "react-icons/fa6";
-import { RootState } from "../../redux/store";
 
 
 const CreateRequisition = () => {
