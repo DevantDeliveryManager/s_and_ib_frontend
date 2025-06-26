@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
 import { getRequisitionApi, updateRequisitionApproveStatusApi } from "../../apis/requisition";
-import { FaPrint, FaUserPlus } from "react-icons/fa6";
+import { FaEye, FaPrint, FaUserPlus } from "react-icons/fa6";
 import useDateFormat from "../../hooks/useDateFormat";
 import { ConfirmDialog } from "primereact/confirmdialog";
 import { useToast } from "../../hooks/useToast";
@@ -324,14 +324,22 @@ const RequisitionList = () => {
                                                 <FaPrint
                                                     onClick={() => navigate(`/viewRequisition/${rowData._id}`)}
                                                     title="View Requisition"
-                                                    style={{ cursor: 'pointer', margin: '5px', fontSize: 20 }}
+                                                    style={{ cursor: 'pointer', margin: '3px', fontSize: 20 }}
                                                 />
+
+                                                {
+                                                    checkPermission('view_assign_delivery_partner') && <FaEye
+                                                        onClick={() => navigate(`/ConsignmentView/${rowData._id}`)}
+                                                        title="Assign Partner"
+                                                        style={{ cursor: 'pointer', margin: '3px', fontSize: 22, color: 'green' }}
+                                                    />
+                                                }
 
                                                 {
                                                     checkPermission('assign_delivery_partner') && <FaUserPlus
                                                         onClick={() => navigate(`/AssignPartnerForRequisition/${rowData._id}`)}
                                                         title="Assign Partner"
-                                                        style={{ cursor: 'pointer', margin: '5px', fontSize: 22 }}
+                                                        style={{ cursor: 'pointer', margin: '3px', fontSize: 22, color: '#fcba0b' }}
                                                     />
                                                 }
 

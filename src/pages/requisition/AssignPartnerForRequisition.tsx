@@ -226,6 +226,11 @@ const AssignPartnerForRequisition = () => {
     }, [modalData])
 
     useEffect(() => {
+        console.log(routeList);
+    }, [routeList])
+
+
+    useEffect(() => {
         if (isFetchLocation === false) {
             getLocationionHandle();
         }
@@ -354,7 +359,7 @@ const AssignPartnerForRequisition = () => {
                                                             }`}
                                                         name="pickupDate"
                                                         // min={formData.requisitionDate}
-                                                        value={item.pickupDate}
+                                                        value={formatDateForDateField(item.pickupDate)}
                                                         onChange={(e) => handleChangeRoute(e, index)}
                                                         readOnly={readOnly}
                                                     />
@@ -372,7 +377,7 @@ const AssignPartnerForRequisition = () => {
                                                             }`}
                                                         min={item.pickupDate}
                                                         name="dropOutDate"
-                                                        value={item.dropOutDate}
+                                                        value={item.dropOutDate ? formatDateForDateField(item.dropOutDate) : ""}
                                                         onChange={(e) => handleChangeRoute(e, index)}
                                                         readOnly={readOnly ? readOnly : !item.pickupDate || item.pickupDate === ""}
                                                     />

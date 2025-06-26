@@ -8,6 +8,7 @@ import { useToast } from "../../hooks/useToast";
 import useDateFormat from "../../hooks/useDateFormat";
 import { Chart } from "primereact/chart";
 import MapView from "../MapView";
+import { FaLocationDot } from "react-icons/fa6";
 
 const AdminDashboard = () => {
   const [visible, setVisible] = useState(false);
@@ -150,7 +151,6 @@ const AdminDashboard = () => {
                       <th scope="col">Origin From</th>
                       <th scope="col">Shipped To</th>
                       <th scope="col">Status</th>
-                      <th scope="col">Location</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -179,7 +179,6 @@ const AdminDashboard = () => {
                             {item.status}
                           </span>
                         </td>
-                        <td className="text-muted"></td>
                       </tr>
                     ))}
                   </tbody>
@@ -194,11 +193,13 @@ const AdminDashboard = () => {
 
       <Dialog header={`Delivery Update of ${requisition[0]?.requisition?.billNo}`} visible={visible} onHide={() => { if (!visible) return; setVisible(false); }}
         style={{ width: '35vw', height: 'auto' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={false}>
+
+        <div className="row d-flex justify-content-end">
+          <button className="btn btn-success my-2" onClick={getLiveLocationHandle}><FaLocationDot /> view in map</button>
+        </div>
+
         <div className="row">
           <div className="timeline">
-
-            <button className="btn btn-success" onClick={getLiveLocationHandle}>view in map</button>
-
             {requisition.map((item: any, index: any) => {
               return (
                 index % 2 === 0 ? (

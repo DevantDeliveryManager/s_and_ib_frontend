@@ -10,6 +10,7 @@ import { getLocation } from "../../redux/slices/Location";
 import { saveRequisition } from "../../redux/slices/RequisitionSlice";
 import { Dropdown } from "primereact/dropdown";
 import { FaPlus, FaXmark } from "react-icons/fa6";
+import { RootState } from "../../redux/store";
 
 
 const CreateRequisition = () => {
@@ -32,6 +33,7 @@ const CreateRequisition = () => {
 
   // =========== GLOBAL STATES (REDUX) ============
   const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
+  const { user } = useSelector((state: any) => state.AuthSlice);
 
   // =========== HOOKS ===========
   const { toast, show } = useToast();
@@ -254,6 +256,9 @@ const CreateRequisition = () => {
   }, [originForm, shippedTo])
 
   useEffect(() => {
+    setOriginForm(user?.location ? { name: user?.location.name, code: user?.location._id } : null);
+    setSelectedSender(user?.location ? user?.location : null);
+
     if (isFetchLocation === false) {
       getLocationionHandle();
     }
