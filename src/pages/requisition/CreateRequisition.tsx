@@ -32,6 +32,7 @@ const CreateRequisition = () => {
 
   // =========== GLOBAL STATES (REDUX) ============
   const { location, isFetchLocation } = useSelector((state: any) => state.LocationSlice);
+  const { user } = useSelector((state: any) => state.AuthSlice);
 
   // =========== HOOKS ===========
   const { toast, show } = useToast();
@@ -183,7 +184,12 @@ const CreateRequisition = () => {
             show("success", "Done", response.message);
             setProducts([]);
             setSelectedReceiver(null);
-            setSelectedSender(null)
+            setShippedTo(null);
+
+            setOriginForm(user?.location ? { name: user?.location.name, code: user?.location._id } : null);
+            setSelectedSender(user?.location ? user?.location : null);
+
+
             setFormData(
               {
                 requisitionDate: '', pickupTime: '', voucherNumber: '', productDescription: '', originFrom: '', shippedTo: '', insuranceDetail: 'Covered by S&IB Services Private Limited', totalValue: 0, netWeight: 0, noOfPackages: '', additionalInfo: '', products: []
@@ -254,6 +260,9 @@ const CreateRequisition = () => {
   }, [originForm, shippedTo])
 
   useEffect(() => {
+    setOriginForm(user?.location ? { name: user?.location.name, code: user?.location._id } : null);
+    setSelectedSender(user?.location ? user?.location : null);
+
     if (isFetchLocation === false) {
       getLocationionHandle();
     }

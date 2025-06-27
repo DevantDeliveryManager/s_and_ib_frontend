@@ -82,6 +82,19 @@ export const getRequisitionLogApi = async (id: any) => {
     return request;
 }
 
+export const getLiveLocationApi = async (id: any) => {
+    const options: object = {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getLiveLocation/${id}`, options);
+    return request;
+}
+
 export const printRequisitionApi = async (id: any) => {
     const options: object = {
         method: 'GET',
@@ -92,5 +105,18 @@ export const printRequisitionApi = async (id: any) => {
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/printRequisition/${id}`, options);
+    return request;
+}
+
+export const cancelRequisitionApi = async (id: any) => {
+    const options: object = {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/cancelRequisition/${id}`, options);
     return request;
 }

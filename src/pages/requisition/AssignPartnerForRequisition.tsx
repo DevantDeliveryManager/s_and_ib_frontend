@@ -13,6 +13,7 @@ import { getRoute } from "../../redux/slices/RouteSlice";
 import { getEmployeeApi } from "../../apis/employee";
 import { getEmployee } from "../../redux/slices/EmployeeSlice";
 import useDateFormat from "../../hooks/useDateFormat";
+import { updateRequisition } from "../../redux/slices/RequisitionSlice";
 
 
 const AssignPartnerForRequisition = () => {
@@ -63,7 +64,7 @@ const AssignPartnerForRequisition = () => {
             show("warn", "Warning!", "Please fill all the fields");
             return;
         }
-        setRouteList((prevData: any) => ([...prevData, { id: '', deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '' }]));
+        setRouteList((prevData: any) => ([...prevData, { id: '', deliveryPartner: '', pickupFrom: '', pickupDate: '', dropOutAt: '', dropOutDate: '', vehicleNo: '' }]));
     }
 
     const removeRoute = (index: number) => {
@@ -115,6 +116,7 @@ const AssignPartnerForRequisition = () => {
                     const response = await request.json();
                     if (request.status === 200) {
                         setModalData(response.requisition[0])
+                        dispatch(updateRequisition(response.requisition[0]));
                         show("success", "Done", response.message);
                     } else {
                         show("info", "Sorry!", response.message);
@@ -222,8 +224,13 @@ const AssignPartnerForRequisition = () => {
             eWayBill: modalData?.eWayBill,
             othersInfo: modalData?.othersInfo,
         }))
-        setRouteList(modalData?.routeList?.length > 0 ? modalData?.routeList : [{ id: '', deliveryPartner: '', pickupFrom: modalData?.originFrom?._id, pickupDate: formatDateForDateField(modalData?.requisitionDate || null), dropOutAt: modalData?.shippedTo?._id, dropOutDate: '' }])
+        setRouteList(modalData?.routeList?.length > 0 ? modalData?.routeList : [{ id: '', deliveryPartner: '', pickupFrom: modalData?.originFrom?._id, pickupDate: formatDateForDateField(modalData?.requisitionDate || null), dropOutAt: modalData?.shippedTo?._id, dropOutDate: '', vehicleNo: '' }])
     }, [modalData])
+
+    useEffect(() => {
+        console.log(routeList);
+    }, [routeList])
+
 
     useEffect(() => {
         if (isFetchLocation === false) {
@@ -354,7 +361,7 @@ const AssignPartnerForRequisition = () => {
                                                             }`}
                                                         name="pickupDate"
                                                         // min={formData.requisitionDate}
-                                                        value={item.pickupDate}
+                                                        value={formatDateForDateField(item.pickupDate)}
                                                         onChange={(e) => handleChangeRoute(e, index)}
                                                         readOnly={readOnly}
                                                     />
@@ -372,9 +379,26 @@ const AssignPartnerForRequisition = () => {
                                                             }`}
                                                         min={item.pickupDate}
                                                         name="dropOutDate"
-                                                        value={item.dropOutDate}
+                                                        value={item.dropOutDate ? formatDateForDateField(item.dropOutDate) : ""}
                                                         onChange={(e) => handleChangeRoute(e, index)}
                                                         readOnly={readOnly ? readOnly : !item.pickupDate || item.pickupDate === ""}
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div className="col-lg-3">
+                                                <div className="form-group">
+                                                    <label htmlFor="grossWeight">
+                                                        Vehicle Number<span className="text-danger">*</span>
+                                                    </label>
+                                                    <input
+                                                        id="grossWeight"
+                                                        type="text"
+                                                        className={`form-control ${item.vehicleNo ? "is-invalid" : ""
+                                                            }`}
+                                                        name="vehicleNo"
+                                                        value={item.vehicleNo}
+                                                        onChange={(e) => handleChangeRoute(e, index)}
+                                                        readOnly={readOnly}
                                                     />
                                                 </div>
                                             </div>

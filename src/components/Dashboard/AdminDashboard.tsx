@@ -1,17 +1,21 @@
 import { Dialog } from "primereact/dialog";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getRequisitionApi, getRequisitionLogApi } from "../../apis/requisition";
+import { getLiveLocationApi, getRequisitionApi, getRequisitionLogApi } from "../../apis/requisition";
 import { getRequisition } from "../../redux/slices/RequisitionSlice";
 import { Toast } from "primereact/toast";
 import { useToast } from "../../hooks/useToast";
 import useDateFormat from "../../hooks/useDateFormat";
 import { Chart } from "primereact/chart";
+import MapView from "../MapView";
+import { FaLocationDot } from "react-icons/fa6";
 
 const AdminDashboard = () => {
   const [visible, setVisible] = useState(false);
+  const [visibleMap, setVisibleMap] = useState(false);
   const [requisitionId, setRequisitionId] = useState<any>(null);
   const [requisition, setRequisition] = useState<any>([]);
+  const [currentLocation, setCurrentLocation] = useState<any>(null)
 
   const [chartData, setChartData] = useState({});
   const [chartOptions, setChartOptions] = useState({});
@@ -30,6 +34,25 @@ const AdminDashboard = () => {
 
       if (request.status === 200) {
         setRequisition(response.getData);
+      } else {
+        show("info", "Sorry!", response.message);
+      }
+    } catch (error: any) {
+      show("error", "Sorry!", error.message);
+    }
+  };
+
+  const getLiveLocationHandle = async () => {
+    try {
+      const request: any = await getLiveLocationApi(requisitionId);
+      const response = await request.json();
+
+      if (request.status === 200) {
+        console.log(response);
+        setCurrentLocation({ longitude: response.liveLocation.longitude, latitude: response.liveLocation.latitude })
+        setVisible(false);
+        setVisibleMap(true);
+        // setRequisition(response.getData);
       } else {
         show("info", "Sorry!", response.message);
       }
@@ -64,7 +87,7 @@ const AdminDashboard = () => {
   }, []);
 
   useEffect(() => {
-    const pending = requisitions.filter((x: any) => x.status === 'none').length;
+    const pending = requisitions.filter((x: any) => x.status === 'pending').length;
     const inTransit = requisitions.filter((x: any) => x.status === 'shipped').length;
     const complete = requisitions.filter((x: any) => x.status === 'delivered').length;
 
@@ -150,7 +173,9 @@ const AdminDashboard = () => {
                               ? 'bg-success text-white'
                               : item.status === 'shipped'
                                 ? 'bg-info text-white'
-                                : 'bg-warning text-white'
+                                : item.status === 'cancel'
+                                  ? 'bg-danger text-white'
+                                  : 'bg-warning text-white'
                               }`}
                           >
                             {item.status}
@@ -170,9 +195,16 @@ const AdminDashboard = () => {
 
       <Dialog header={`Delivery Update of ${requisition[0]?.requisition?.billNo}`} visible={visible} onHide={() => { if (!visible) return; setVisible(false); }}
         style={{ width: '35vw', height: 'auto' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={false}>
+
+        {
+          requisition[0]?.status == 'shipped' &&
+          <div className="row d-flex justify-content-end">
+            <button className="btn btn-success my-2" onClick={getLiveLocationHandle}><FaLocationDot /> view in map</button>
+          </div>
+        }
+
         <div className="row">
           <div className="timeline">
-
             {requisition.map((item: any, index: any) => {
               return (
                 index % 2 === 0 ? (
@@ -204,6 +236,16 @@ const AdminDashboard = () => {
             })}
 
           </div>
+        </div>
+      </Dialog>
+
+      <Dialog header={`Delivery Update of ${requisition[0]?.requisition?.billNo}`} visible={visibleMap} onHide={() => { if (!visibleMap) return; setVisibleMap(false); }}
+        style={{ width: '35vw', height: 'auto' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={false}>
+        <div className="row">
+          {
+            currentLocation ? (<MapView lat={currentLocation.latitude} lng={currentLocation.longitude} />) : <p>No data found</p>
+          }
+
         </div>
       </Dialog>
     </>
