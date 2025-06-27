@@ -13,6 +13,7 @@ import { getRoute } from "../../redux/slices/RouteSlice";
 import { getEmployeeApi } from "../../apis/employee";
 import { getEmployee } from "../../redux/slices/EmployeeSlice";
 import useDateFormat from "../../hooks/useDateFormat";
+import { updateRequisition } from "../../redux/slices/RequisitionSlice";
 
 
 const AssignPartnerForRequisition = () => {
@@ -115,6 +116,7 @@ const AssignPartnerForRequisition = () => {
                     const response = await request.json();
                     if (request.status === 200) {
                         setModalData(response.requisition[0])
+                        dispatch(updateRequisition(response.requisition[0]));
                         show("success", "Done", response.message);
                     } else {
                         show("info", "Sorry!", response.message);

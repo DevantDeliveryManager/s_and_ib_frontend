@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { DataTable } from "primereact/datatable";
 import { Column } from "primereact/column";
-import { getRequisitionApi, updateRequisitionApproveStatusApi } from "../../apis/requisition";
-import { FaEye, FaPrint, FaUserPlus } from "react-icons/fa6";
+import { cancelRequisitionApi, getRequisitionApi, updateRequisitionApproveStatusApi } from "../../apis/requisition";
+import { FaCircleXmark, FaEye, FaPrint, FaUserPlus } from "react-icons/fa6";
 import useDateFormat from "../../hooks/useDateFormat";
-import { ConfirmDialog } from "primereact/confirmdialog";
+import { confirmDialog, ConfirmDialog } from "primereact/confirmdialog";
 import { useToast } from "../../hooks/useToast";
 import { Toast } from "primereact/toast";
 import Loading from "../../components/Loading";
@@ -44,6 +44,35 @@ const RequisitionList = () => {
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
+
+
+    const cancelRequisitionHandle = (id: String) => {
+        confirmDialog({
+            message: 'Are you sure you want to cancel?',
+            header: 'Save Confirmation',
+            icon: 'pi pi-info-circle',
+            defaultFocus: 'reject',
+            acceptClassName: 'p-button-danger',
+            draggable: false,
+            accept: async () => {
+                setLoading(true);
+                try {
+                    const request: any = await cancelRequisitionApi(id);
+                    const response = await request.json();
+                    if (request.status === 200) {
+                        dispatch(updateRequisition(response.requisitionData));
+                        show("success", "Done", response.message);
+                    } else {
+                        show("info", "Sorry!", response.message);
+                    }
+                } catch (error: any) {
+                    show("error", "Sorry!", error.message);
+                } finally {
+                    setLoading(false);
+                }
+            }
+        })
+    }
 
     const updateRequisitionApproveStatusHandle = async () => {
         if (!remarks || remarks.trim() === "") {
@@ -297,8 +326,8 @@ const RequisitionList = () => {
                                     <Column header="Status" style={{ width: '10%' }} body={(row) => (<>
                                         {
                                             <div className="btn-group">
-                                                {row.status === "none" && (
-                                                    <button type="button" className="btn btn-warning">Created</button>
+                                                {row.status === "pending" && (
+                                                    <button type="button" className="btn btn-warning">Pending</button>
                                                 )}
                                                 {row.status === "shipped" && (
                                                     <button type="button" className="btn btn-info">Shipped</button>
@@ -312,6 +341,9 @@ const RequisitionList = () => {
                                                 {row.status === "completed" && (
                                                     <button type="button" className="btn btn-success">Completed</button>
                                                 )}
+                                                {row.status === "cancel" && (
+                                                    <button type="button" className="btn btn-danger">Canceled</button>
+                                                )}
                                             </div>
                                         }
                                     </>)} />
@@ -321,11 +353,13 @@ const RequisitionList = () => {
                                         style={{ width: '20%' }}
                                         body={(rowData: any) => (
                                             <>
-                                                <FaPrint
-                                                    onClick={() => navigate(`/viewRequisition/${rowData._id}`)}
-                                                    title="View Requisition"
-                                                    style={{ cursor: 'pointer', margin: '3px', fontSize: 20 }}
-                                                />
+                                                {
+                                                    rowData.status != 'cancel' && <FaPrint
+                                                        onClick={() => navigate(`/viewRequisition/${rowData._id}`)}
+                                                        title="View Requisition"
+                                                        style={{ cursor: 'pointer', margin: '3px', fontSize: 20 }}
+                                                    />
+                                                }
 
                                                 {
                                                     checkPermission('view_assign_delivery_partner') && <FaEye
@@ -336,10 +370,18 @@ const RequisitionList = () => {
                                                 }
 
                                                 {
-                                                    checkPermission('assign_delivery_partner') && <FaUserPlus
+                                                    checkPermission('assign_delivery_partner') && rowData.assignedPartner == false && rowData.status == 'pending' && <FaUserPlus
                                                         onClick={() => navigate(`/AssignPartnerForRequisition/${rowData._id}`)}
                                                         title="Assign Partner"
                                                         style={{ cursor: 'pointer', margin: '3px', fontSize: 22, color: '#fcba0b' }}
+                                                    />
+                                                }
+
+                                                {
+                                                    checkPermission('assign_delivery_partner') && rowData.status != 'cancel' && rowData.assignedPartner == false && <FaCircleXmark
+                                                        onClick={() => cancelRequisitionHandle(rowData._id)}
+                                                        title="Assign Partner"
+                                                        style={{ cursor: 'pointer', margin: '3px', fontSize: 20, color: 'red' }}
                                                     />
                                                 }
 

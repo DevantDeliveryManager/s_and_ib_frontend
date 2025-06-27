@@ -31,7 +31,7 @@ const ViewRequisition = () => {
   const { requisitionId } = useParams();
   const dispatch = useDispatch();
   const { toast, show } = useToast();
-  const { formatDatePlain } = useDateFormat();
+  const { formatDatePlain, formatDateTime } = useDateFormat();
 
   const printRequisitionHandle = async () => {
     try {
@@ -108,9 +108,9 @@ const ViewRequisition = () => {
       ) : (
         <div>
           {checkPermission("print_consignment") &&
-          requisition.approveStatus === "Approved" ? (
+            requisition.approveStatus === "Approved" ? (
             checkPermission("no_limit_print_consignment") ||
-            requisition.printCount < 2 ? (
+              requisition.printCount < 2 ? (
               <div className="d-flex justify-content-end">
                 <button
                   className="btn btn-success mb-4"
@@ -299,8 +299,8 @@ const ViewRequisition = () => {
                       </td>
                       <td>
                         <b>
-                          NUMBER OF PIECES:
-                          <span>{requisition?.noOfPackages}</span>
+                          CONSIGNMENT CREATED AT:
+                          <span>{formatDateTime(requisition?.createdAt)}</span>
                         </b>
                       </td>
                     </tr>
@@ -318,6 +318,10 @@ const ViewRequisition = () => {
                         <br></br>
                         <b>
                           TOTAL VALUE: <span>₹ {requisition?.totalValue}</span>
+                        </b>
+                        <br></br>
+                        <b>
+                          NUMBER OF PACKAGE: <span>{requisition?.noOfPackages}</span>
                         </b>
                         <br></br>
                         <br></br>
@@ -561,7 +565,7 @@ const ViewRequisition = () => {
                       <td>
                         <b>
                           NUMBER OF PIECES:
-                          <span>{requisition?.noOfPackages}</span>
+                          <span>{formatDateTime(requisition?.createdAt)}</span>
                         </b>
                       </td>
                     </tr>
@@ -582,12 +586,13 @@ const ViewRequisition = () => {
                           TOTAL VALUE: <span>₹ {requisition?.totalValue}</span>
                         </b>
                         <br></br>
+                        <b>
+                          NUMBER OF PACKAGE: <span>{requisition?.noOfPackages}</span>
+                        </b>
+                        <br></br>
                         <br></br>
                         <br></br>
                         <b>CHARBEALABEL WEIGHT</b>
-                        <br></br>
-                        <br></br>
-                        <br></br>
                         <br></br>
                         <br></br>
                       </td>

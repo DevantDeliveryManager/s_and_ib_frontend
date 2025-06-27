@@ -87,7 +87,7 @@ const AdminDashboard = () => {
   }, []);
 
   useEffect(() => {
-    const pending = requisitions.filter((x: any) => x.status === 'none').length;
+    const pending = requisitions.filter((x: any) => x.status === 'pending').length;
     const inTransit = requisitions.filter((x: any) => x.status === 'shipped').length;
     const complete = requisitions.filter((x: any) => x.status === 'delivered').length;
 
@@ -173,7 +173,9 @@ const AdminDashboard = () => {
                               ? 'bg-success text-white'
                               : item.status === 'shipped'
                                 ? 'bg-info text-white'
-                                : 'bg-warning text-white'
+                                : item.status === 'cancel'
+                                  ? 'bg-danger text-white'
+                                  : 'bg-warning text-white'
                               }`}
                           >
                             {item.status}
@@ -194,9 +196,12 @@ const AdminDashboard = () => {
       <Dialog header={`Delivery Update of ${requisition[0]?.requisition?.billNo}`} visible={visible} onHide={() => { if (!visible) return; setVisible(false); }}
         style={{ width: '35vw', height: 'auto' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={false}>
 
-        <div className="row d-flex justify-content-end">
-          <button className="btn btn-success my-2" onClick={getLiveLocationHandle}><FaLocationDot /> view in map</button>
-        </div>
+        {
+          requisition[0]?.status == 'shipped' &&
+          <div className="row d-flex justify-content-end">
+            <button className="btn btn-success my-2" onClick={getLiveLocationHandle}><FaLocationDot /> view in map</button>
+          </div>
+        }
 
         <div className="row">
           <div className="timeline">
