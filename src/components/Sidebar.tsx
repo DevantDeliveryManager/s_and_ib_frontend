@@ -225,7 +225,7 @@ const Sidebar = (props: any) => {
                     } */}
 
                     {
-                        checkPermission('audit_report') ? (
+                        checkPermission('report') ? (
                             <li className="nav-item">
                                 <a
                                     className="nav-link"
@@ -235,10 +235,42 @@ const Sidebar = (props: any) => {
                                     aria-controls="report"
                                 >
                                     <i className="fa-solid fa-list menu-icon" />
-                                    <span className="menu-title">Audit Report</span>
+                                    <span className="menu-title">Report</span>
                                     <i className="menu-arrow" />
                                 </a>
                                 <div className="collapse" id="report">
+                                    <ul className="nav flex-column sub-menu">
+                                        {
+                                            checkPermission('mis_report') ? (
+                                                <li className="nav-item d-none d-lg-block">
+                                                    <NavLink to={'/mis'} className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+                                                        <i className="fa-solid fa-calendar sub-menu-icon" />
+                                                        MIS
+                                                    </NavLink>
+                                                </li>
+                                            ) : null
+                                        }
+                                    </ul>
+                                </div>
+                            </li>
+                        ) : null
+                    }
+
+                    {
+                        checkPermission('audit_report') ? (
+                            <li className="nav-item">
+                                <a
+                                    className="nav-link"
+                                    data-toggle="collapse"
+                                    href="#audit_report"
+                                    aria-expanded="false"
+                                    aria-controls="audit_report"
+                                >
+                                    <i className="fa-solid fa-list menu-icon" />
+                                    <span className="menu-title">Audit Report</span>
+                                    <i className="menu-arrow" />
+                                </a>
+                                <div className="collapse" id="audit_report">
                                     <ul className="nav flex-column sub-menu">
                                         {
                                             checkPermission('requisition_log_report') ? (

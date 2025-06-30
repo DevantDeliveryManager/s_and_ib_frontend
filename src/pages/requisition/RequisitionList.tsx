@@ -378,7 +378,7 @@ const RequisitionList = () => {
                                                 }
 
                                                 {
-                                                    checkPermission('assign_delivery_partner') && rowData.status != 'cancel' && rowData.assignedPartner == false && <FaCircleXmark
+                                                    checkPermission('cancel_requisition') && rowData.status != 'cancel' && rowData.assignedPartner == false && <FaCircleXmark
                                                         onClick={() => cancelRequisitionHandle(rowData._id)}
                                                         title="Assign Partner"
                                                         style={{ cursor: 'pointer', margin: '3px', fontSize: 20, color: 'red' }}
