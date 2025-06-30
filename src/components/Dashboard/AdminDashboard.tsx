@@ -124,6 +124,11 @@ const AdminDashboard = () => {
     setChartOptions(options);
   }, [requisitions]);
 
+  useEffect(() => {
+    console.log(requisition);
+  }, [requisition])
+  
+
 
   return (
     <>
@@ -197,7 +202,7 @@ const AdminDashboard = () => {
         style={{ width: '35vw', height: 'auto' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={false}>
 
         {
-          requisition[0]?.status == 'shipped' &&
+          requisition[0]?.requisition?.status == 'shipped' &&
           <div className="row d-flex justify-content-end">
             <button className="btn btn-success my-2" onClick={getLiveLocationHandle}><FaLocationDot /> view in map</button>
           </div>
