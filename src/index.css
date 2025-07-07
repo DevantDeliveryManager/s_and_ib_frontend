@@ -1,5 +1,6 @@
 body{
     font-family:"Roboto", sans-serif;
+    user-select: none;
 }
 .requisheader{
     text-align: center;
@@ -127,7 +128,7 @@ body{
     font-weight: 500;
 }
 .nh{
-  margin-top: 20px;
+  margin-top: 160px;
 }
 .newheighttd{
   height: 100px;

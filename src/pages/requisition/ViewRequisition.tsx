@@ -394,7 +394,10 @@ const ViewRequisition = () => {
                   </div>
                 </div>
               </div>
+
+
               <div className="tablerexquisitform nh">
+                <hr style={{ border: 'none', borderTop: '2px dashed #000' }} />
                 <div className="logoimg">
                   <img
                     src="./assets/images/sib-logo-2023-min.webp"
