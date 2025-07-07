@@ -95,6 +95,19 @@ export const getLiveLocationApi = async (id: any) => {
     return request;
 }
 
+export const getLiveLocationAllApi = async () => {
+    const options: object = {
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+    };
+
+    const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getLiveLocationAll`, options);
+    return request;
+}
+
 export const printRequisitionApi = async (id: any) => {
     const options: object = {
         method: 'GET',

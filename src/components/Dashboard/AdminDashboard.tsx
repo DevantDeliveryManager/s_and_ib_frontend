@@ -1,7 +1,7 @@
 import { Dialog } from "primereact/dialog";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getLiveLocationApi, getRequisitionApi, getRequisitionLogApi } from "../../apis/requisition";
+import { getLiveLocationAllApi, getLiveLocationApi, getRequisitionApi, getRequisitionLogApi } from "../../apis/requisition";
 import { getRequisition } from "../../redux/slices/RequisitionSlice";
 import { Toast } from "primereact/toast";
 import { useToast } from "../../hooks/useToast";
@@ -9,6 +9,8 @@ import useDateFormat from "../../hooks/useDateFormat";
 import { Chart } from "primereact/chart";
 import MapView from "../MapView";
 import { FaLocationDot } from "react-icons/fa6";
+import VehicleCard from "./VehicleCard";
+import usePermissionCheck from "../../hooks/usePermissionCheck";
 
 const AdminDashboard = () => {
   const [visible, setVisible] = useState(false);
@@ -16,6 +18,8 @@ const AdminDashboard = () => {
   const [requisitionId, setRequisitionId] = useState<any>(null);
   const [requisition, setRequisition] = useState<any>([]);
   const [currentLocation, setCurrentLocation] = useState<any>(null)
+  // @ts-ignore
+  const [liveLocation, setLiveLocation] = useState([]);
 
   const [chartData, setChartData] = useState({});
   const [chartOptions, setChartOptions] = useState({});
@@ -25,7 +29,7 @@ const AdminDashboard = () => {
   const dispatch = useDispatch();
   const { toast, show } = useToast();
   const { formatDateTime } = useDateFormat();
-
+  const checkPermission = usePermissionCheck();
 
   const getRequisitionByIdHandle = async () => {
     try {
@@ -61,6 +65,25 @@ const AdminDashboard = () => {
     }
   };
 
+  const getLiveLocationAllHandle = async () => {
+    try {
+      const request: any = await getLiveLocationAllApi();
+      const response = await request.json();
+
+      if (request.status === 200) {
+        setLiveLocation(response.liveLocation)
+      } else {
+        show("info", "Sorry!", response.message);
+      }
+    } catch (error: any) {
+      show("error", "Sorry!", error.message);
+    }
+  };
+
+  // setInterval(() => {
+  //   getLiveLocationAllHandle();
+  // }, 5000);
+
   const getRequisitionHandle = async () => {
     try {
       const request: any = await getRequisitionApi();
@@ -84,6 +107,12 @@ const AdminDashboard = () => {
     if (isFetchRequisition === false) {
       getRequisitionHandle();
     }
+
+    getLiveLocationAllHandle();
+
+    setInterval(() => {
+      getLiveLocationAllHandle();
+    }, 30000);
   }, []);
 
   useEffect(() => {
@@ -124,79 +153,84 @@ const AdminDashboard = () => {
     setChartOptions(options);
   }, [requisitions]);
 
-  useEffect(() => {
-    console.log(requisition);
-  }, [requisition])
-  
-
 
   return (
     <>
       <Toast ref={toast} />
-      <div className="row">
 
-        <div className="col-md-4 grid-margin stretch-card">
-          <div className="card flex justify-content-center">
-            <Chart type="pie" data={chartData} options={chartOptions} className="w-full md:w-30rem" />
+      {
+        checkPermission('dashboard_data') &&
+        <div className="row">
+          <div className="col-md-4 grid-margin stretch-card">
+            <div className="card flex justify-content-center">
+              <Chart type="pie" data={chartData} options={chartOptions} className="w-full md:w-30rem" />
+            </div>
           </div>
-        </div>
 
-        <div className="col-md-8 grid-margin stretch-card">
-          <div className="card">
-            <div className="card-body">
-              {/* <h4 className="card-title">
+          <div className="col-md-8 grid-margin stretch-card">
+            <div className="card">
+              <div className="card-body">
+                {/* <h4 className="card-title">
                 <i className="fas fa-table" />
                 Consignments Update
               </h4> */}
-              <div className="table-responsive" style={{ maxHeight: '40vh', overflow: 'auto' }}>
-                <table className="table table-hover align-middle table-striped">
-                  <thead className="table-light">
-                    <tr>
-                      <th scope="col">Bill No.</th>
-                      <th scope="col">Origin From</th>
-                      <th scope="col">Shipped To</th>
-                      <th scope="col">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {requisitions.slice(0, 20).map((item: any) => (
-                      <tr
-                        key={item._id}
-                        onClick={() => {
-                          setRequisitionId(item._id);
-                          setVisible(true);
-                        }}
-                        style={{ cursor: 'pointer', transition: 'background-color 0.2s' }}
-                        className="table-row"
-                      >
-                        <td className="fw-semibold">{item.billNo}</td>
-                        <td className="text-muted">{item.originFrom?.name || '-'}</td>
-                        <td className="text-muted">{item.shippedTo?.name || '-'}</td>
-                        <td>
-                          <span
-                            className={`badge rounded-pill px-3 py-2 text-uppercase ${item.status === 'delivered'
-                              ? 'bg-success text-white'
-                              : item.status === 'shipped'
-                                ? 'bg-info text-white'
-                                : item.status === 'cancel'
-                                  ? 'bg-danger text-white'
-                                  : 'bg-warning text-white'
-                              }`}
-                          >
-                            {item.status}
-                          </span>
-                        </td>
+                <div className="table-responsive" style={{ maxHeight: '40vh', overflow: 'auto' }}>
+                  <table className="table table-hover align-middle table-striped">
+                    <thead className="table-light">
+                      <tr>
+                        <th scope="col">Bill No.</th>
+                        <th scope="col">Origin From</th>
+                        <th scope="col">Shipped To</th>
+                        <th scope="col">Status</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {requisitions.slice(0, 20).map((item: any) => (
+                        <tr
+                          key={item._id}
+                          onClick={() => {
+                            setRequisitionId(item._id);
+                            setVisible(true);
+                          }}
+                          style={{ cursor: 'pointer', transition: 'background-color 0.2s' }}
+                          className="table-row"
+                        >
+                          <td className="fw-semibold">{item.billNo}</td>
+                          <td className="text-muted">{item.originFrom?.name || '-'}</td>
+                          <td className="text-muted">{item.shippedTo?.name || '-'}</td>
+                          <td>
+                            <span
+                              className={`badge rounded-pill px-3 py-2 text-uppercase ${item.status === 'delivered'
+                                ? 'bg-success text-white'
+                                : item.status === 'shipped'
+                                  ? 'bg-info text-white'
+                                  : item.status === 'cancel'
+                                    ? 'bg-danger text-white'
+                                    : 'bg-warning text-white'
+                                }`}
+                            >
+                              {item.status}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-
             </div>
           </div>
         </div>
+      }
 
-      </div>
+      {
+        checkPermission('live_tracking') && (
+          liveLocation.length > 0
+            ? liveLocation.map((x: any) => <VehicleCard vehicle={x} key={x._id} />)
+            : <h4 className="text-center">No shipments are active right now.</h4>
+        )
+      }
+
 
       <Dialog header={`Delivery Update of ${requisition[0]?.requisition?.billNo}`} visible={visible} onHide={() => { if (!visible) return; setVisible(false); }}
         style={{ width: '35vw', height: 'auto' }} breakpoints={{ '960px': '75vw', '641px': '100vw' }} position='top' draggable={false}>
