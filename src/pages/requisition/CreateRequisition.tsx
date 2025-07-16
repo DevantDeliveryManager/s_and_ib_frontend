@@ -231,9 +231,19 @@ const CreateRequisition = () => {
 
   useEffect(() => {
     const totalValue = products.reduce((acc: number, product: any) => acc + (product.totalValue ? parseFloat(product.totalValue) : 0), 0);
-    const netWeight = products.reduce((acc: number, product: any) => {
-      return acc + (product.grossWeigth && product.unit ? (product.unit === 'Carat' ? parseInt(product.grossWeigth) / 5 : parseInt(product.grossWeigth)) : 0)
-    }, 0)
+    // const netWeight = products.reduce((acc: number, product: any) => {
+    //   return acc + (product.grossWeigth && product.unit ? (product.unit === 'Carat' ? parseFloat(product.grossWeigth) / 5 : parseFloat(product.grossWeigth)) : 0)
+    // }, 0)
+
+    const netWeight = parseFloat(
+      products.reduce((acc: number, product: any) => {
+        return acc + (product.grossWeigth && product.unit
+          ? (product.unit === 'Carat'
+            ? parseFloat(product.grossWeigth) / 5
+            : parseFloat(product.grossWeigth))
+          : 0);
+      }, 0).toFixed(3)
+    );
 
     setFormData((prevData) => ({
       ...prevData,
