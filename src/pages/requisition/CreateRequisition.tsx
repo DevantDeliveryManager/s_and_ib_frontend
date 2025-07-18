@@ -242,7 +242,7 @@ const CreateRequisition = () => {
             ? parseFloat(product.grossWeigth) / 5
             : parseFloat(product.grossWeigth))
           : 0);
-      }, 0).toFixed(3)
+      }, 0).toFixed(4)
     );
 
     setFormData((prevData) => ({
