@@ -5,6 +5,7 @@ export const saveEmployeeApi = async (formData: object) => {
         method: 'POST',
         credentials: 'include',
         body: formData,
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/saveEmployee`, options);
@@ -18,6 +19,7 @@ export const getEmployeeApi = async () => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getEmployee`, options);
@@ -31,6 +33,7 @@ export const statusUpdateEmployeeApi = async (id: any, status: String) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/statusUpdateEmployee/${id}/${status}`, options);
@@ -42,6 +45,7 @@ export const updateEmployeeApi = async (id: string | null, formData: object) => 
         method: 'POST',
         credentials: 'include',
         body: formData,
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateemployee/${id}`, options);
@@ -56,6 +60,7 @@ export const deleteUserApi = async (id: any) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/deleteUser/${id}`, options);

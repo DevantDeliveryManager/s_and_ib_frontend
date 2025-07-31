@@ -87,7 +87,7 @@ const MIS = () => {
                         <nav aria-label="breadcrumb">
                             <ol className="breadcrumb">
                                 <li className="breadcrumb-item"><a href="#">Dashboard</a></li>
-                                <li className="breadcrumb-item active" aria-current="page">Transactions Report</li>
+                                <li className="breadcrumb-item active" aria-current="page">MIS Report</li>
                             </ol>
                         </nav>
                     </div>

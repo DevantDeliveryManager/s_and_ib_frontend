@@ -7,6 +7,7 @@ export const saveRoleApi = async (formData: object) => {
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/save-roles`, options);
@@ -20,6 +21,7 @@ export const getRoleApi = async () => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/get-roles`, options);
@@ -34,6 +36,7 @@ export const savePermissionApi = async (formData: object) => {
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/save-permission`, options);
@@ -47,6 +50,7 @@ export const getPermissionApi = async () => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/get-permission`, options);
@@ -60,6 +64,7 @@ export const getRoleWisePermissionApi = async (roleId: String) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/get-roles-permission/${roleId}`, options);
@@ -74,6 +79,7 @@ export const saveRolePermissionApi = async (formData: object) => {
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/save-roles-permission`, options);
@@ -87,6 +93,7 @@ export const getAssignRoleApi = async (userId: String, roleId: String) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/assign-role/${userId}/${roleId}`, options);

@@ -78,7 +78,7 @@ const Router = () => {
                     <Route path='loginLogs' element={checkPermission('login_report') ? <LoginLogs /> : <AccessDenied />} />
                     <Route path='requisitionAuditLog' element={checkPermission('requisition_log_report') ? <RequisitionAuditLog /> : <AccessDenied />} />
                     <Route path='activelog' element={checkPermission('activity_log') ? <AuditLogTable /> : <AccessDenied />} />
-                    <Route path='mis' element={checkPermission('activity_log') ? <MIS /> : <AccessDenied />} />
+                    <Route path='mis' element={checkPermission('mis_report') ? <MIS /> : <AccessDenied />} />
                 </Route>
 
 

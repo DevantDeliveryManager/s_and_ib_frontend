@@ -7,6 +7,7 @@ export const getAuditLogApi = async () => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     });
 
     if (!response.ok) {

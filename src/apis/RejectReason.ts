@@ -6,6 +6,7 @@ export const saveRejectReasonApi = async (formData: object) => {
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/saverejectreason`, options);
@@ -18,6 +19,7 @@ export const getRejectReasonionApi = async () => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getrejectreason`, options);
@@ -30,6 +32,7 @@ export const deleteLocationApi = async (id: any) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/deleterejectreason/${id}`, options);
@@ -43,6 +46,7 @@ export const updateRejectReasonnApi = async (id: string | null, formData: object
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updaterejectreason/${id}`, options);

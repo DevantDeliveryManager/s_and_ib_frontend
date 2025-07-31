@@ -8,6 +8,7 @@ export const saveRequisitionApi = async (formData: object) => {
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/saveRequisition`, options);
@@ -22,6 +23,7 @@ export const assignPartnerForRequisitionApi = async (id: String, formData: objec
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/assignPartnerForRequisition/${id}`, options);
@@ -36,6 +38,7 @@ export const updateRequisitionApproveStatusApi = async (formData: object) => {
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
 
@@ -50,6 +53,7 @@ export const getRequisitionApi = async () => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getRequisition`, options);
@@ -63,6 +67,7 @@ export const getRequisitionByIdApi = async (id: any) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getRequisitionById/${id}`, options);
@@ -76,6 +81,7 @@ export const getRequisitionLogApi = async (id: any) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getRequisitionLog/${id}`, options);
@@ -89,6 +95,7 @@ export const getLiveLocationApi = async (id: any) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getLiveLocation/${id}`, options);
@@ -102,6 +109,7 @@ export const getLiveLocationAllApi = async () => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getLiveLocationAll`, options);
@@ -115,6 +123,7 @@ export const printRequisitionApi = async (id: any) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/printRequisition/${id}`, options);
@@ -128,6 +137,7 @@ export const cancelRequisitionApi = async (id: any) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/cancelRequisition/${id}`, options);

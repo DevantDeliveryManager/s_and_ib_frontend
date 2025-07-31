@@ -7,6 +7,7 @@ export const saveBasicSettingApi = async (formData: object) => {
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/basicSetting`, options);
@@ -19,7 +20,8 @@ export const getBasicSettingApi = async () => {
         headers: {
             'Content-Type': 'application/json',
         },
-        credentials: 'include'
+        credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getBasicSetting`, options);

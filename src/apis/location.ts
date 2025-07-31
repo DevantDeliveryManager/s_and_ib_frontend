@@ -6,6 +6,7 @@ export const saveLocationApi = async (formData: object) => {
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/savelocation`, options);
@@ -18,6 +19,7 @@ export const getLocationionApi = async () => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getlocation`, options);
@@ -30,6 +32,7 @@ export const deleteLocationApi = async (id: any) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/deletelocation/${id}`, options);
@@ -43,6 +46,7 @@ export const updateLocationApi = async (id: string | null, formData: object) => 
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateLocation/${id}`, options);
@@ -57,6 +61,7 @@ export const statusUpdateLocationApi = async (id: any, status: String) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/statusUpdatLocation/${id}/${status}`, options);

@@ -13,6 +13,7 @@ const loginApi = async (email: string, password: string) => {
             },
             credentials: 'include',
             body: JSON.stringify(bodydata),
+            cache: 'no-store'
         };
 
         const request = await fetch(`${import.meta.env.VITE_BASE_URL}/login`, options);
@@ -41,6 +42,7 @@ const ForgetPasswordApi = async (email: string,) => {
             },
             credentials: 'include',
             body: JSON.stringify(bodydata),
+            cache: 'no-store'
         };
 
         const request = await fetch(`${import.meta.env.VITE_BASE_URL}/forgot-password`, options);
@@ -65,6 +67,7 @@ const RestPasswordApi = async (email: string, password: string) => {
             },
             credentials: 'include',
             body: JSON.stringify(bodydata),
+            cache: 'no-store'
         };
 
         const request = await fetch(`${import.meta.env.VITE_BASE_URL}/reset-password`, options);
@@ -86,6 +89,7 @@ const logoutUserApi = async () => {
                 'Content-Type': 'application/json',
             },
             credentials: 'include',
+            cache: 'no-store'
         };
 
         const response = await fetch(`${import.meta.env.VITE_BASE_URL}/logout`, options);
@@ -104,6 +108,7 @@ const getLoggedIdUserApi = async () => {
                 'Content-Type': 'application/json',
             },
             credentials: 'include',
+            cache: 'no-store'
         };
 
         const response = await fetch(`${import.meta.env.VITE_BASE_URL}/getLoginUser`, options);
@@ -125,6 +130,7 @@ const getCustomerByPhoneApi = async (phone: String) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getCustomerByPhone/${phone}`, options);
@@ -138,6 +144,7 @@ const getNotificationByUserApi = async () => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getNotification`, options);
@@ -151,6 +158,7 @@ const showNotificationApi = async () => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/showNotification`, options);
@@ -164,7 +172,8 @@ const updateNotificationSeenApi = async (formdata: any) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
-        body: JSON.stringify({ notifications: formdata })
+        body: JSON.stringify({ notifications: formdata }),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateNotificationSeen`, options);

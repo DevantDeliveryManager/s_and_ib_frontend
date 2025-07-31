@@ -6,6 +6,7 @@ export const saveDesignationApi = async (formData: object) => {
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/saveDesignation`, options);
@@ -18,6 +19,7 @@ export const getDesignationApi = async () => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getDesignation`, options);
@@ -30,6 +32,7 @@ export const deleteVendorApi = async (id: any) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/deleteVendor/${id}`, options);
@@ -43,6 +46,7 @@ export const updateDesignationApi = async (id: string | null, formData: object) 
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateDesignation/${id}`, options);

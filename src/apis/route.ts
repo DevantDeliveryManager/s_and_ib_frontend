@@ -6,6 +6,7 @@ export const saveRouteApi = async (formData: object) => {
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/saveroute`, options);
@@ -18,6 +19,7 @@ export const getRouteApi = async () => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/getroute`, options);
@@ -30,6 +32,7 @@ export const deleteRouteApi = async (id: any) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/deleteroute/${id}`, options);
@@ -43,6 +46,7 @@ export const updateRouteApi = async (id: string | null, formData: object) => {
         },
         credentials: 'include',
         body: JSON.stringify(formData),
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/updateroute/${id}`, options);
@@ -57,6 +61,7 @@ export const statusupdatedRouteApi = async (id: any, status: String) => {
             'Content-Type': 'application/json',
         },
         credentials: 'include',
+        cache: 'no-store'
     };
 
     const request = await fetch(`${import.meta.env.VITE_BASE_URL}/statusUpdatRoute/${id}/${status}`, options);
