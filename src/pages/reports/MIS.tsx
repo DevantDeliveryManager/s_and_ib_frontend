@@ -82,7 +82,7 @@ const MIS = () => {
                 loading ? <Loading /> : <>
                     <div className="page-header">
                         <h3 className="page-title">
-                            Transactions Report
+                            MIS Report
                         </h3>
                         <nav aria-label="breadcrumb">
                             <ol className="breadcrumb">

@@ -232,13 +232,16 @@ const AdminDashboard = () => {
       } */}
 
 
-      {checkPermission('live_tracking') ? (
-        liveLocation?.length > 0 ? (
-          liveLocation.map((x: any) => <VehicleCard vehicle={x} key={x._id} />)
+      {checkPermission("live_tracking") ? (
+        Array.isArray(liveLocation) && liveLocation.length > 0 ? (
+          liveLocation
+            .filter((x: any) => x) // remove null/undefined
+            .map((x: any) => <VehicleCard vehicle={x} key={x?._id || Math.random()} />)
         ) : (
           <h4 className="text-center">No shipments are active right now.</h4>
         )
       ) : null}
+
 
 
       <Dialog header={`Delivery Update of ${requisition[0]?.requisition?.billNo}`} visible={visible} onHide={() => { if (!visible) return; setVisible(false); }}

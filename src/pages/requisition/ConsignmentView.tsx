@@ -123,9 +123,9 @@ const ConsignmentView = () => {
                       <div className="col-md-6">
                         <p><strong>Pickup File:</strong></p>
                         {route.pickupFile && (
-                          <a href={`${import.meta.env.VITE_SOCKET_URL}/${route.pickupFile}`} target="_blank" rel="noopener noreferrer">
+                          <a href={route.pickupFile} target="_blank" rel="noopener noreferrer">
                             <img
-                              src={`${import.meta.env.VITE_SOCKET_URL}/${route.pickupFile}`}
+                              src={route.pickupFile}
                               alt="Pickup"
                               className="img-fluid rounded"
                               style={{ width: "150px", height: "150px", objectFit: "cover" }}
@@ -136,9 +136,9 @@ const ConsignmentView = () => {
                       <div className="col-md-6">
                         <p><strong>Drop-off File:</strong></p>
                         {route.dropOffFile && (
-                          <a href={`${import.meta.env.VITE_SOCKET_URL}/${route.dropOffFile}`} target="_blank" rel="noopener noreferrer">
+                          <a href={route.dropOffFile} target="_blank" rel="noopener noreferrer">
                             <img
-                              src={`${import.meta.env.VITE_SOCKET_URL}/${route.dropOffFile}`}
+                              src={route.dropOffFile}
                               alt="Drop-off"
                               className="img-fluid rounded"
                               style={{ width: "150px", height: "150px", objectFit: "cover" }}

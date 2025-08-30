@@ -186,7 +186,7 @@ const ViewRequisition = () => {
                           <br></br>
                           <b>PRODUCT:</b>
                           {/* <br></br> */}
-                          <span>VUN</span>
+                          <span>VALUABLE</span>
                         </td>
                       </tr>
                       <tr>
@@ -456,7 +456,7 @@ const ViewRequisition = () => {
                           <br></br>
                           <b>PRODUCT:</b>
                           {/* <br></br> */}
-                          <span>VUN</span>
+                          <span>VALUABLE</span>
                         </td>
                       </tr>
                       <tr>
