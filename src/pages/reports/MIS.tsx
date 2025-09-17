@@ -18,7 +18,7 @@ const MIS = () => {
     const [exportData, setExportData] = useState<any>(null);
 
     const { toast, show } = useToast();
-    const { formatDate } = useDateFormat();
+    const { formatDate, formatDateTime } = useDateFormat();
 
 
     const getOrdersHandle = async () => {
@@ -50,15 +50,20 @@ const MIS = () => {
             "SL.": i++,
             "Bill No.": x.billNo,
             "Unique No.": x.uniqueNo,
-            "Requisition Date": formatDate(x.requisitionDate),
+            "Requisition Date": formatDate(x.createdAt),
+            "Consignment Date": formatDate(x.requisitionDate),
             "Origin From": x.originFrom?.name,
             "Shipped To": x.shippedTo?.name,
-            "Delhivery Route": x.delhiveryRouteNo?.name,
+            "Pickup Time": x.pickupTime,
+            "Delivery Route": x.delhiveryRouteNo?.name,
             "Net Value (INR)": x.totalValue,
             "Net Weight (Grams)": x.netWeight,
             "Number of Packages": x.noOfPackages,
             "E-Way Bill": x.eWayBill,
             "Service": x.snibService,
+            "Delivery By": x.routeList.at(-1)?.deliveryPartner?.name,
+            "Pickup At": x.requisitionauditlogs[0] && formatDateTime(x.requisitionauditlogs[0]?.createdAt),
+            "Delivery At": x.requisitionauditlogs[1] && formatDateTime(x.requisitionauditlogs[1]?.createdAt),
             "Status": x.status,
         })));
     }, [transactions])
@@ -149,16 +154,22 @@ const MIS = () => {
                                                         <thead>
                                                             <tr>
                                                                 <th>#</th>
-                                                                <th>Bill No. & Unique No.</th>
+                                                                <th>Bill No.</th>
+                                                                <th>Unique No.</th>
                                                                 <th>Requisition Date</th>
+                                                                <th>Consignment Date</th>
                                                                 <th>Origin From</th>
                                                                 <th>Shipped To</th>
-                                                                <th>Delhivery Route</th>
+                                                                <th>Pickup Time</th>
+                                                                <th>Delivery Route</th>
                                                                 <th>Net Value (INR)</th>
                                                                 <th>Net Weight (Grams)</th>
                                                                 <th>Number of Packages</th>
                                                                 <th>E-Way Bill</th>
                                                                 <th>Service</th>
+                                                                <th>Delivery By</th>
+                                                                <th>Pickup At</th>
+                                                                <th>Delivery At</th>
                                                                 <th>Status</th>
                                                             </tr>
                                                         </thead>
@@ -167,16 +178,22 @@ const MIS = () => {
                                                                 transactions.map((order: any, i: any) => (
                                                                     <tr>
                                                                         <td>{i + 1}</td>
-                                                                        <td>{order.billNo} <br />{order.uniqueNo} </td>
+                                                                        <td>{order.billNo}</td>
+                                                                        <td>{order.uniqueNo}</td>
+                                                                        <td>{formatDateTime(order.createdAt)}</td>
                                                                         <td>{formatDate(order.requisitionDate)}</td>
                                                                         <td>{order.originFrom?.name}</td>
                                                                         <td>{order.shippedTo?.name}</td>
+                                                                        <td>{order.pickupTime}</td>
                                                                         <td>{order.delhiveryRouteNo?.name}</td>
                                                                         <td>{order.totalValue}</td>
                                                                         <td>{order.netWeight}</td>
                                                                         <td>{order.noOfPackages}</td>
                                                                         <td>{order.eWayBill}</td>
                                                                         <td>{order.snibService}</td>
+                                                                        <td>{order.routeList.at(-1)?.deliveryPartner?.name}</td>
+                                                                        <td>{order.requisitionauditlogs[0] && formatDateTime(order.requisitionauditlogs[0]?.createdAt)}</td>
+                                                                        <td>{order.requisitionauditlogs[1] && formatDateTime(order.requisitionauditlogs[1]?.createdAt)}</td>
                                                                         <td>{order.status}</td>
                                                                     </tr>
                                                                 ))

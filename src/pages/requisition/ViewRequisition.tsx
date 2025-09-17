@@ -317,7 +317,7 @@ const ViewRequisition = () => {
                         </b>
                         <br></br>
                         <b>
-                          TOTAL VALUE: <span>₹ {requisition?.totalValue}</span>
+                          TOTAL VALUE: <span>₹ {Number(requisition?.totalValue).toFixed(2)}</span>
                         </b>
                         <br></br>
                         <b>
@@ -586,7 +586,7 @@ const ViewRequisition = () => {
                         </b>
                         <br></br>
                         <b>
-                          TOTAL VALUE: <span>₹ {requisition?.totalValue}</span>
+                          TOTAL VALUE: <span>₹ {Number(requisition?.totalValue).toFixed(2)}</span>
                         </b>
                         <br></br>
                         <b>
