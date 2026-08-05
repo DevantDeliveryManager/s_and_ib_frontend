@@ -438,7 +438,7 @@ const Admin = () => {
                                                                 onChange={handleChange}
                                                             >
                                                                 <option value="">-- Select Location --</option>
-                                                                {location.map((loc: { _id: string; name: string }, index: number) => (
+                                                                {location.filter((loc: any) => loc.status === 'active' || loc._id === formData?.location).map((loc: { _id: string; name: string }, index: number) => (
                                                                     <option key={index} value={loc._id}>
                                                                         {loc.name}
                                                                     </option>

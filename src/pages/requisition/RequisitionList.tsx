@@ -176,7 +176,7 @@ const RequisitionList = () => {
     }, []);
 
     const filteredRequisitions = requisitions.filter((req: any) => {
-        const matchesStatus = statusFilter ? req.approveStatus?.toLowerCase().includes(statusFilter.toLowerCase()) : true;
+        const matchesStatus = statusFilter ? req.status === statusFilter : true;
         const matchesOrigin = originFilter ? (
             req.originFrom?.name?.toLowerCase().includes(originFilter.toLowerCase()) ||
             req.shippedTo?.name?.toLowerCase().includes(originFilter.toLowerCase())
@@ -217,9 +217,12 @@ const RequisitionList = () => {
                                             onChange={(e) => setStatusFilter(e.target.value)}
                                         >
                                             <option value="">All Status</option>
-                                            <option value="Pending">Pending</option>
-                                            <option value="Approved">Approved</option>
-                                            <option value="Rejected">Rejected</option>
+                                            <option value="pending">Pending</option>
+                                            <option value="shipped">Shipped</option>
+                                            {/* <option value="inTransit">In Transit</option> */}
+                                            <option value="delivered">Delivered</option>
+                                            {/* <option value="completed">Completed</option> */}
+                                            <option value="cancel">Cancelled</option>
                                         </select>
                                     </div>
                                     <div className="col-md-4">
@@ -265,6 +268,7 @@ const RequisitionList = () => {
                                     />
                                     <Column field="shippedTo.name" header="Shipped To " style={{ width: '20%' }} />
                                     <Column field="originFrom.name" header="Origin From  " style={{ width: '20%' }} />
+                                    <Column field="deliveryPartnerName" header="Delivery Partner" style={{ width: '15%' }} body={(rowData: any) => rowData.deliveryPartnerName || '-'} />
 
                                     {/* <Column header="Approve Status" style={{ width: '10%' }} body={(row) => (<>
                                         {
@@ -342,7 +346,7 @@ const RequisitionList = () => {
                                                     <button type="button" className="btn btn-success">Completed</button>
                                                 )}
                                                 {row.status === "cancel" && (
-                                                    <button type="button" className="btn btn-danger">Canceled</button>
+                                                    <button type="button" className="btn btn-danger">Cancelled</button>
                                                 )}
                                             </div>
                                         }

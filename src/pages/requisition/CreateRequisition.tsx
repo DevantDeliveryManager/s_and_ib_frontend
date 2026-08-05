@@ -244,10 +244,12 @@ const CreateRequisition = () => {
   }, [products])
 
   useEffect(() => {
-    const formattedLocation = location.map((item: any) => ({
-      name: item.name,
-      code: item._id
-    }));
+    const formattedLocation = location
+      .filter((item: any) => item.status === 'active')
+      .map((item: any) => ({
+        name: item.name,
+        code: item._id
+      }));
     setLocations(formattedLocation);
   }, [location]);
 
